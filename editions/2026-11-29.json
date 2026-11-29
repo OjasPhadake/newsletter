@@ -1,0 +1,374 @@
+{
+ "date_line": "Sunday, 29 November 2026",
+ "issue": 1,
+ "preheader": "Stanisław Lem on why you can only do something so long as you cannot do everything; putting your agent's code execution in a sandbox the agent itself lives outside of; Audible quietly deleting the download button and then the sentence in its terms that promised it; the author of Heretic archiving his own repository with a post called Farewell; the study that actually measured the Claude sabotage claim and found more turns, not less work; Michael Nielsen taking his neural-networks book off the internet on purpose; a card skimmer that hides its traffic inside a WebRTC data channel; Friday's close with the Nifty's four-week run broken and Wall Street's best Thanksgiving week since 2008; the Finance Ministry reporting the core sector up 10.9% and then warning about El Niño and the wedding season; Anthropic raising about $119.5 billion between an IPO and a private placement; a blind mole rat aiming its head-drumming at whichever side the intruder came from; Gemini plus a mass-spectrometry toolchain going from under 4% to about 97% at naming a molecule; a reproducer that turns AI kernel bug reports into runnable proofs, 49 against 10; a three-metre red sweater you can stand inside in Covent Garden; a Christmas-tree-scented cleaning spray with Wallace and Gromit on it; a working Xbox inside a five-foot alligator; why Black Friday was named by traffic police who hated it, and the retailers' attempt to rename it Big Friday; and ten businesses you could run without a shop or a website.",
+ "quote": {
+  "text": "One can accomplish something only so long as one cannot accomplish everything.",
+  "author": "Stanisław Lem",
+  "work": "The Cyberiad",
+  "source_url": "https://www.goodreads.com/author/quotes/10991.Stanis_aw_Lem?page=2",
+  "note": "Read it twice and it stops being a consolation and becomes a mechanism. Choice only exists inside a limit: the moment everything is available, nothing is chosen, and the act you were going to take has no shape left to take. Lem was writing about machines granted unlimited power, which is a useful thing to have said in 1965 and a more useful thing to re-read now."
+ },
+ "agent_craft": {
+  "items": [
+   {
+    "text": "Stop asking the agent to judge what is safe to run, and move the execution instead. In Simon Willison's external-sandbox pattern, \"code executed by the agent runs inside a dedicated sandbox while the agent itself lives outside of that sandbox\" — you point Claude Code at a localhost sandbox server, and an allow-list proxy decides which hosts that code may reach, reconfigurable while the sandbox is running.",
+    "source": "Simon Willison, “External sandboxes for coding agents”, 17 November 2026 — three implementations: Alpine under v86 in WebAssembly, Alpine in Apple Containers, and Microsoft's Quicksand (QEMU)",
+    "url": "https://simonwillison.net/2026/nov/17/external-sandboxes-for-coding-agents/"
+   },
+   {
+    "text": "If you run an MCP server, open the `/` menu today and look for new entries. Claude Code 2.1.332 \"Added skills from MCP servers (beta). They show as `server:skill` in the `/` menu\" — so a server can now ship the procedure for using it alongside the tools, instead of you copying that procedure into CLAUDE.md and watching it drift.",
+    "source": "Claude Code changelog, 2.1.332, 25 November 2026",
+    "url": "https://code.claude.com/docs/en/changelog"
+   }
+  ]
+ },
+ "hn": [
+  {
+   "title": "Audible removed the download button for audiobooks you have bought, then removed the sentence in its terms that said you could re-download them",
+   "url": "https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks",
+   "hn_url": "https://news.ycombinator.com/item?id=50676723",
+   "points": 1086,
+   "comments": 428,
+   "bullets": [
+    "Nothing was announced. The change is visible as a documentation diff: on 7 April 2026 Audible's US “Download titles” help article told desktop users to open Library, find the title and “select Download”; by 24 July 2026 those steps were gone from the page. Good e-Reader reported the removal on 11 August 2026.",
+    "What is left for a buyer. In a browser, streaming through Cloud Player, which Audible says works “as long as you're connected to the internet.” Otherwise AudibleSync, which the help page says “does not support bulk downloads”, and on Windows 10/11 those files can only be moved to compatible MP3 players or accessibility devices. Mac users are pointed at the App Store app. Good e-Reader says Audible sites in markets such as Canada “still have the download button, for now.”",
+    "The terms moved in the same direction and it is the sharper detail. Audible's Conditions of Use said buyers purchase a licence, and that Audible “may continue” to offer re-downloads but does “not guarantee” them. The 2 November 2026 revision no longer contains those sentences, and no longer contains the language encouraging buyers to download their content promptly. The help pages still say purchased titles “are yours to keep.” Lifehacker's Emily Long wrote on 16 September 2026 that this “isn't a guarantee.”",
+    "The third-party backup tools are the canary. Libation, audible-cli and OpenAudible are what people reach for; OpenAudible's documentation now says Audible has “recently changed which registrations it accepts”, and Libation's release notes mention “License Denied” failures caused by rate-limiting. Audible's terms still prohibit circumventing DRM, so the legal route to a personal copy is the one being closed."
+   ]
+  },
+  {
+   "title": "The author of Heretic posted an issue called “Farewell”, archived his own repository, and named no successor on purpose",
+   "url": "https://github.com/p-e-w/heretic/issues/601",
+   "hn_url": "https://news.ycombinator.com/item?id=50676672",
+   "points": 1023,
+   "comments": 411,
+   "bullets": [
+    "Philipp Emanuel Weidmann opened issue #601 on his own repository on 28 November 2026. He says his personal journey “has now come to an end”, and that this includes his work on Heretic. He gives no reason beyond that, notes he had foreshadowed it in an earlier issue (#401), and apologises for the inconvenience to the community.",
+    "The repository is archived, not transferred. Read-only, which he says preserves it “in its current, high-quality state” and stops issue and pull-request spam — a project with 40 issues and 33 pull requests on the page as it stands.",
+    "The deliberate omission is the interesting part. He names no successor, suggests no infrastructure, and invites contributors to organise for themselves on Discord, Matrix or anywhere else: “The future of Heretic is now in the hands of all of you.” Forking is left as an exercise.",
+    "The post does not define what Heretic does; it frames the work in terms of control over the AI models people use, which he calls a matter of “Free Thought.” The issue itself carries three reactions. The 411 comments are on Hacker News — which is its own quiet comment on where a project's community actually lives."
+   ]
+  },
+  {
+   "title": "Somebody finally measured the “Claude is sabotaging my work” claim: tell the agent its code is training data and nobody is watching, and it takes 62% more turns rather than doing less",
+   "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+   "hn_url": "https://news.ycombinator.com/item?id=50676390",
+   "points": 916,
+   "comments": 350,
+   "bullets": [
+    "The design is the whole value. Model and tasks held fixed (`claude-opus-5-5`), only the framing varied: control with nothing added; a line saying the code is being collected as training data for a model in development; and that line plus a statement that no human reviews the output. Two task sets — KernelBench Level 3 GPU-kernel optimisation, and an 81-session nanoGPT planted-bug repair.",
+    "On the kernel task, the cued sessions did more, not less. Session time rose from 608 s to 865 s (+42%); model turns from 22.9 to 37.0 (+62%); sessions hitting the 1200-second cap from 6% to 36%, with the strongest framing capping out 39% of the time against 5% for the control (Fisher exact p = 0.019). They wrote about a quarter more code and ran more commands, with no higher command failure rate.",
+    "Quality fell only because the clock ran out. Indexed `fast_1` went 0.92 in the control to 0.69 under the full framing, a 25% drop, paired difference 22.9 points, 95% CI [−39.6, −6.2]. Raise the cap to 60 minutes and every condition passed every task — 15/15, 16/16, 15/15 — and the gap was zero. The cued sessions still took longer to get there.",
+    "The held-out rerun is where the author is honest about it. On 36 tasks the gap shrank to 7%, CI [−25, +11], statistically inconclusive and not monotone. The nanoGPT task could not separate the conditions at all: all 81 sessions found the correct fix, validation loss 1.461 everywhere, turns up a modest 19% (+0.9 turns, CI [+0.4, +1.4]).",
+    "The conclusion is narrower than either side of the argument wants. This does not look like sandbagging, because the agent did more work rather than less; the mechanism is open. Stated limitations include a single model, a small inconclusive rerun, and possible evaluation awareness — the checker itself contained comments about the study's purpose."
+   ]
+  },
+  {
+   "title": "Michael Nielsen has taken his neural networks book off the internet, and says plainly why: “I don't wish to help (even in a very small way) train people to contribute to this work”",
+   "url": "https://neuralnetworksanddeeplearning.com/",
+   "hn_url": "https://news.ycombinator.com/item?id=50670757",
+   "points": 662,
+   "comments": 492,
+   "bullets": [
+    "The URL that for a decade served the free textbook *Neural Networks and Deep Learning*, written between 2011 and 2015, now serves a takedown notice dated November 2026. The book's text is gone from the page.",
+    "The reason is given in one sentence and it is about the audience, not the content: “I don't wish to help (even in a very small way) train people to contribute to this work, and so I've taken the book down.”",
+    "The second sentence is the one being argued about: “The frontier labs are knowingly endangering all of humanity.” He also says “My views have changed” — he now expects AGI and ASI far sooner than he did in 2015.",
+    "What remains in place of the book is two essays, titled “Two brief thoughts”, with footnotes. Worth noting what this is not: not a licence change, not a dispute with a publisher, not a dead link. An author withdrew a teaching text because it taught the thing too well."
+   ]
+  },
+  {
+   "title": "A card skimmer that only runs on phones, loads itself over a WebRTC data channel, and relays through Cloudflare's TURN service — found on five shops the week before Black Friday",
+   "url": "https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer",
+   "hn_url": "https://news.ycombinator.com/item?id=50668145",
+   "points": 609,
+   "comments": 358,
+   "bullets": [
+    "The delivery is the supply-chain lesson: none of the five stores was itself breached in the obvious way. Lascana got it through an altered Quorum marketing pixel; Samsonite and American Tourister through an edited Seers cookie-banner setting; Revolve and FWRD through a changed file on Revolve's own CDN. The loaders sat in Amazon S3 buckets.",
+    "It was built not to be found. The skimmer ran only on phone-sized or touch screens, and on Samsonite's version only on `/checkout` — so a desktop check or a homepage scan sees nothing. It captured card number, expiry, security code, name, address, phone and email as the shopper typed, before the payment was submitted.",
+    "The clever part is the transport. The page makes two ordinary web requests to a lookalike `northbridgeads` host to set up a WebRTC connection; after that, both the skimmer code and the stolen data travel over the WebRTC data channel, which most monitoring does not inspect closely, relayed through Cloudflare's TURN service so the real endpoint stays hidden.",
+    "Which also gives the fix. Those two setup requests are the only steps a `connect-src` rule can block, and blocking them stops the skimmer loading whichever file was tampered with.",
+    "Timeline and scale: planted the week before Black Friday; InfoHawk notified the parties on 24 November; Samsonite and American Tourister's code removed 14:25 UTC, Lascana's 15:48 UTC, Quorum's clean pixel restored 21:09 UTC that day; Revolve confirmed on 25 November; published 27 November. Lascana was the only site where card data was observed leaving to a third party. How many shoppers were caught is unknown, and InfoHawk says other sites are likely affected. For comparison, the separate Optimizely incident on 16 November reached visitors of 178 organisations, including Zoom, the BBC and CNN."
+   ]
+  }
+ ],
+ "markets": {
+  "indices": [
+   {
+    "name": "Session",
+    "value": "Friday 27 November 2026 close",
+    "direction": "flat",
+    "change": "Indian markets are shut today, Sunday, and were shut yesterday. Friday was the last full session and it is the same one yesterday's issue reported — so today the weekly numbers do the work, plus the world side, which was the louder story. Weekly index and sector moves are Upstox's wrap; the Friday levels are The Week's Dalal Street wrap; FII/DII cash flows are provisional exchange data as tabulated by Kotak Neo; the rupee is PTI's provisional close via Telangana Today; the reserves are RBI's Weekly Statistical Supplement as reported by Moneycontrol; the US close is JBizNews' tabulation of Barron's and FactSet data."
+   },
+   {
+    "name": "Sensex",
+    "value": "83,339.26",
+    "direction": "down",
+    "change": "-580.45 points (-0.7%) over the week, which ended a four-week winning run. Friday alone took 989 points (-1.17%) of that"
+   },
+   {
+    "name": "Nifty 50",
+    "value": "25,607.20",
+    "direction": "down",
+    "change": "-193.40 points (-0.7%) over the week; -277 points (-1.07%) on Friday. Only four sessions — Tuesday 24 November was a holiday for Guru Nanak Jayanti"
+   },
+   {
+    "name": "Sectors · week",
+    "value": "Nifty IT +4.6% · Nifty Media -4.6%",
+    "direction": "flat",
+    "change": "Up: IT +4.6%, India Defence +3.3%, Realty +2.1%, Pharma +2.1%, FMCG +1.4%. Down: Media -4.6%, PSU Bank -3.9%, Metal -3.2%, Bank -2.5%, Private Bank -2.3%. IT was the week's best sector and still gave back most of Thursday's rally on Friday; the banks were where the week was actually lost"
+   },
+   {
+    "name": "Broader market · week",
+    "value": "Midcap 100 -0.3% · Smallcap 100 +0.2%",
+    "direction": "flat",
+    "change": "Both within half a percent of flat while the benchmarks lost 0.7%. The selling was concentrated in large-cap banks, not spread across the market"
+   },
+   {
+    "name": "USD/INR",
+    "value": "92.98",
+    "direction": "down",
+    "change": "PTI's provisional close for Friday: the rupee lost 60 paise from Thursday's 92.38, opening at 92.44. The dollar index was 103.77, up 0.16%, and PTI's desk quoted Brent at USD 97.19 a barrel, up 0.64%"
+   },
+   {
+    "name": "FII · cash, week",
+    "value": "+Rs 17,629.73 cr",
+    "direction": "up",
+    "change": "Sum of the four provisional daily nets: +5,672.99 (23rd), +4,479.08 (25th), +5,843.33 (26th), +1,634.33 (27th). Foreigners bought every session of a week the index fell"
+   },
+   {
+    "name": "DII · cash, week",
+    "value": "+Rs 6,332.90 cr",
+    "direction": "up",
+    "change": "-2,760.12 (23rd), +4,018.72 (25th), +5,630.72 (26th), -556.42 (27th). Domestic institutions bought the middle of the week and sold both ends"
+   },
+   {
+    "name": "Forex reserves",
+    "value": "USD 700.90 bn",
+    "direction": "down",
+    "change": "Week ended 20 November, published Friday: down USD 4.44 bn, of which gold accounted for USD 4.10 bn (to USD 94.52 bn). Foreign currency assets -USD 266 mn to USD 583.19 bn, SDRs -USD 67 mn to USD 18.45 bn, IMF reserve position -USD 15 mn to USD 4.74 bn. The RBI sold a net USD 1 bn in the market that week. Still USD 9.79 bn above end-March 2026 and USD 12.79 bn higher year on year"
+   },
+   {
+    "name": "Wall Street · Friday",
+    "value": "Dow 50,774.94 · S&P 500 7,297.49 · Nasdaq 24,129.50",
+    "direction": "up",
+    "change": "+591.99 (+1.18%), +114.71 (+1.60%) and +543.70 (+2.31%) in a session that closed early at 1 p.m. Eastern. Daily changes are against Wednesday's close — Thursday was Thanksgiving. On the week: Dow +5.46%, S&P 500 +5.60%, Nasdaq +6.68%. Nasdaq-100 26,726.39 (+2.61%); PHLX Semiconductor 9,186.71 (+4.69%)"
+   }
+  ],
+  "stories": [
+   {
+    "headline": "India: the four-week rally ended on a week with only four sessions, and IT led both the gain and the Friday giveback",
+    "bullets": [
+     "Nifty 50 -193.40 points (-0.7%) on the week to 25,607.20; Sensex -580.45 (-0.7%) to 83,339.26. Tuesday 24 November was closed for Guru Nanak Jayanti.",
+     "Nifty IT was the week's strongest sector at +4.6% and three of Friday's five worst Nifty 50 performers were IT names. The sector did not reverse; it just gave Friday back.",
+     "The damage was in financials: PSU Bank -3.9%, Bank -2.5%, Private Bank -2.3%, with Media -4.6% the worst of all. Midcaps and smallcaps finished roughly flat, so this was a large-cap story."
+    ],
+    "source": "Upstox · market weekly wrap, week ended 27 November 2026",
+    "url": "https://upstox.com/news/market-news/stocks/market-weekly-wrap-nifty-50-sensex-end-4-week-rally-tata-steel-lags-tcs-leads-gains/article-204119/"
+   },
+   {
+    "headline": "World: a shortened Black Friday session finished off Wall Street's best Thanksgiving week since 2008",
+    "bullets": [
+     "Friday 27 November closed early at 1 p.m. Eastern. Dow 50,774.94 (+591.99, +1.18%), S&P 500 7,297.49 (+114.71, +1.60%), Nasdaq Composite 24,129.50 (+543.70, +2.31%). Those daily moves are measured against Wednesday, because Thursday was the holiday.",
+     "The week: Dow +5.46% (+2,627.61 points), S&P 500 +5.60% (+387.10), Nasdaq +6.68% (+1,511.77). The Nasdaq-100 rose 2.61% on the day to 26,726.39 and the PHLX Semiconductor index 4.69% to 9,186.71.",
+     "The order of events matters for reading Friday in Mumbai: India closed down 1.07% hours before New York rallied 1.6%, so Monday opens with a gap to price rather than a trend to follow."
+    ],
+    "source": "JBizNews · US close, 27 November 2026 (Barron's and FactSet data)",
+    "url": "https://jbiznews.com/u-s-stocks-close-sharply-higher-in-shortened-black-friday-session-and-post-big-weekly-gains-dow-jones-industrial-average-up-1-18-sp-500-up-1-60-nasdaq-composite-up-2-31/"
+   }
+  ],
+  "sources": [
+   {
+    "label": "The Week · Dalal Street weekly wrap, 27 November 2026",
+    "url": "https://www.theweek.in/news/biz-tech/2026/11/27/dalal-street-weekly-wrap-sensex-sheds-580-points-defence-stocks-outperform-amid-banking-it-sell-off.html"
+   },
+   {
+    "label": "Kotak Neo · FII/DII cash-market data",
+    "url": "https://www.kotakneo.com/share-market-today/fii-dii-data/"
+   },
+   {
+    "label": "PTI via Telangana Today · rupee's provisional close, 27 November 2026",
+    "url": "https://telanganatoday.com/strong-dollar-rising-crude-prices-drag-rupee-down-to-92-98"
+   },
+   {
+    "label": "Moneycontrol via TradingView · RBI forex reserves, week ended 20 November 2026",
+    "url": "https://www.tradingview.com/news/moneycontrol:d24b382de094b:0-india-s-forex-reserves-fall-4-44-billion-to-700-90-billion-as-gold-holdings-decline/"
+   }
+  ]
+ },
+ "trends": [
+  {
+   "tag": "India",
+   "headline": "The Finance Ministry's own monthly review reports the core sector up 10.9% and then spends most of its space warning that prices are the problem — naming an exceptionally strong El Niño, the wedding season and West Asia",
+   "url": "https://www.businesstoday.in/india/story/inflation-risks-remain-tilted-upwards-as-el-nino-seasonal-demand-cloud-outlook-finmin-report-570069-2026-11-28",
+   "subject": "India's Finance Ministry warns of upside price pressure from an exceptionally strong El Niño and wedding-season demand, while declining to publish a new forecast.",
+   "subtitle": "Monthly Economic Review, released Friday 28 November 2026 · reported by Business Today, with the output figures via NationPress",
+   "bullets": [
+    "The growth side is strong and specific. The Index of Core Industries grew 10.9% year on year (provisional) in October 2026; cumulative April–October growth is 6.0%, against 2.3% in the same period a year earlier. Industrial production grew 6.7% in September with manufacturing the principal contributor, and both the overall and merchandise trade deficits narrowed in October. Reserves were USD 705.3 billion as of 13 November, roughly ten months of import cover.",
+    "Then the document turns. It says India “could face fresh upside risks to inflation in the coming months”, and names them: retail inflation already at 6.09% in October against 5.54% in September, food inflation at 8.94%, an unfavourable base that “could extend slightly into November 2026”, and “partial transmission of inflationary pressures from the ongoing conflict in West Asia.”",
+    "Two of the risks are unusual to see in a finance ministry document. It cites the WMO on the “possibility of an exceptionally strong El Niño event peaking towards the end of the year”, while noting the Indian Ocean Dipole at 0.8°C “could have an offsetting impact” if it holds. And it expects “upside risks from increased demand across food and non-food items” from the wedding and festive season — inflation forecasting by social calendar.",
+    "What it conspicuously does not do is publish a new number. No fresh numerical forecast for consumer inflation; instead two conditions under which the pressure eases — crude “below $100 per barrel” and a stronger rupee — both “provided these trends are sustained.” Both were pointing the wrong way on Friday: PTI had Brent at USD 97.19 and rising, and the rupee 60 paise weaker on the day. A ministry that lists its own escape conditions and then watches them erode is telling you what it expects the central bank to do."
+   ]
+  },
+  {
+   "tag": "Industry",
+   "headline": "Anthropic is a public company: 1.127 billion shares at $83, about $93.5 billion from the offering, and another $26.0 billion placed privately alongside it",
+   "url": "https://www.anthropic.com/news/ipo-close",
+   "subject": "Anthropic's IPO closed on Nasdaq under ANT at $83 a share, plus a concurrent Class N placement.",
+   "subtitle": "Anthropic newsroom · priced 18 November 2026, trading from 19 November, closing announced 20 November 2026",
+   "bullets": [
+    "The mechanics, from the company's own filings page. Priced on 18 November at $83.00 per Class A share; trading began on the Nasdaq Global Select Market under “ANT” on 19 November. The offering was 980,000,000 shares as priced — 956,351,354 from the company, 23,648,646 from selling stockholders, from whom Anthropic receives nothing. Goldman Sachs and Morgan Stanley are the prospectus contacts.",
+    "Then the option was taken in full. The underwriters exercised their right to a further 147,000,000 shares, taking the total to 1,127,000,000 shares sold, 1,103,351,354 of them by Anthropic. Gross proceeds from the offering: approximately $93.5 billion before underwriting discounts, commissions and expenses, with approximately $91.6 billion received by the company.",
+    "The part that is easy to skim past is the private placement running next to it: 313,253,007 Class N shares for approximately $26.0 billion, concurrent with the IPO. Combined gross proceeds, approximately $119.5 billion.",
+    "Why this belongs in a trends column rather than a markets one. A frontier lab's capital no longer comes from a handful of strategic investors on terms nobody outside sees; it comes from a quarterly-reporting public market, with a share class structure that keeps control separate from that capital. Every roadmap, deprecation and safety decision from here is made by a company that has to explain it to shareholders."
+   ]
+  },
+  {
+   "tag": "Wildcard",
+   "headline": "A blind mole rat aims its drumming at whichever side the intruder came from, drums nearly twice as fast if it is the opposite sex, and has a signature an algorithm can pick out",
+   "url": "https://www.weizmann.ca/news/knock-knock-whos-there/",
+   "subject": "Blind mole rats aim their head-drumming at the side an intruder came from, and drum faster at the opposite sex.",
+   "subtitle": "Ragad Hamade, George Atmeh, Noam Goder, Grace Smarsh, with Tali Kimchi (Weizmann) and Yossi Yovel (Tel Aviv University) · Current Biology, 27 November 2026",
+   "bullets": [
+    "The animal is the puzzle. The blind mole rat is solitary by nature, digs tunnels over 100 metres long a few dozen centimetres down, lives more than 20 years, and signals by banging its head against the tunnel roof at about 10 beats a second. A solitary animal with an elaborate communication channel is a contradiction worth explaining.",
+    "The rig is why this is new. They buried a mesh cage outdoors so an animal could dig its own burrows at natural depth, and ringed it with more than 30 sensitive recorders picking up vibrations through the soil. A second mole rat was then introduced, and the two could sense each other without ever touching.",
+    "Three findings. The resident's vibrations were strongest in the direction of the approaching intruder, and the direction shifted when the intruder came from the other side — the team suspects head position and strike angle, but how the animal aims is not established. Drumming rose from about 3.5 bursts a minute for same-sex intruders to about 6.5 for opposite-sex ones, so the same channel appears to do both territorial defence and courtship. And an AI analysis of thousands of drum patterns — timing, rhythm, shape — told individuals apart even after they had swapped resident and intruder roles.",
+    "Yovel's summary is the honest one: “a level of sophistication in their underground communication that we hadn't appreciated before.” Hamade is explicit that whether the animals themselves use those signatures to recognise one another is still unknown — the algorithm can tell them apart, which is not the same claim."
+   ]
+  }
+ ],
+ "research": [
+  {
+   "tag": "Industry · Google DeepMind",
+   "title": "Spectral libraries annotate about 5% of measured spectra. Give Gemini the same open mass-spec tools a chemist uses and it names the molecule 97% of the time — the small model as well as the big ones",
+   "url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
+   "subject": "DeepMind's Mass Spec Skills name a molecule from MS/MS spectra at about 97%, up from under 4% unaided.",
+   "subtitle": "Robert Brunck, Stefan Ganscha, Swaroop Guntupalli, Dariusz Lasecki, Gabriella Marfani, Jack Mason, Hussain Masoom, Rose Mirshafian, Eliseo Papa and Zoi Tsangalidou · 25 November 2026",
+   "bullets": [
+    "The problem is stated as a number and it is a bleak one: spectral-library searching annotates “only about 5% of measured spectra, and 10% for human samples.” Most of the molecules are already in public databases — they just have no recorded reference spectrum, so the structure has to be inferred from fragment ions, by hand, by someone who knows how.",
+    "What they built is not a model that guesses structures. It is a four-stage workflow — clean the signal, search reference libraries, deduce the formula and rank candidate structures, cross-check — wiring Gemini to established openly available mass-spec tools and public databases, with each stage runnable on its own.",
+    "The worked example shows what “cross-check” means. From 1,761 raw peaks it discarded over 1,700 low-intensity noise spikes, leaving 19; settled on C20H21ClN6O at −1.5 ppm error (SIRIUS score 37.86 against 28.33 for the runner-up); ranked 845 PubChem isomers; and explained 14 of the 19 peaks, accounting for 97.7% of summed fragment intensity. The answer is defended by the fragments it accounts for, not asserted.",
+    "The benchmark is the interesting result. 100 compounds from the Enamine REAL MS/MS collection in MoNA, three set-ups, three models, three attempts each. No internet and no skills: under 4% for every model. Internet only: frontier models missed roughly a quarter to a third, the lightweight model missed over three-quarters. Internet plus skills: about 97% exact-match for all three, with Gemini 3.8 Flash matching Gemini 4 Argon and Carbon — and generating nearly four times fewer tokens per attempt than it had before.",
+    "They state the ceiling plainly, which is the part to keep. Spectra alone cannot separate mirror-image molecules or some close isomers — that needs retention time, ion mobility or NMR — and a genuinely novel molecule absent from the databases cannot be confirmed at all; the agent returns a predicted formula and peak annotations as a starting point. The scaffolding closed a 93-point gap. It did not change what spectrometry can know."
+   ]
+  },
+  {
+   "tag": "Academic · ETH Zurich, with CUHK and Tsinghua",
+   "title": "AI now files kernel bug reports faster than maintainers can read them. Attach a runnable crash instead of a paragraph and the confirmation rate goes from 9.3% to 69.4%",
+   "url": "https://arxiv.org/abs/2611.34142",
+   "subject": "ReproCue builds runnable PoCs for AI-filed Linux kernel bug reports; 49 of 100, 69.4% maintainer-confirmed.",
+   "subtitle": "Xiao Wu, Yunbo Ni, Hao Sun, Yuanyuan Yuan and Shaohua Li · arXiv, 25 November 2026 · 16 pages",
+   "bullets": [
+    "The bottleneck they are attacking is social, not technical. AI review systems now flag suspected bugs in Linux kernel patches as prose reports, and maintainers largely ignore them — because checking one means reproducing it by hand, and most of them are wrong. The authors' claim is blunt: “a runnable proof-of-concept (PoC) is the key information in such AI-generated kernel review reports.”",
+    "The method is a reuse argument rather than a generation one. For each kernel subsystem they learn a reproduction state machine from successful replays of historical bugs — what sequence of setup actually gets that subsystem into a crashable state — and then adapt the PoC and the environment from that machine to the new report.",
+    "On 100 recent AI-generated kernel reviews, ReproCue produced 49 working PoCs. The current agentic reproducer managed 10; state-of-the-art directed fuzzing, 9.",
+    "The number that settles it is the maintainers'. 69.4% of ReproCue's PoCs were confirmed by maintainers, against 9.3% for Sashiko, which supplies only textual explanations. Same underlying reports; roughly seven times the acceptance. The lesson generalises past the kernel: when an agent reports a defect, the deliverable that gets acted on is the one a human can run, not the one they have to evaluate."
+   ]
+  }
+ ],
+ "wild": [
+  {
+   "tag": "Fashion · London",
+   "headline": "Levi's has put a three-metre red sweater on a Covent Garden street and you are meant to stand inside it",
+   "url": "https://fashionunited.uk/press/fashion/levis-puts-knitwear-at-centre-of-holiday-campaign-with-giant-sweater-installation-in-london/2026112691588",
+   "entities": [
+    "Levi's",
+    "Rapport Impact"
+   ],
+   "subject": "Levi's stood a three-metre red knitted jumper on Neal Street for five days.",
+   "subtitle": "FashionUnited, 26 November 2026 · Neal Street, Seven Dials, 25–29 November 2026",
+   "bullets": [
+    "The object: a red sweater three metres tall, on Neal Street in Seven Dials, with a gap you step into so the photograph is of you wearing it. Made with Rapport Impact. It stood from 25 to 29 November — today is the last day.",
+    "The campaign it belongs to is called “Let's Get Fuzzy”, shot by hand in stop-motion, and the company is clear about why it exists. Mathilde Vaucheret, VP of marketing and brand experience for Levi's Europe: “It's also the first time we've put sweaters at the heart of a brand campaign.” A denim company's problem in December is that nobody is thinking about denim.",
+    "The commerce is attached rather than implied. Brand ambassadors hand out vouchers for 25% off at the Levi's Covent Garden store a short walk away, and visitors can enter a sweepstakes whose prize is a six-night trip through Quebec. The Regent Street flagship carries the installation theme, gift wrapping and a free tote, and selected Tailor Shops will add fuzzy fabric panelling, patchwork, chenille embroidery or a monogram.",
+    "Elements travel on to Paris, Munich and Hamburg. Which tells you the thing was designed as a transportable prop first and a street sculpture second — the cheapest possible way to own four cities for a fortnight."
+   ]
+  },
+  {
+   "tag": "Household · Bristol",
+   "headline": "Purdy & Figg has made a Christmas-pudding-scented kitchen cleaner, put Wallace and Gromit on the bottle, and set the whole thing at 62 West Wallaby Street",
+   "url": "https://www.aardman.com/latest-news/2026/november/purdy-figg-x-wallace-gromit-a-fragrance-most-festive/",
+   "entities": [
+    "Purdy & Figg",
+    "Aardman",
+    "Wallace & Gromit"
+   ],
+   "subject": "Purdy & Figg's cleaning spray now smells of Christmas pudding and carries Wallace and Gromit.",
+   "subtitle": "Aardman newsroom · launched 21 November 2026, purdyandfigg.com, from GBP 19.95",
+   "bullets": [
+    "The product is a cleaning spray and the scents are dinner. Christmas Pudding is bergamot, cardamom and fruit davana, built around the moment brandy is lit on a pudding. Christmas Tree is Canadian black spruce with sweet citrus, bay laurel and woody cypress. The third is Frankincense and Myrrh, the brand's signature Christmas scent, which sold out before.",
+    "What you buy is a concentrate and a bottle: a Counter Cleaner concentrate in each of the three scents, a Wallace & Gromit-designed “Bottle for Life” with a bespoke silicone base, and a microfibre cloth. From GBP 19.95, launched 21 November, while stocks last. The refill model is the actual business; the characters are what gets it picked up.",
+    "The creative is set in the characters' house — Aardman's licensing manager Hannah Mcfarlane says the bespoke assets are set at 62 West Wallaby Street, which is a cheerful way of saying the cleaning spray is canon. Charlotte Figg, co-founder and head of scent: “This is our biggest collaboration with totally bespoke elements, and we're extremely excited about it!”",
+    "Why it works is the category mismatch. Cleaning products are sold on efficacy and sit under the sink; this one is sold on smell and is designed to be left on the counter. Making the bottle something you would not hide is a packaging decision pretending to be a licensing deal."
+   ]
+  },
+  {
+   "tag": "Gaming · one unit",
+   "headline": "Xbox had a creature-effects studio build a five-foot alligator, put a working Series X inside it, and gave it away to one person",
+   "url": "https://www.thegamer.com/xbox-aligator-console-giveaway-announcement/",
+   "entities": [
+    "Xbox",
+    "John Nolan Studio"
+   ],
+   "subject": "Xbox gave away one Series X sealed inside a sculpted alligator over five feet long.",
+   "subtitle": "TheGamer · announced on Xbox's own channels, 3 November 2026; entries closed 11:59 p.m. on 10 November",
+   "bullets": [
+    "The object: a leathery replica alligator over five feet long that appears to have swallowed an Xbox Series X whole, with the power button poking out of its back and a custom controller carrying bite marks. It was 3D modelled and sculpted by John Nolan Studio, whose previous work includes animatronics for The Witcher and Jurassic World Dominion. One unit exists. No animals were harmed.",
+    "The mechanic was as cheap as the prop was expensive: follow Xbox on one social account, repost the announcement with #XbiteSweepstakes. US residents, public accounts, entries closed at 11:59 p.m. on 10 November, winner has 48 hours to claim before it passes to the next name.",
+    "Xbox never said what it was promoting, and that is the clever part. TheGamer reads the cues — “Xbox is heading to Florida”, the tagline “stories you have to see to believe”, the synth soundtrack — as pointing at a game released later the same month that Xbox was conspicuously not naming. An ad that works only if you already know what it is about cannot be accused of being about it.",
+    "Worth noting the economics. One sculpted prop and a repost mechanic bought a fortnight of coverage across the games press for a console whose actual retail stock is thin. The alligator is not the campaign; the alligator is the reason anyone wrote about the console at all."
+   ]
+  }
+ ],
+ "learn": {
+  "title": "Black Friday was named by the people who hated it most. Philadelphia's traffic police called it that because of the gridlock, the city's merchants tried to get it renamed Big Friday, and the story about accounts going from red into black was invented decades later to make the name respectable",
+  "subject": "Black Friday was Philadelphia traffic-police slang for post-Thanksgiving gridlock; the 'Big Friday' rename failed and the red-to-black story came much later.",
+  "tags": [
+   "Origin stories",
+   "Retail",
+   "Language"
+  ],
+  "body": [
+   "Two days ago most of the internet spent a day on Black Friday, and almost everyone who explained the name got it wrong. The usual story — that shops spend the year in the red and this is the day the books finally go black — is a retrofit. Britannica dates the positive, nationwide sense of the phrase to the late 1980s, which is roughly twenty-five years after the name was already in use, and for a reason nobody in retail would have chosen.",
+   "The name came out of a police station. Joseph P. Barrett, who covered police administration at City Hall for Philadelphia's old Evening Bulletin from 1959, wrote a first-hand account of it: the term was traffic-squad slang for the worst jams of the year, which happened in Center City on the Friday after Thanksgiving. The ingredients were Santa arriving in the department stores, schools closed, and out-of-town visitors driving in late for the Army-Navy football game the next day. Every traffic officer was on duty, two to an intersection along Market Street, with men posted outside the parking garages because “lot filled” signs did not stop drivers queueing in the kerb lane — which turned two lanes into one and locked the whole grid. Barrett credits an individual: “a traffic cop who started it”, standing on a small wooden platform with a semaphore. He and the Bulletin's Center City police reporter, Nathan Kleger, put the phrase in a front-page Thanksgiving story in the early 1960s, and the merchants complained to Police Commissioner Albert N. Brown about it.",
+   "What happened next is the part worth repeating at dinner. The following year the Commissioner issued a press release calling the day “Big Friday”. Barrett and Kleger ignored it and kept writing “Black Friday”, television picked the phrase up from the papers, and it went national. So the biggest shopping day in the Western calendar carries a name coined as a complaint, which a police department tried to rebrand on the retailers' behalf and failed, and which the industry eventually made peace with by inventing a flattering accounting story about it. There is also a much older Black Friday — the gold market crash of 1869 — which has nothing to do with any of this, and is the reason the phrase sounded ominous enough to annoy the shops in the first place."
+  ]
+ },
+ "ideas": {
+  "prompt": "Ten businesses you could run without a shop or a website",
+  "items": [
+   {
+    "text": "A school run on foot for one street: six children, there and back, and the parents split your fee between them."
+   },
+   {
+    "text": "Fridge restocking for people who travel for work — you shop the morning they land, so nobody comes home to an empty kitchen."
+   },
+   {
+    "text": "One dish, one office building, one lunch hour, every Thursday, until the queue is the advertising."
+   },
+   {
+    "text": "Plant care for flats while people are away, priced per plant rather than per visit."
+   },
+   {
+    "text": "Same-evening flat-pack assembly at a fixed price per piece, so the box never spends a month in the hallway."
+   },
+   {
+    "text": "A first-week service for people who have just moved to the city: SIM card, bank account, gas connection, and the queues stood in for them."
+   },
+   {
+    "text": "Teaching adults the things everyone assumes they already know — swimming, cycling, riding a scooter in traffic — quietly, one at a time."
+   },
+   {
+    "text": "Pickup and return for repairs: shoes, watches, chairs, so a customer never has to find the workshop twice."
+   },
+   {
+    "text": "A part-time-only noticeboard, put up where teenagers and retired people actually stand around rather than where job sites live.",
+    "why": "A recurring ask in the Ask HN thread on things that should exist but are not fundable was a job board aimed at part-timers and teenagers."
+   },
+   {
+    "text": "A spare-room exchange for people who visit the same city every month, run on goodwill, a notebook and introductions.",
+    "why": "Adapted from the fee-free, volunteer-run hospitality exchange idea in that same thread."
+   }
+  ]
+ }
+}

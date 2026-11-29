@@ -12010,6 +12010,164 @@
         "marketing-interactive.com",
         "sflorg.com"
       ]
+    },
+    {
+      "date": "2026-11-29",
+      "issue": 1,
+      "quote_text": [
+        "One can accomplish something only so long as one cannot accomplish everything."
+      ],
+      "quote_author": [
+        "Stanisław Lem"
+      ],
+      "idea_text": [
+        "A school run on foot for one street: six children, there and back, and the parents split your fee between them.",
+        "Fridge restocking for people who travel for work — you shop the morning they land, so nobody comes home to an empty kitchen.",
+        "One dish, one office building, one lunch hour, every Thursday, until the queue is the advertising.",
+        "Plant care for flats while people are away, priced per plant rather than per visit.",
+        "Same-evening flat-pack assembly at a fixed price per piece, so the box never spends a month in the hallway.",
+        "A first-week service for people who have just moved to the city: SIM card, bank account, gas connection, and the queues stood in for them.",
+        "Teaching adults the things everyone assumes they already know — swimming, cycling, riding a scooter in traffic — quietly, one at a time.",
+        "Pickup and return for repairs: shoes, watches, chairs, so a customer never has to find the workshop twice.",
+        "A part-time-only noticeboard, put up where teenagers and retired people actually stand around rather than where job sites live.",
+        "A spare-room exchange for people who visit the same city every month, run on goodwill, a notebook and introductions."
+      ],
+      "idea_prompt": [
+        "Ten businesses you could run without a shop or a website"
+      ],
+      "tip_text": [
+        "Stop asking the agent to judge what is safe to run, and move the execution instead. In Simon Willison's external-sandbox pattern, \"code executed by the agent runs inside a dedicated sandbox while the agent itself lives outside of that sandbox\" — you point Claude Code at a localhost sandbox server, and an allow-list proxy decides which hosts that code may reach, reconfigurable while the sandbox is running.",
+        "If you run an MCP server, open the `/` menu today and look for new entries. Claude Code 2.1.332 \"Added skills from MCP servers (beta). They show as `server:skill` in the `/` menu\" — so a server can now ship the procedure for using it alongside the tools, instead of you copying that procedure into CLAUDE.md and watching it drift."
+      ],
+      "hn_id": [
+        "50676723",
+        "50676672",
+        "50676390",
+        "50670757",
+        "50668145"
+      ],
+      "link": [
+        "https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks",
+        "https://github.com/p-e-w/heretic/issues/601",
+        "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+        "https://neuralnetworksanddeeplearning.com/",
+        "https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer",
+        "https://www.businesstoday.in/india/story/inflation-risks-remain-tilted-upwards-as-el-nino-seasonal-demand-cloud-outlook-finmin-report-570069-2026-11-28",
+        "https://www.anthropic.com/news/ipo-close",
+        "https://www.weizmann.ca/news/knock-knock-whos-there/",
+        "https://fashionunited.uk/press/fashion/levis-puts-knitwear-at-centre-of-holiday-campaign-with-giant-sweater-installation-in-london/2026112691588",
+        "https://www.aardman.com/latest-news/2026/november/purdy-figg-x-wallace-gromit-a-fragrance-most-festive/",
+        "https://www.thegamer.com/xbox-aligator-console-giveaway-announcement/",
+        "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
+        "https://arxiv.org/abs/2611.34142",
+        "https://upstox.com/news/market-news/stocks/market-weekly-wrap-nifty-50-sensex-end-4-week-rally-tata-steel-lags-tcs-leads-gains/article-204119/",
+        "https://jbiznews.com/u-s-stocks-close-sharply-higher-in-shortened-black-friday-session-and-post-big-weekly-gains-dow-jones-industrial-average-up-1-18-sp-500-up-1-60-nasdaq-composite-up-2-31/"
+      ],
+      "subject": [
+        "India's Finance Ministry warns of upside price pressure from an exceptionally strong El Niño and wedding-season demand, while declining to publish a new forecast.",
+        "Anthropic's IPO closed on Nasdaq under ANT at $83 a share, plus a concurrent Class N placement.",
+        "Blind mole rats aim their head-drumming at the side an intruder came from, and drum faster at the opposite sex.",
+        "Levi's stood a three-metre red knitted jumper on Neal Street for five days.",
+        "Purdy & Figg's cleaning spray now smells of Christmas pudding and carries Wallace and Gromit.",
+        "Xbox gave away one Series X sealed inside a sculpted alligator over five feet long.",
+        "DeepMind's Mass Spec Skills name a molecule from MS/MS spectra at about 97%, up from under 4% unaided.",
+        "ReproCue builds runnable PoCs for AI-filed Linux kernel bug reports; 49 of 100, 69.4% maintainer-confirmed.",
+        "Black Friday was Philadelphia traffic-police slang for post-Thanksgiving gridlock; the 'Big Friday' rename failed and the red-to-black story came much later."
+      ],
+      "brand": [
+        "Levi's",
+        "Rapport Impact",
+        "Purdy & Figg",
+        "Aardman",
+        "Wallace & Gromit",
+        "Purdy",
+        "Xbox",
+        "John Nolan Studio"
+      ],
+      "brand_mention": [
+        "Neal Street",
+        "Dials",
+        "Rapport Impact",
+        "Let's Get Fuzzy",
+        "Mathilde Vaucheret",
+        "VP",
+        "Levi's",
+        "Levi's Covent Garden",
+        "Quebec The Regent Street",
+        "Tailor Shops",
+        "Munich",
+        "Hamburg",
+        "Christmas Pudding",
+        "Christmas Tree",
+        "Canadian",
+        "Frankincense",
+        "Myrrh",
+        "Christmas",
+        "Counter Cleaner",
+        "Wallace",
+        "Gromit-designed",
+        "Bottle",
+        "Life",
+        "GBP 19",
+        "Aardman's",
+        "Hannah Mcfarlane",
+        "Wallaby Street",
+        "Charlotte Figg",
+        "Xbox Series X",
+        "D",
+        "John Nolan Studio",
+        "Witcher",
+        "Jurassic World Dominion",
+        "Xbox",
+        "XbiteSweepstakes",
+        "Florida"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "The Finance Ministry's own monthly review reports the core sector up 10.9% and then spends most of its space warning that prices are the problem — naming an exceptionally strong El Niño, the wedding season and West Asia"
+        ],
+        [
+          "trends",
+          "Anthropic is a public company: 1.127 billion shares at $83, about $93.5 billion from the offering, and another $26.0 billion placed privately alongside it"
+        ],
+        [
+          "trends",
+          "A blind mole rat aims its drumming at whichever side the intruder came from, drums nearly twice as fast if it is the opposite sex, and has a signature an algorithm can pick out"
+        ],
+        [
+          "wild",
+          "Levi's has put a three-metre red sweater on a Covent Garden street and you are meant to stand inside it"
+        ],
+        [
+          "wild",
+          "Purdy & Figg has made a Christmas-pudding-scented kitchen cleaner, put Wallace and Gromit on the bottle, and set the whole thing at 62 West Wallaby Street"
+        ],
+        [
+          "wild",
+          "Xbox had a creature-effects studio build a five-foot alligator, put a working Series X inside it, and gave it away to one person"
+        ],
+        [
+          "research",
+          "Spectral libraries annotate about 5% of measured spectra. Give Gemini the same open mass-spec tools a chemist uses and it names the molecule 97% of the time — the small model as well as the big ones"
+        ],
+        [
+          "research",
+          "AI now files kernel bug reports faster than maintainers can read them. Attach a runnable crash instead of a paragraph and the confirmation rate goes from 9.3% to 69.4%"
+        ],
+        [
+          "learn",
+          "Black Friday was named by the people who hated it most. Philadelphia's traffic police called it that because of the gridlock, the city's merchants tried to get it renamed Big Friday, and the story about accounts going from red into black was invented decades later to make the name respectable"
+        ]
+      ],
+      "editorial_domains": [
+        "aardman.com",
+        "anthropic.com",
+        "businesstoday.in",
+        "fashionunited.uk",
+        "thegamer.com",
+        "weizmann.ca"
+      ]
     }
   ]
 }
