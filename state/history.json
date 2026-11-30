@@ -12168,6 +12168,167 @@
         "thegamer.com",
         "weizmann.ca"
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "issue": 1,
+      "quote_text": [
+        "Dividing one number by another is mere computation; knowing what to divide by what is mathematics."
+      ],
+      "quote_author": [
+        "Jordan Ellenberg"
+      ],
+      "idea_text": [
+        "A left-luggage counter that will also charge your phone, iron one shirt and hold your coat until the evening train.",
+        "A refill shop for the things you always run out of mid-trip: shampoo, toothpaste, contact lens solution, sold by the gram into your own bottle.",
+        "A mending bar: buttons, hems, zips and bag straps, done in the twenty minutes before your train.",
+        "A one-shelf bookshop where every book is sized to the journey — shelved by hours, not by genre.",
+        "A hot-food counter that only sells things you can eat with one hand on a moving train, and refuses to sell anything else.",
+        "A shop that rents what you forgot: an umbrella, a power bank, a neck pillow, a phone charger, returned at the station you get off at.",
+        "A quiet room sold by the half hour, with a door that shuts, for the call you cannot take on the concourse.",
+        "A local-things-only stall: three products from within fifty kilometres, rotated every month, so arriving somewhere means tasting it.",
+        "A repair drop-off that takes your shoes or your watch on the way out and hands them back on the way home next week.",
+        "A shop for people meeting someone off a train: flowers, a cold drink, a sign to hold, and somewhere to sit where you can see the arrivals board."
+      ],
+      "idea_prompt": [
+        "Ten shops that should exist inside a railway station"
+      ],
+      "tip_text": [
+        "Put one sentence about ownership at the top of your next refactor prompt: “You are the owner and long-term maintainer of this codebase, and its design is up to you.” Anthropic's own small coding-task tests found the model consolidated duplicated code into one shared function in under 10% of runs without that sentence and about 75% of runs with it — and made related fixes unprompted. Without ownership language it defers to the structure already there, even when that means writing the same thing twice."
+      ],
+      "hn_id": [
+        "50674452",
+        "50674218",
+        "50686688",
+        "50681616",
+        "50681509"
+      ],
+      "link": [
+        "https://www-cs-faculty.stanford.edu/~knuth/moratorium.html",
+        "https://unkernel.dev",
+        "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+        "https://tinysfo.com/",
+        "https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing",
+        "https://www.energetica-india.net/news/power-ministry-proposes-20-percent-bess-mandate-for-rooftop-solar-systems-above-10-kw",
+        "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+        "https://www.sciencedaily.com/releases/2026/11/261128014244.htm",
+        "https://news.designrush.com/kalshi-martha-stewart-insider-trading-ad-es-muy-good",
+        "https://campaignbrief.com/jockey-hijacks-chapel-street-after-work-rush-in-new-restaurant-stunt-via-hook-creative-studio/",
+        "https://www.storyboard18.com/brand-marketing/indian-brands-announce-holidays-for-gta-6-launch-ws-l-115074.htm",
+        "https://www.anthropic.com/research/migrating-api-to-rust",
+        "https://arxiv.org/abs/2611.33763"
+      ],
+      "subject": [
+        "India's power ministry proposes making rooftop solar above 10 kW install battery storage worth a fifth of daily output from April 2028, and lets state regulators charge larger systems.",
+        "A scan of 3.27 million Hugging Face repos found five GGUF models with payloads appended past the last tensor and chat templates armed to extract them; 2,428 downloads by 27 November 2026.",
+        "Tel Aviv University researchers argue collected pebbles, fossil-bearing handaxes and retrieved older tools at Qesem Cave and Sakhnin Valley are keepsakes, and that souvenir-keeping scaffolded autobiographical memory.",
+        "Kalshi's ad has Martha Stewart baking a pecan pie in a replica of her 1990s kitchen while warning users against insider trading.",
+        "Jockey seated two underwear-clad mannequins in an alfresco booth at Suzie Q in Prahran during the after-work rush, with scannable QR codes on their backs.",
+        "boAt, Inde by ChairsCarte and Tripoholic each declared 19 November 2026 a holiday for the GTA 6 launch and announced it on Instagram.",
+        "Anthropic migrated the Messages API request path from Python to Rust, using shadowed production traffic as the verifier: input match 6.5% to 99.6%, CPU per request down ~70%.",
+        "NYU's semantic atlas persists dataset topics, types, profiles and on-demand relationships for data agents; on the DAB benchmark a coding agent read 20-33% fewer tokens at equal accuracy.",
+        "The spotlight effect: Gilovich, Medvec and Savitsky 2000 found T-shirt wearers overestimated how many observers could identify the image by 2x for an embarrassing shirt and 6x for a flattering one."
+      ],
+      "brand": [
+        "Kalshi",
+        "Martha Stewart",
+        "Es Muy Good",
+        "Jockey",
+        "Hook Creative Studio",
+        "Suzie Q",
+        "Chapel Street",
+        "boAt",
+        "Inde by ChairsCarté",
+        "Tripoholic"
+      ],
+      "brand_mention": [
+        "Martha Stewart's 1990",
+        "Kalshi",
+        "I",
+        "PSA",
+        "SEC",
+        "Market Integrity Committee",
+        "Es Muy Good",
+        "Spot",
+        "Wall Street Journal",
+        "TV",
+        "Suzie Q",
+        "Prahran",
+        "Jockey",
+        "QR",
+        "Giulia Di Pietro",
+        "Dropping",
+        "Jockeys",
+        "Chapel Street",
+        "Perfect Pair",
+        "AFL",
+        "Josh Daicos",
+        "Annalise Daicos",
+        "Hunter Valley",
+        "Jockey Australia",
+        "Mitch Dowd Group",
+        "Hook Creative Studio",
+        "Johnathan Akiki",
+        "Suzie Q Melbourne",
+        "Riley Armitage",
+        "Ash Doner",
+        "Jockey's 150",
+        "GTA 6",
+        "Out",
+        "Vice City",
+        "Vice City Vacation",
+        "KRAs",
+        "ChairsCarté",
+        "CEO Kishore Shanmugam",
+        "Tripoholic",
+        "Official"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "The draft rooftop-solar rules do not ask you to generate less — they ask you to store a fifth of what you generate, and they let your state regulator charge you for the grid you are leaning on"
+        ],
+        [
+          "trends",
+          "Five poisoned models on Hugging Face hid a Windows trojan after the last tensor, where no loader reads, then switched on a chat template that tells your agent to go and unpack it"
+        ],
+        [
+          "trends",
+          "Half a million years ago somebody carried a coloured pebble into a cave for no reason anyone can find, and the argument is that keeping souvenirs is what taught us to tell our own memories from other people's stories"
+        ],
+        [
+          "wild",
+          "A prediction market hired the most famous person ever investigated for insider trading to tell its users not to do insider trading, and shot it as a cooking show"
+        ],
+        [
+          "wild",
+          "Two mannequins in nothing but underwear were seated at dinner in a Chapel Street restaurant's street-side booth, with a QR code between the shoulder blades and nobody there to explain"
+        ],
+        [
+          "wild",
+          "Three Indian companies gave their staff the day off for a video game launch, one of them filing it under the employee's formal performance objectives"
+        ],
+        [
+          "research",
+          "Claude wrote the Rust request path in about a week; getting it to agree with the Python one took four months, and the lesson they drew is that verification is now the bottleneck, not code"
+        ],
+        [
+          "research",
+          "A data agent answers your question by rediscovering the whole data lake from scratch, then throws the map away. Keep the map and it reads a third less to get the same answer"
+        ],
+        [
+          "learn",
+          "They put a Barry Manilow T-shirt on fifteen students and sent them into a room of strangers. The students thought half the room would be able to name the singer. The actual figure was half that — and when they wore a shirt they were proud of, they overestimated by six times"
+        ]
+      ],
+      "editorial_domains": [
+        "campaignbrief.com",
+        "energetica-india.net",
+        "malspark.com",
+        "news.designrush.com",
+        "sciencedaily.com",
+        "storyboard18.com"
+      ]
     }
   ]
 }
