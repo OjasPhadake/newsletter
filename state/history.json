@@ -12329,6 +12329,147 @@
         "sciencedaily.com",
         "storyboard18.com"
       ]
+    },
+    {
+      "date": "2026-12-02",
+      "issue": 1,
+      "quote_text": [
+        "A society can be Pareto optimal and still perfectly disgusting."
+      ],
+      "quote_author": [
+        "Amartya Sen"
+      ],
+      "idea_text": [
+        "Call the one person you kept meaning to call all year, with no reason and no agenda.",
+        "Spend an afternoon deleting the forty apps, subscriptions and accounts you stopped using in March.",
+        "Write down the five best things that happened, while you can still remember February.",
+        "Finish the half-read book on the nightstand, or give it away and admit it is not happening.",
+        "Eat at the place you walk past every week and have never been into.",
+        "Settle the small money: the ₹200 someone owes you, the ₹500 you owe someone, the deposit nobody chased.",
+        "Take one photograph of your room exactly as it is, so next December you can see what changed.",
+        "Thank someone who helped you this year and has no idea you noticed.",
+        "Repair one thing instead of replacing it — a bag strap, a pair of shoes, a watch.",
+        "Go somewhere an hour away on a weekday morning, for no reason, and come back by lunch."
+      ],
+      "idea_prompt": [
+        "Ten things worth doing before the year ends"
+      ],
+      "tip_text": [
+        "Open `/config` and look for the new Auto-compact window row — Claude Code 2.1.334 lets you see and change the context size at which a long session compacts itself, rather than inheriting whatever the model's default is. Set it in the same release that moved that default: auto-compact's per-model automatic setting is now \"near 400K on most current 1M models, `-p` and SDK runs too\", so the point at which your session starts throwing away its own history has just changed under you."
+      ],
+      "hn_id": [
+        "50722317",
+        "50718402",
+        "50707834",
+        "50714945",
+        "50717648"
+      ],
+      "link": [
+        "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
+        "https://www.aboutamazon.com/amazon-ergo",
+        "https://cirg.org/statements/1/",
+        "https://adventofcode.com/2026",
+        "https://deadline.com/2026/12/michael-caine-dead-2-1237237066/",
+        "https://businessupturn.com/finance/economy/indias-q2-gdp-growth-at-7-9-percent-ahead-of-estimates-but-below-last-years-8-1-percent/",
+        "https://www.trychroma.com/cloud-wind-down",
+        "https://www.sciencedaily.com/releases/2026/11/261129014726.htm",
+        "https://adswithbenefits.in/the-north-faces-new-york-billboard-is-a-giant-nuptse-puffer/",
+        "https://www.laughingplace.com/disney-entertainment/alls-fair-hulu-shes-got-everything-truck-activation/",
+        "https://retailtimes.co.uk/outduping-the-dupers-how-omhu-fought-back-when-copies-of-iconic-teddy-sofa-became-biggest-competition/",
+        "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+        "https://arxiv.org/abs/2611.37922"
+      ],
+      "subject": [
+        "Second-quarter 2026-27 estimates from the statistics ministry: real expansion of 7.9% versus 8.1% a year before, nominal 12.5%, fixed investment 10.4%, mining contracting 5.2%, ahead of the 7.2% the Reserve Bank had projected.",
+        "Chroma is closing its hosted vector-database offering, Chroma Cloud: writes stop on 7 December 2026 and reads on 22 December, while the self-hosted ChromaDB library is untouched.",
+        "Hebrew University's BioPykrete stiffens ice with plant-derived cellulose nanocrystals plus an engineered two-ended protein that binds both ice and cellulose, giving roughly ten times the compressive strength of ice.",
+        "The North Face installed a three-dimensional replica of the front of its Nuptse puffer jacket at Lafayette and Bleecker in Manhattan, with the padding bands projecting out of the frame and no headline or model.",
+        "Hulu parked three flatbed trucks loaded with the possessions a woman might win in a divorce at The Grove, Herald Square and Aventura Mall on 7 November 2026, handing out giveaways it called settlements.",
+        "Danish furniture maker OMHU released 100 deliberately misspelled TEDY sofas in dupe-orange, sold only on Temu, Etsy and dupe.com, and they went in under ten minutes.",
+        "Adversarial prompting recovered supposedly erased facts from six LLM forgetting techniques on the TOFU suite, with leak rates of 72.8-84.3% against an 87.5% unprotected baseline.",
+        "Toronto's El Agente ran a five-week closed loop of discovery and specialist agents over vanadyl molecular qubits, choosing halogen substitutions that lengthened calculated room-temperature spin relaxation by 21-53%.",
+        "American producers wash eggs, which strips the natural cuticle and forces refrigeration from farm to store; most of Europe bans washing and vaccinates hens instead, and consistent chilling lifts shelf life from about 21 days to almost 50."
+      ],
+      "brand": [
+        "The North Face",
+        "Within Co",
+        "Hulu",
+        "OMHU",
+        "Temu",
+        "Danish"
+      ],
+      "brand_mention": [
+        "Nuptse",
+        "Half Dome",
+        "Times Square",
+        "Lafayette",
+        "Bleecker",
+        "Pictures",
+        "Within Co Neither",
+        "Summit Nuptse",
+        "She's Got Everything",
+        "All's Fair",
+        "All",
+        "Grove",
+        "Los Angeles 10",
+        "Herald Square",
+        "York 10",
+        "Aventura Mall",
+        "Miami 10",
+        "OMHU's TEDDY",
+        "Simon Salomonsson",
+        "TEDY",
+        "Temu",
+        "Etsy",
+        "All 100",
+        "York"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "India's economy grew 7.9% last quarter and the RBI had forecast 7.2% — its own committee sat down this morning to decide what to do about being seven-tenths of a point wrong"
+        ],
+        [
+          "trends",
+          "Chroma Cloud disables writes on Sunday and stops answering reads on 22 December — and if your retrieval pipeline points at it, you have five days to move the writes and fifteen more to get the data out"
+        ],
+        [
+          "trends",
+          "Britain tried to build an aircraft carrier out of ice and wood pulp in 1943. Rebuild the same idea with plant nanocrystals and a protein engineered to glue them to ice, and you get something ten times stronger than ice and about as strong in compression as concrete"
+        ],
+        [
+          "wild",
+          "A billboard with no headline, no model and no photograph: just the front of a puffer jacket built in three dimensions, with the padding bulging out past the frame and a note encouraging you to photograph it"
+        ],
+        [
+          "wild",
+          "Hulu loaded three flatbed trucks with the possessions a woman might walk away with from a divorce, parked them for one day in Los Angeles, New York and Miami, and called the free gifts settlements"
+        ],
+        [
+          "wild",
+          "A Danish sofa maker could not stop the copies of its best-known sofa, so it manufactured its own: 100 sofas with the name misspelled, in a colour called dupe-orange, sold only on the marketplaces the fakes live on"
+        ],
+        [
+          "research",
+          "Six methods for making a model forget something. Four of them score up to 0.999 on the standard forgetting benchmark. Ask the same question rudely and they hand the secret back five times in six"
+        ],
+        [
+          "research",
+          "A molecular qubit loses its state to the vibrations of the crystal around it. Point agents at the problem for five weeks and they work their way down the halogens to iodine, calculating a 22–53% longer room-temperature lifetime"
+        ],
+        [
+          "learn",
+          "An American egg has to spend the rest of its life in a fridge, and the reason is a soapy hot shower it was given in the first minutes after being laid. Most of Europe skips the shower, vaccinates the hen instead, and leaves the eggs on a shelf next to the bread"
+        ]
+      ],
+      "editorial_domains": [
+        "adswithbenefits.in",
+        "businessupturn.com",
+        "laughingplace.com",
+        "retailtimes.co.uk",
+        "sciencedaily.com",
+        "trychroma.com"
+      ]
     }
   ]
 }

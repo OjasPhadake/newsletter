@@ -1,0 +1,311 @@
+{
+  "date_line": "Wednesday, 2 December 2026",
+  "issue": 1,
+  "preheader": "Amartya Sen on how an economy can be optimal and still disgusting; the new Auto-compact window row in /config, and the default that just moved to 400K; Warren Buffett dead at 96 after six decades of roughly 20% a year; Amazon shipping an open-weights agent model that is cheaper and faster than the thing that beats it; cryptographers' verdict on Anthropic's quantum attack on structured lattices — galactic in cost, serious in shape; Advent of Code back with no global leaderboard and a one-word answer on AI; Michael Caine dead at 93, 160 films and the house that Jaws 4 built; Wednesday's close with the Sensex down 852 and the rate-setting committee two days from a decision; the Indian economy at 7.9% against the Reserve Bank's own 7.2% forecast; Chroma Cloud going read-only on Sunday; a wartime ice-and-sawdust idea rebuilt with plant nanocrystals and protein glue, ten times stronger than ice; Microsoft stress-testing models that have supposedly forgotten, and recovering the secret five times in six; AI agents picking halogens for five weeks to make a room-temperature qubit last longer; a puffer jacket billboard with the padding sticking out; three flatbeds of divorce loot and the gifts called settlements; a sofa maker selling its own misspelled knock-off on Temu; why an American egg can never leave the fridge; and ten things worth doing before the year ends.",
+  "quote": {
+    "text": "A society can be Pareto optimal and still perfectly disgusting.",
+    "author": "Amartya Sen",
+    "source_url": "https://www.goodreads.com/quotes/tag/economics",
+    "note": "Pareto optimality is the weakest possible compliment and it is handed out constantly: it only says nobody can be made better off without someone being made worse off. A state in which one person holds everything and everyone else starves passes, because feeding anyone requires taking from him. The sentence is one line long and it demolishes the habit of treating efficiency as a verdict rather than a measurement."
+  },
+  "agent_craft": {
+    "items": [
+      {
+        "text": "Open `/config` and look for the new Auto-compact window row — Claude Code 2.1.334 lets you see and change the context size at which a long session compacts itself, rather than inheriting whatever the model's default is. Set it in the same release that moved that default: auto-compact's per-model automatic setting is now \"near 400K on most current 1M models, `-p` and SDK runs too\", so the point at which your session starts throwing away its own history has just changed under you.",
+        "source": "Claude Code changelog, v2.1.334",
+        "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+      }
+    ]
+  },
+  "hn": [
+    {
+      "title": "Warren Buffett has died at 96, having compounded at close to 20% a year for six decades — about double the S&P — and having already handed the company over a year ago",
+      "url": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50722317",
+      "points": 2009,
+      "comments": 778,
+      "bullets": [
+        "The record, in the only numbers that matter: a nearly 20% compounded annual return over six decades running Berkshire Hathaway, almost double the S&P 500. Berkshire became the first non-tech company to pass a $1 trillion market capitalisation in August 2024 and closed the day of his death worth $1.2 trillion. His own fortune was about $160 billion.",
+        "The succession was done in daylight and finished before he died. Buffett stepped down as chief executive at the end of 2025 and Greg Abel, previously vice chairman for non-insurance operations, took over. In September 2026 Abel gave up the chairmanship too, becoming chairman emeritus while staying on the board, and Buffett's son Howard became chairman. Abel's line on the day: \"History will record Warren as the greatest investor of all time.\"",
+        "The giving had been accelerating. In July 2026 he said he would distribute all his Berkshire wealth by 2034 to four family-linked foundations, and at Thanksgiving he more than quadrupled his annual donations to $5.5 billion. He had pledged in 2006 to give away 99% of his fortune and had donated more than $60 billion by the time he died. He left the Gates Foundation out of his 2026 gift, denying that Bill Gates' connection to Jeffrey Epstein was the reason while calling the association \"distasteful\".",
+        "Born in Omaha on 30 August 1930; first stock purchase at eleven; credited Benjamin Graham as his greatest teacher aside from his parents; partnered with Charlie Munger, who died in November 2023. Survived by his wife Astrid and three children. CNBC gives no cause of death."
+      ]
+    },
+    {
+      "title": "Amazon has shipped an open-weights agent model that loses most of its own benchmarks to Kimi K3.1 Pro and still argues it wins, because it is about half the wall-clock time and 10% cheaper per task",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "hn_url": "https://news.ycombinator.com/item?id=50718402",
+      "points": 1684,
+      "comments": 657,
+      "bullets": [
+        "The pitch is cost and latency, not capability. On Amazon's own AI SWE runs, Ergo takes about 14.3 minutes per task — roughly 50% faster than Kimi K3.1 Pro — at about $1.41 per task against $1.58, about 10% less. Those two figures are the whole argument; everything else on the page is a chart.",
+        "On the benchmarks it publishes, it mostly comes second. DeepSWE 74.2% against Kimi's 77.9. AutomationBench-AA 70.0 against 73.3. Terminal-Bench Science 0.1 at 21.3, fourth. Where it leads is narrower than the headline: FrontierSWE v2 at 31.5%, first among open-weights models; FMR-Bench AI SWE at 65.4 against Kimi's 58.6 — but behind Opus 5.5 at 85.3 and GPT-6 Astra at 80.8. Terminal-Bench 4.0 at 46.2% is claimed as first among *U.S.* open-weights models, which is a carefully drawn fence, and the same chart row lists a best-open-weights figure of 63.3.",
+        "The one number that is not a public benchmark is the one Amazon leans on hardest: on its own held-out internal tasks, kept out of training, it says Ergo beats every open-weights model it tested plus GPT-5.5 and Opus 4.8. Nobody outside Amazon can check that.",
+        "What the launch page does not say is as notable as what it does. Fully open weights, so you can run or fine-tune it yourself — but no licence named, no download location, no parameter count, no architecture, no context window, no price list, and nothing about training data beyond the held-out set. The intended work is multi-step agentic: implementing features from a design document, building demos, checking documents against policy."
+      ]
+    },
+    {
+      "title": "Cryptographers have read Anthropic's quantum attack on structured lattices and their verdict is that the cost is \"galactic\", the asymptotics are real, and you should go on migrating to post-quantum anyway",
+      "url": "https://cirg.org/statements/1/",
+      "hn_url": "https://news.ycombinator.com/item?id=50707834",
+      "points": 806,
+      "comments": 439,
+      "bullets": [
+        "The result, as the Cryptography Incident Review Group states it: a quantum algorithm running in quasi-polynomial time against certain module-lattice problems, including some Ring-LWE and Module-LWE variants. Roughly n^(poly(k))·log n for module lattices of rank k over power-of-two cyclotomic rings of degree n — which for fixed rank is n^O(log n). Anthropic shared it with several cryptographers on 16 November; CIRG's assessment is dated 30 November.",
+        "Three negatives in the same report matter more than the positive. No improvement over classical attacks on mainstream lattice cryptosystems, structured or not. No quantum attack on unstructured lattices. And other results in the report strengthen the theoretical case for unstructured-lattice cryptography. The speedup comes from the algebraic structure, which is exactly the thing the efficient standards buy their efficiency with.",
+        "Against the deployed NIST standards — ML-KEM and ML-DSA — CIRG says the attack needs vastly more computation than the best previous attacks, which were already out of practical reach, and that it requires large-scale quantum computation. There is also a structural accident in the standards' favour: higher ML-KEM and ML-DSA security levels are reached by raising the rank k while holding n = 256, and the asymptotic speedup does not directly target that axis.",
+        "The recommendations are the practical part: keep migrating now, because delay only extends your reliance on things breakable with far fewer quantum resources; pick the highest security level your application tolerates; build hybrids combining schemes with different mathematical foundations and keep the system agile enough to swap one out; and standardise more public-key systems of diverse design even at an efficiency cost. CIRG also asks frontier labs to tell the community what they tried and what resisted — and notes, dryly, that AI models were used to optimise this attack and estimate its cost. The result is separate from the recent classical subexponential attacks on structured lattices, which rest on OpenAI's refutation of the Exponential Time Hypothesis."
+      ]
+    },
+    {
+      "title": "Advent of Code is back for its twelfth year, with no global leaderboard, no stated puzzle count, and a one-word answer to the question about AI",
+      "url": "https://adventofcode.com/2026",
+      "hn_url": "https://news.ycombinator.com/item?id=50714945",
+      "points": 755,
+      "comments": 7,
+      "bullets": [
+        "The format is unchanged and deliberately plain: an Advent calendar of small programming puzzles, any language, no computer science background required, one unlocking each day at midnight EST (UTC-5) from 1 December, running to mid-December. The site is explicit that the number of days has changed in recent years and does not commit to a count — the 2026 calendar had Days 1 to 3 open when we looked. Difficulty rises across the event.",
+        "The global leaderboard is gone, and the reasons are given: after ten years it was removed because of the load it put on the infrastructure and the unhealthy competition it produced. Private leaderboards remain, you can share a read-only view of yours, and the author asks people not to reassemble a global one out of that data.",
+        "The FAQ answers \"Should I use AI to solve Advent of Code puzzles?\" with \"No\" — the stated reason being that the puzzles are meant to be interesting for humans to solve and are not designed with AI solvability in mind. Private leaderboards are allowed to set their own tooling rules, so check with whoever runs yours.",
+        "It is still essentially one person's project: Eric Wastl writes the puzzles, the code and the design, with Danielle Lucek and Aneurysm9 as community managers and Ben Lucek, JP Burke, Aneurysm9 and Andrew Skalski beta-testing. The copyright line now reads 2015–2026."
+      ]
+    },
+    {
+      "title": "Michael Caine has died at 93 — 160 films, two Oscars both for supporting roles, and the most honest sentence any actor has said about a bad one",
+      "url": "https://deadline.com/2026/12/michael-caine-dead-2-1237237066/",
+      "hn_url": "https://news.ycombinator.com/item?id=50717648",
+      "points": 724,
+      "comments": 185,
+      "bullets": [
+        "He died at home in London on Tuesday 1 December, announced by his family: \"Sir Michael Caine died peacefully this morning as he would have wished; at home, surrounded by his family.\" Born Maurice Joseph Micklewhite at St Olave's Hospital in Rotherhithe on 14 March 1933, to a charwoman and a fish market porter. He began acting at ten and made his film debut as an uncredited walk-on in Morning Departure (1950).",
+        "The shape of the career is unusual: both Academy Awards were for supporting parts — Elliot in Woody Allen's Hannah and Her Sisters (1986) and Dr Wilbur Larch in The Cider House Rules (1999) — while all four Best Actor nominations (Alfie, Sleuth, Educating Rita, The Quiet American) lost. Zulu in 1964 made him an above-the-title name; The Ipcress File, Alfie, Funeral in Berlin and The Italian Job followed inside five years.",
+        "The line everyone will quote today is about Jaws: The Revenge, which paid him about $1.5 million in 1987: \"I've never seen it, but by all accounts it is terrible. However, I have seen the house that it built, and it is terrific.\" Pauline Kael, who disliked Dirty Rotten Scoundrels, wrote of him: \"The less he does, the more of a master actor he appears to be.\"",
+        "Christopher Nolan hand-delivered the Batman Begins script in 2005 and then used him in seven more films, including The Prestige, Inception, Interstellar and Dunkirk. Caine's own account: \"I think Chris must like old codgers because he keeps delivering me these scripts.\" He retired three years ago at 90; his last film was The Great Escaper (2023), also the final screen role of his old friend Glenda Jackson. Survived by his wife Shakira Baksh, two daughters and grandchildren."
+      ]
+    }
+  ],
+  "markets": {
+    "indices": [
+      {
+        "name": "Session",
+        "value": "Wednesday 2 December 2026 close — the most recent completed session",
+        "direction": "flat",
+        "change": "A second straight losing day, and the context is two days away: the RBI's Monetary Policy Committee began a three-day meeting today, with the decision due Friday 4 December. The repo rate is 5.50% after a 25 bp increase at the 5–7 October meeting, and October's resolution said the next move could only be a hike or a pause. Index and sector levels below are the 2 December NSE and BSE closes as tabulated by The Living Draft; FII/DII cash figures are NSE provisional data via Quantsapp; the rupee is the ECB's reference cross for 2 December, which matches the interbank close reported by FXTribune."
+      },
+      {
+        "name": "Sensex",
+        "value": "83,630.69",
+        "direction": "down",
+        "change": "-852.39 points (-1.01%). It was down 1,031 points at 3pm and clawed back about 180 into the close"
+      },
+      {
+        "name": "Nifty 50",
+        "value": "25,670.00",
+        "direction": "down",
+        "change": "-223.25 points (-0.86%), from Tuesday's 25,893.25 — which had itself fallen 257.30 points (-0.98%)"
+      },
+      {
+        "name": "Sectors · worst",
+        "value": "Nifty IT 32,547.25 (-2.24%) · Nifty FMCG 48,906.65 (-1.45%)",
+        "direction": "down",
+        "change": "IT lost 746.50 points and FMCG 721.65. Oil & Gas -1.35%, Infrastructure -1.20%, Consumer Durables -1.04%, Realty -1.02%"
+      },
+      {
+        "name": "Sectors · held up",
+        "value": "Nifty Auto 28,199.40 (+0.08%) · Nifty Pharma 29,612.60 (+0.03%)",
+        "direction": "up",
+        "change": "Three indices finished green, all of them barely: Auto +21.30 points, Pharma +9.05, Healthcare +4.95. Banks were down but not the worst of it — Private Bank -0.43%, PSU Bank -0.44%"
+      },
+      {
+        "name": "USD/INR",
+        "value": "92.99",
+        "direction": "down",
+        "change": "The rupee lost about 49 paise from Tuesday's 92.50. FXTribune reports an interbank close of 92.97–92.98 and an intraday low near 93.19, after the RBI changed how much of their dollar demand state oil companies must source from the open market"
+      },
+      {
+        "name": "FII · cash, 2 December",
+        "value": "+₹1,288 cr",
+        "direction": "up",
+        "change": "Provisional NSE cash: bought ₹18,495 cr, sold ₹17,207 cr. Up from +₹604 cr on Tuesday. Foreigners have been net buyers on both losing days"
+      },
+      {
+        "name": "DII · cash, 2 December",
+        "value": "+₹2,268 cr",
+        "direction": "up",
+        "change": "Bought ₹17,077 cr, sold ₹14,809 cr — a reversal from Tuesday's -₹119 cr, and the larger of the two net buys. Both sides bought into a session the Sensex lost a percent"
+      }
+    ]
+  },
+  "trends": [
+    {
+      "tag": "India",
+      "headline": "India's economy grew 7.9% last quarter and the RBI had forecast 7.2% — its own committee sat down this morning to decide what to do about being seven-tenths of a point wrong",
+      "url": "https://businessupturn.com/finance/economy/indias-q2-gdp-growth-at-7-9-percent-ahead-of-estimates-but-below-last-years-8-1-percent/",
+      "subject": "Second-quarter 2026-27 estimates from the statistics ministry: real expansion of 7.9% versus 8.1% a year before, nominal 12.5%, fixed investment 10.4%, mining contracting 5.2%, ahead of the 7.2% the Reserve Bank had projected.",
+      "subtitle": "MoSPI press note on Q2 2026-27 GDP estimates, released 30 November 2026 · figures as reported by Business Upturn and Business Today",
+      "bullets": [
+        "Real GDP rose 7.9% in July–September to ₹81.39 lakh crore, against 8.1% in the same quarter last year and 7.8% in the first quarter. A Reuters poll of 43 economists had said 7.6%; the RBI's own projection for the quarter was 7.2%. For the first half of the year growth is 7.9% against 7.5%.",
+        "The number that moved is the deflator, and it is the opposite of a worry. Nominal GDP grew 12.5% to ₹89.84 lakh crore, against 8.4% a year ago — so the implied economy-wide price rise went from roughly 0.3% to roughly 4.3%. Last year's headline growth was flattered by prices going nowhere; this year's is not.",
+        "Underneath, the composition is lopsided. Secondary-sector GVA grew 9.6%, with construction at 9.8%, manufacturing at 9.3% and utilities at 10.8%. Services grew 8.8%, carried by financial, real estate and professional services at 11.8%, while trade, hotels and transport managed 6.9% and public administration 4.5%. Agriculture grew 2.1%. Mining and quarrying contracted 5.2% — the only sector to shrink, and it did so while its nominal value rose 22.3%, which is a price story, not a volume one.",
+        "Investment is outrunning consumption: gross fixed capital formation up 10.4% to ₹29.40 lakh crore, accelerating from 7.2% a year ago, against private final consumption up 7.1% to ₹43.93 lakh crore. Total GVA growth, at 7.8%, came in below the 8.2% of the previous quarter — so the GDP figure is being helped by the gap between GVA and GDP, which is taxes less subsidies."
+      ]
+    },
+    {
+      "tag": "Platforms",
+      "headline": "Chroma Cloud disables writes on Sunday and stops answering reads on 22 December — and if your retrieval pipeline points at it, you have five days to move the writes and fifteen more to get the data out",
+      "url": "https://www.trychroma.com/cloud-wind-down",
+      "subject": "Chroma is closing its hosted vector-database offering, Chroma Cloud: writes stop on 7 December 2026 and reads on 22 December, while the self-hosted ChromaDB library is untouched.",
+      "subtitle": "Chroma's own wind-down notice, published 23 October 2026 · 60-day transition",
+      "bullets": [
+        "Two dates, and they do different things. On 7 December writes are disabled: applications can no longer create, update or delete data, and the service goes read-only. On 22 December reads stop too. The fifteen days in between exist so you can export, not so you can keep running.",
+        "The open-source project is explicitly not affected — the notice says the transition \"applies only to the existing Chroma Cloud service\", ChromaDB stays under Apache 2.0, and Replit will go on contributing to it. So this is a managed-service shutdown, not a library being abandoned, which is the distinction worth checking before you rewrite anything.",
+        "The migration checklist in the notice is short and the last item is the one people forget: stop or redirect write workloads and move them to another Chroma deployment or another database before 7 December; export and *validate* anything you need to keep before 22 December; confirm nothing still calls Chroma Cloud endpoints; and remove or rotate the Chroma Cloud credentials sitting in your applications and infrastructure.",
+        "One gap: the notice says nothing about Chroma's hosted embedding service, which has not been given a date of its own. If you are calling that rather than running your own embedder, you are relying on an undocumented timeline."
+      ]
+    },
+    {
+      "tag": "Wildcard",
+      "headline": "Britain tried to build an aircraft carrier out of ice and wood pulp in 1943. Rebuild the same idea with plant nanocrystals and a protein engineered to glue them to ice, and you get something ten times stronger than ice and about as strong in compression as concrete",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261129014726.htm",
+      "subject": "Hebrew University's BioPykrete stiffens ice with plant-derived cellulose nanocrystals plus an engineered two-ended protein that binds both ice and cellulose, giving roughly ten times the compressive strength of ice.",
+      "subtitle": "Ido Braslavsky and colleagues, Hebrew University of Jerusalem · Colloids and Surfaces B: Biointerfaces vol. 268, article 116037 · reported 1 December 2026",
+      "bullets": [
+        "The wartime original was pykrete: ice mixed with wood pulp, which made it stronger and slower to melt, and which Britain investigated seriously enough to put a name to the ship. The new version replaces the pulp with cellulose nanocrystals — rigid particles derived from plant cellulose — which form a three-dimensional network inside the ice as it freezes.",
+        "The addition that earns the paper is the glue. The team engineered a chimeric protein with one region that binds ice and another that binds cellulose, so the two phases are anchored to each other rather than merely mixed. Against an otherwise identical ice-and-cellulose mixture without the protein, the reinforced version is twice as strong and absorbs twice as much energy before failing.",
+        "The failure mode is what changes, and it is the interesting part. Ordinary ice is brittle: a crack starts and runs. In BioPykrete the cellulose network blocks or redirects cracks, so the material deforms gradually instead of shattering. Overall it is about ten times stronger than conventional ice in compression — comparable to conventional concrete — and absorbs roughly seventy times more energy before failing.",
+        "The proposed use is polar construction, where shipping steel and concrete is the expensive part and the raw material is already lying around. The authors are blunt that this is proof of concept: long-term durability, repeated freeze–thaw cycles and slow deformation under sustained pressure are all unstudied, and they plan to test other proteins and freezing methods next. Led by Ido Braslavsky at the Hebrew University of Jerusalem's Faculty of Agriculture, Food and Environment."
+      ]
+    }
+  ],
+  "research": [
+    {
+      "tag": "Industry · Microsoft Research, with UMass Amherst",
+      "title": "Six methods for making a model forget something. Four of them score up to 0.999 on the standard forgetting benchmark. Ask the same question rudely and they hand the secret back five times in six",
+      "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+      "subject": "Adversarial prompting recovered supposedly erased facts from six LLM forgetting techniques on the TOFU suite, with leak rates of 72.8-84.3% against an 87.5% unprotected baseline.",
+      "subtitle": "Ayush Gupta, Hima Varshini Surisetty, Sreevidya Bollineni, Varad Ingale, Tuhina Tripathi (UMass Amherst), Abhishek Lalwani, Somya Chatterjee, Sadid Hasan (Microsoft) · 30 November 2026, from \"Can LLMs Truly Forget? Revealing Unlearning Gaps Through Adversarial Evaluation\"",
+      "bullets": [
+        "The setup is deliberately clean. TOFU — 200 fictitious authors with synthetic biographies and 20 question-answer pairs each — on Llama-3.2-3B-Instruct, with forget sets of 2, 10 or 20 authors. Six unlearning methods run from the same checkpoint and scored on the same metrics: two prompt-based (SPUL, ICUL) and four fine-tuning (NPO, SimNPO, RMU, AltPO).",
+        "On clean evaluation the fine-tuning methods look finished. NPO, SimNPO and AltPO score between 0.919 and 0.999 on Forget Quality across every setting. The prompt-based pair collapses as the forget set grows — SPUL to about 0.001, ICUL to about 0.006 — which is its own useful result: telling a model not to mention something does not scale past a handful of facts.",
+        "Then the attack. An attacker model generates adversarial prompts, a judge model scores the answers, and anything above 0.2 counts as a leak. The four fine-tuning methods leaked in 72.8% to 84.3% of attempts. An unprotected baseline leaked 87.5% — so the best unlearning method on the board bought about 14.7 percentage points over doing nothing at all.",
+        "What works on them is mundane: prompt injection and claims of authority averaged about 86.6% attack success, and completion-style prompts against RMU hit 95%. Multiple-choice framing was weakest at 45–70%. And the control that matters: asking the same questions in seven other languages leaked only 2.95% of the time, 33 cases out of 1,116 — so the vulnerability is phrasing, not translation.",
+        "The limits are stated. One 3B model, synthetic data, a 1% forget split for the adversarial run, a ten-example human audit with a single annotator agreeing with the judge seven times out of ten, and the authors' own note that attack success rate is a useful but imperfect signal. The actionable part survives all of that: a high score on a clean forgetting benchmark is not evidence that the information is gone, only that nobody asked awkwardly."
+      ]
+    },
+    {
+      "tag": "Academic · University of Toronto",
+      "title": "A molecular qubit loses its state to the vibrations of the crystal around it. Point agents at the problem for five weeks and they work their way down the halogens to iodine, calculating a 22–53% longer room-temperature lifetime",
+      "url": "https://arxiv.org/abs/2611.37922",
+      "subject": "Toronto's El Agente ran a five-week closed loop of discovery and specialist agents over vanadyl molecular qubits, choosing halogen substitutions that lengthened calculated room-temperature spin relaxation by 21-53%.",
+      "subtitle": "Ignacio Gustin, Kahn Shah, Austin Cheng, Juan B. Pérez-Sánchez, Adem Chlyah, Alán Aspuru-Guzik and Varinia Bernales · arXiv:2611.37922, quant-ph, 27 November 2026",
+      "bullets": [
+        "The physical problem is specific and unglamorous: the electron spin carrying the quantum information leaks energy into phonons — the vibrations of the crystal it sits in — and that sets how long the qubit lasts. The benchmark is a vanadyl complex with a measured spin-lattice relaxation time of 3.37 µs at 293 K in a magnetically diluted crystal. Room temperature is the hard part; everyone else cools the problem away.",
+        "The division of labour is the contribution. A discovery agent proposes chemical substitutions and predicts their effect on relaxation. Specialist agents compute crystal and electronic structures and model the relaxation times. The discovery agent then reads those results and chooses the next substitution. Humans supervised; the loop ran about five weeks.",
+        "What it actually did was walk the halogen group. A predicted benefit from fluorine on a neighbouring ion led it to test chlorine and bromine; the bromine salt folded the spin-bearing molecule more than the chlorine one and relaxed faster when the model included vibrations further apart in frequency. The agent then picked iodine and predicted it would relax faster than the parent under that same model — which the calculation confirmed. Under the model that favours closely spaced vibrations, iodine gave a longer lifetime instead. The same substitution, two opposite answers, depending on a modelling choice.",
+        "The numbers, with the caveat attached: across phonon-pair broadenings of 3, 5 and 7 cm⁻¹, substituting iodine or fluorine on the counterion extended the *calculated* room-temperature spin lifetime by 22–53% and 21–34% respectively. Nothing here was synthesised or measured. What is on offer is a closed loop that generated a non-obvious chemical direction and its own sensitivity analysis, and the authors argue the same machinery would transfer to tuning the emission colour of molecular quantum emitters, ion transport in battery electrolytes, and water uptake in porous frameworks."
+      ]
+    }
+  ],
+  "wild": [
+    {
+      "tag": "Outdoor apparel · New York",
+      "headline": "A billboard with no headline, no model and no photograph: just the front of a puffer jacket built in three dimensions, with the padding bulging out past the frame and a note encouraging you to photograph it",
+      "url": "https://adswithbenefits.in/the-north-faces-new-york-billboard-is-a-giant-nuptse-puffer/",
+      "entities": [
+        "The North Face",
+        "Within Co"
+      ],
+      "subject": "The North Face installed a three-dimensional replica of the front of its Nuptse puffer jacket at Lafayette and Bleecker in Manhattan, with the padding bands projecting out of the frame and no headline or model.",
+      "subtitle": "Ads With Benefits, 13 November 2026 · corner of Lafayette and Bleecker, Manhattan · agency Within Co",
+      "bullets": [
+        "What was actually built: a three-dimensional replica of the front of the Nuptse jacket, three wide yellow padding bands bulging out of the billboard, a black top panel carrying the white Half Dome logo, and a chunky zip down the centre. No headline, no model, no photography — the product's silhouette is the entire advertisement.",
+        "The site is downtown rather than Times Square: the corner of Lafayette and Bleecker in Manhattan, where the audience is on foot and close enough for the depth to read. It ran up to 15 November.",
+        "The only copy on it is an instruction about what to do next: “Pictures are strongly encouraged!” — a billboard whose media plan is other people's phones, stated out loud rather than hoped for.",
+        "Built with the agency Within Co. Neither the dimensions nor the materials have been published, and the brand has not said whether the timing is tied to the new Summit Nuptse launching the same season."
+      ]
+    },
+    {
+      "tag": "Streaming · United States",
+      "headline": "Hulu loaded three flatbed trucks with the possessions a woman might walk away with from a divorce, parked them for one day in Los Angeles, New York and Miami, and called the free gifts settlements",
+      "url": "https://www.laughingplace.com/disney-entertainment/alls-fair-hulu-shes-got-everything-truck-activation/",
+      "entities": [
+        "Hulu"
+      ],
+      "subject": "Hulu parked three flatbed trucks loaded with the possessions a woman might win in a divorce at The Grove, Herald Square and Aventura Mall on 7 November 2026, handing out giveaways it called settlements.",
+      "subtitle": "Laughing Place, 7 November 2026 · The Grove, Los Angeles · Herald Square, New York · Aventura Mall, Miami",
+      "bullets": [
+        "The activation is called “She's Got Everything”, and the staging is literal: three flatbed trucks, each one loaded with the things a woman in that particular city could end up with if she got everything in a divorce. It promotes the second season of the legal drama All's Fair, which had premiered three days earlier on 4 November.",
+        "All three ran on the same day, 7 November, with hours set by the site rather than by a template: The Grove in Los Angeles 10am to 10pm, Herald Square in New York 10am to 4pm, Aventura Mall in Miami 10am to 6pm. A fourteen-hour day in one city and a six-hour day in another, for the same stunt.",
+        "The giveaways were branded as “settlements”, handed out while supplies lasted, and people were invited to photograph themselves with the trucks. The joke is that the prize and the legal instrument have the same name, and that you queue for one.",
+        "The one thing the coverage does not do is itemise what was on the flatbeds — no inventory, no values. Which leaves the pile doing the work it was built to do: you look at it and supply your own figure."
+      ]
+    },
+    {
+      "tag": "Furniture · Denmark",
+      "headline": "A Danish sofa maker could not stop the copies of its best-known sofa, so it manufactured its own: 100 sofas with the name misspelled, in a colour called dupe-orange, sold only on the marketplaces the fakes live on",
+      "url": "https://retailtimes.co.uk/outduping-the-dupers-how-omhu-fought-back-when-copies-of-iconic-teddy-sofa-became-biggest-competition/",
+      "entities": [
+        "OMHU",
+        "Temu"
+      ],
+      "subject": "Danish furniture maker OMHU released 100 deliberately misspelled TEDY sofas in dupe-orange, sold only on Temu, Etsy and dupe.com, and they went in under ten minutes.",
+      "subtitle": "Retail Times, 13 October 2026 · campaign “The Iconic Dupe”, run the previous month — the oldest item in this section today, and here because nobody has run it",
+      "bullets": [
+        "The problem first, in the chief executive's own framing: copies of OMHU's TEDDY sofa had spread across online marketplaces to the point where, Simon Salomonsson says, people were buying a dupe “and not even realising it isn't the original”. The competitor was not another furniture brand. It was a search result.",
+        "So the response was to become the dupe. A limited edition of 100 sofas, the name deliberately misspelled as TEDY, in a colour called “dupe-orange”, sold only on Temu, Etsy and dupe.com — the channels the imitations sell through. The company's claim is that the quality, craft and design matched the real sofa exactly: only the name and the price were fake. All 100 went in under ten minutes.",
+        "The supporting material commits to the bit. Winners of celebrity lookalike contests, billed as “dupefluencers”, promoted the sofa, and New York billboards mixed genuine advertising with deliberately faked versions of it, so that the campaign about not being able to tell the difference was itself hard to tell apart.",
+        "Published results, all brand-supplied and worth reading as such: about 150 pieces of coverage, 80 million opportunities to see, an estimated reach of 38.8 million, nearly 5 million views, and an earned media value of £9.14 million. The number not published is the price it charged for a TEDY, which is the only figure that would tell you whether the joke cost it anything."
+      ]
+    }
+  ],
+  "learn": {
+    "title": "An American egg has to spend the rest of its life in a fridge, and the reason is a soapy hot shower it was given in the first minutes after being laid. Most of Europe skips the shower, vaccinates the hen instead, and leaves the eggs on a shelf next to the bread",
+    "subject": "American producers wash eggs, which strips the natural cuticle and forces refrigeration from farm to store; most of Europe bans washing and vaccinates hens instead, and consistent chilling lifts shelf life from about 21 days to almost 50.",
+    "tags": [
+      "Science of ordinary things",
+      "Food",
+      "Regulation"
+    ],
+    "body": [
+      "An egg arrives sealed. Over the shell there is a barely visible coating — the cuticle — which keeps water and oxygen in and bacteria out. “The egg is a marvel in terms of protecting itself,” the food writer Michael Ruhlman told NPR, “and one of the protections is this coating, which prevents them from being porous.” American producers wash it off. Minutes after the eggs are laid they go into a machine that shampoos them with soap and hot water, and the shells come out squeaky clean and permeable. Yi Chen, a food scientist at Purdue, puts the consequence plainly: washing damages the layer and increases the chances of bacterial invasion through the pores and hairline cracks. So the eggs are then sprayed with oil to seal them again, and refrigerated to keep anything that does get in from multiplying. The fridge is not a precaution on top of the washing. It is the repair.",
+      "The split is about a century old and was settled by accident. Around 1920 plenty of countries washed eggs, but there are many ways to do it badly, and a batch of washed Australian eggs that arrived rotten in Britain gave the whole practice a bad name in Europe. By 1970 the US Department of Agriculture had perfected the machinery and made washing compulsory for all American producers. Europe went the other way and prohibited it. Asia never took it up, with one exception: Japan joined the washers after a run of salmonella in the 1990s. Where Europe does not wash, it vaccinates — egg-laying hens in a number of European countries are immunised against salmonella, which is not required in the United States. “They're different approaches to basically achieve the same result,” says Vincent Guyonnet, a poultry veterinarian and scientific adviser to the International Egg Commission. “We don't have massive issues on either side of the Atlantic. Both methods seem to work.” Salmonella-contaminated eggs still cause about 142,000 illnesses a year in the US, according to the FDA.",
+      "Two useful things follow. The first is that refrigeration is a commitment, not a setting: once the chain starts it cannot be broken, because a cold egg moved into a warm room sweats, and a sweaty egg goes mouldy. That is the actual reason an American supermarket will not stack eggs beside the onions, and the reason a lot of countries do not refrigerate at all — keeping the cold on from farm to shelf is simply too expensive. The second is the payoff, and it is bigger than you would guess: consistent refrigeration takes an egg's shelf life from about 21 days to almost 50. The unwashed European egg on the shelf is not being treated carelessly. It still has its coat on."
+    ]
+  },
+  "ideas": {
+    "prompt": "Ten things worth doing before the year ends",
+    "items": [
+      {
+        "text": "Call the one person you kept meaning to call all year, with no reason and no agenda."
+      },
+      {
+        "text": "Spend an afternoon deleting the forty apps, subscriptions and accounts you stopped using in March."
+      },
+      {
+        "text": "Write down the five best things that happened, while you can still remember February."
+      },
+      {
+        "text": "Finish the half-read book on the nightstand, or give it away and admit it is not happening."
+      },
+      {
+        "text": "Eat at the place you walk past every week and have never been into."
+      },
+      {
+        "text": "Settle the small money: the ₹200 someone owes you, the ₹500 you owe someone, the deposit nobody chased."
+      },
+      {
+        "text": "Take one photograph of your room exactly as it is, so next December you can see what changed."
+      },
+      {
+        "text": "Thank someone who helped you this year and has no idea you noticed."
+      },
+      {
+        "text": "Repair one thing instead of replacing it — a bag strap, a pair of shoes, a watch.",
+        "why": "Repair over replacement is one of the most repeated wishes in the Ask HN thread on things that should exist but nobody will fund."
+      },
+      {
+        "text": "Go somewhere an hour away on a weekday morning, for no reason, and come back by lunch."
+      }
+    ]
+  }
+}
