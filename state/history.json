@@ -12470,6 +12470,155 @@
         "sciencedaily.com",
         "trychroma.com"
       ]
+    },
+    {
+      "date": "2026-12-05",
+      "issue": 1,
+      "quote_text": [
+        "Confidential matters are not dealt with over the telephone, you'd better come here in person."
+      ],
+      "quote_author": [
+        "José Saramago"
+      ],
+      "idea_text": [
+        "A laptop designed for fifty years, where everything that wears out is a part you buy rather than a machine you replace.",
+        "A kettle sold with the four parts that always fail, and one screwdriver that opens all of them.",
+        "A school bag the shop that sold it will repair free, for as long as you own it.",
+        "One good pan, re-seasoned at the counter whenever you bring it back in.",
+        "A ceiling fan whose motor is rated in decades and whose blades are a separate purchase.",
+        "Spectacle frames that will take new lenses forever, with the hinge sold as a spare part.",
+        "A wallet that comes with a needle, a length of thread and a five-minute lesson.",
+        "Furniture that ships with a map of every joint, so the next owner can take it apart without breaking it.",
+        "A bicycle built only from parts a shop is willing to promise it will still stock in thirty years.",
+        "A repair logbook that lives with the object, so the fifth owner can read what the second one fixed."
+      ],
+      "idea_prompt": [
+        "Ten things that should be built to last a lifetime"
+      ],
+      "tip_text": [
+        "If you run Claude Code headless — `claude -p`, the SDK, a scheduled job — go and look at your exit codes before your next run. Version 2.1.337 makes those runs finish with `is_error: true` and exit 1 whenever auto mode could not check an action, so a pipeline that used to exit 0 while quietly skipping a step now fails loudly; set `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` only if you genuinely want the old silence back."
+      ],
+      "hn_id": [
+        "50744748",
+        "50749139",
+        "50755448",
+        "50749376",
+        "50744609"
+      ],
+      "link": [
+        "https://www.science.org/content/blog-post/stop-it-just-stop-it",
+        "https://www.superlogical.com/updates/rex-available-to-everyone",
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "https://openeurollm.eu/blog/prelude-announcement",
+        "https://blog.cloudflare.com/project-quantum-leap/",
+        "https://theprint.in/india/delhi-notifies-code-on-wages-rules-2026-lays-down-framework-for-minimum-wages-overtime-bonus/3116876/",
+        "https://docs.aws.amazon.com/infrastructure-composer/latest/dg/infrastructure-composer-end-of-support.html",
+        "https://gizmodo.com/historians-thought-the-colosseums-ghost-inscription-credited-war-plunder-they-may-be-wrong-2000848172",
+        "https://www.finavia.fi/en/newsroom/2026/worlds-first-emotional-baggage-drop-was-introduced-helsinki-airport",
+        "https://www.eventmarketer.com/article/build-a-bear-orlando-immersive-workshop/",
+        "https://www.nycforfree.co/events/2026-wrapped-presents-superfan-shop",
+        "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+        "https://arxiv.org/abs/2612.05007"
+      ],
+      "subject": [
+        "Delhi's wage-code notification fixes the capital's pay arithmetic: an hourly rate is one-eighth of a day, a salary is twenty-six of them.",
+        "Amazon switches off the standalone Infrastructure Composer console on 7 December 2026 and refuses, as policy, to blog about it.",
+        "A Warwick laser scan of the Colosseum's dowel holes credits Domitian's trapdoor machinery, not Titus's Jerusalem plunder.",
+        "Finavia shredded arriving passengers' handwritten worries at an Emotional Baggage Desk in Helsinki's arrivals hall for one day.",
+        "Build-A-Bear's Icon Park flagship: twenty scent tubes, twelve stuffing machines, a two-storey heart chandelier and an indoor slide.",
+        "Spotify's Superfan Shop charged for artist merchandise in Wrapped listening minutes, three tiers, one Friday afternoon.",
+        "Commitment tuning: a single Tsallis q slides RLVR into maximum likelihood, so GARL bootstraps rationales from bare answers.",
+        "Semantic irreversibility: a transformer's dislike of chunk-reversed text rises with reasoning skill and beats next-token loss at predicting it.",
+        "James Ritty built the cash register to catch his own bartenders; prices ending in 99 made clerks open the drawer and log the sale."
+      ],
+      "brand": [
+        "Finavia",
+        "Helsinki Airport",
+        "Helsinki Partners",
+        "Block Report",
+        "Retail24",
+        "Build-A-Bear",
+        "Icon Park",
+        "Spotify",
+        "Bowery"
+      ],
+      "brand_mention": [
+        "Finland's",
+        "Helsinki Partners",
+        "Leena Lassila",
+        "Hanna Hämäläinen",
+        "Finavia",
+        "Helsinki Airport",
+        "St Louis",
+        "Icon Park",
+        "Scent Bar",
+        "Scent Finder",
+        "Heart Ceremony",
+        "Design Studio",
+        "Bakeshop",
+        "Celebration Terrace",
+        "Orlando Eye",
+        "Wrapped",
+        "Minutes Listened",
+        "ADÉLA",
+        "Anderson",
+        "Paak",
+        "Cordae",
+        "Ella Langley",
+        "KATSEYE",
+        "KAROL G",
+        "Lil Baby",
+        "Olivia Rodrigo",
+        "Yung Miami",
+        "Zara Larsson",
+        "RSVP"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "Delhi has finally written the rules that make one of the four central labour codes operable in the capital, and the arithmetic buried in them is the part to read: an hourly wage is the daily wage divided by eight, a monthly wage is the daily wage times 26"
+        ],
+        [
+          "trends",
+          "AWS switches off the standalone Infrastructure Composer console on Monday, and the line worth reading is in the FAQ: there will be no blog post about it, because AWS policy says blog posts are not used to announce that a service is going away"
+        ],
+        [
+          "trends",
+          "For thirty years the Colosseum's lost dedication has been read as a monument paid for with the spoils of Jerusalem. A laser scan of the holes the letters left behind suggests it may be about Domitian's trapdoors instead"
+        ],
+        [
+          "wild",
+          "Helsinki Airport put a desk in its arrivals hall for one day, staffed by what it called a trained emotional baggage handler, where arriving passengers wrote their worries on a form and watched them go into a shredder"
+        ],
+        [
+          "wild",
+          "Build-A-Bear's biggest shop yet runs over three floors and includes a scent bar with twenty tubes, twelve stuffing machines where an ordinary store has one, a two-storey heart-shaped chandelier, a slide between floors and a bakery on the roof terrace"
+        ],
+        [
+          "wild",
+          "Spotify opened a shop on the Bowery for one afternoon in which nothing had a price tag. You showed the app how many minutes you had listened to this year, and your own listening total decided what you were allowed to take home"
+        ],
+        [
+          "research",
+          "Train a reasoning model from question-and-answer pairs alone, with no written-out rationales, by turning one knob that slides between reinforcement learning and supervised fine-tuning. The setting that escapes a cold start fastest is also the one that breaks first on noisy labels"
+        ],
+        [
+          "research",
+          "Language runs forwards. Measure how strongly a model prefers a text in its original order over the same chunks reversed, and the number rises with reasoning ability — tracking task performance more closely than the loss the model was actually trained on"
+        ],
+        [
+          "learn",
+          "The cash register was not invented to serve customers. It was invented to catch bartenders stealing — and the 99 at the end of a price tag is part of the same machine"
+        ]
+      ],
+      "editorial_domains": [
+        "docs.aws.amazon.com",
+        "eventmarketer.com",
+        "finavia.fi",
+        "gizmodo.com",
+        "nycforfree.co",
+        "theprint.in"
+      ]
     }
   ]
 }

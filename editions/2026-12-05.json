@@ -1,0 +1,336 @@
+{
+  "date_line": "Saturday, 5 December 2026",
+  "issue": 1,
+  "preheader": "Samuel Johnson on the one kind of imitation that always ends badly; the new exit code that will turn your headless Claude Code runs red; Derek Lowe's reply to the claim that cancer will be a relic of the past inside a decade; Rex dropping its waitlist with no account and no telemetry; Qwen4 putting three-quarters of its mixing layers on linear attention and a million-token context under Apache 2.0; Prelude 9B, ten trillion tokens on 1,024 GPUs and deliberately not a chatbot; Cloudflare pulling its post-quantum deadline forward to 2027; Friday's close after the Reserve Bank's 50-basis-point surprise; Delhi finally writing the rules that make the wage code work, and the number 26 hidden in them; AWS switching off a console on Monday with no blog post, by policy; a laser scan suggesting the Colosseum's lost dedication is about trapdoors, not the sack of Jerusalem; one knob that turns reinforcement learning into supervised fine-tuning, and the setting that breaks on noisy labels; a measure of how much a model minds having its sentences reversed, which predicts reasoning better than the loss it was trained on; a shredder in Helsinki arrivals staffed by a trained emotional baggage handler; twenty scent tubes and a two-storey heart chandelier in Orlando; a shop on the Bowery where your listening minutes were the only currency; why the cash register was invented to catch bartenders and why prices end in 99; and ten things that should be built to last a lifetime.",
+  "quote": {
+    "text": "Confidential matters are not dealt with over the telephone, you'd better come here in person.",
+    "author": "José Saramago",
+    "source_url": "https://www.goodreads.com/quotes/tag/bureaucracy",
+    "note": "In *Blindness* this is said down a telephone line, in a city where an epidemic has left almost everybody unable to see, by an official who will not explain himself to someone who cannot come. It is the exact shape of every rule that protects a procedure instead of the person it was written for — and it never sounds unreasonable while it is being said."
+  },
+  "agent_craft": {
+    "items": [
+      {
+        "text": "If you run Claude Code headless — `claude -p`, the SDK, a scheduled job — go and look at your exit codes before your next run. Version 2.1.337 makes those runs finish with `is_error: true` and exit 1 whenever auto mode could not check an action, so a pipeline that used to exit 0 while quietly skipping a step now fails loudly; set `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` only if you genuinely want the old silence back.",
+        "source": "Claude Code changelog, v2.1.337 (4 December 2026)",
+        "url": "https://code.claude.com/docs/en/changelog"
+      }
+    ]
+  },
+  "hn": [
+    {
+      "title": "A medicinal chemist's reply to the claim that cancer, Alzheimer's and heart disease will be “relics of the past” in under a decade: people have been saying this since at least 2003, and the only responsible answer is to stop saying it and go and do the work",
+      "url": "https://www.science.org/content/blog-post/stop-it-just-stop-it",
+      "hn_url": "https://news.ycombinator.com/item?id=50744748",
+      "points": 1288,
+      "comments": 833,
+      "bullets": [
+        "The trigger is a line from Anthropic's Dario Amodei in a video presentation made in the run-up to the company's IPO: “. . .cancer, Alzheimer's, heart disease, mental illness — these will be relics of the past in, I think, less than a decade”. Derek Lowe has been answering versions of this on In the Pipeline since 2007.",
+        "His first point is that the genre is not new. He links his own 2016 reply to Microsoft talking about curing cancer in five to ten years, and a 2025 post on similar statements from DeepMind's Demis Hassabis.",
+        "His second point is that it is not a Silicon Valley disease. The two examples he singles out as people who should have known better both come from medicine: the then-head of the FDA, who in 2003 wanted to “eliminate suffering and death” from cancer by 2015, and the head of the Fred Hutchinson Cancer Institute, who said in 2015 that “it is actually plausible that in ten years we will have cures and therapies for most, if not all, human cancers”.",
+        "The ask is narrow and the sentence is the whole post: “Stop talking about how we're going to cure cancer and everything else in X number of years (or just Real Soon Now in general) and spend more time going out and doing it.” He concedes why it keeps happening — it is more fun, it grabs headlines, and it juices up an upcoming IPO.",
+        "Worth noting the dates. The post went up on 13 November and reached the Hacker News front page three weeks later, which is its own small comment on how long this argument stays live."
+      ]
+    },
+    {
+      "title": "Rex, a terminal with a session multiplexer built into the back of it, has dropped its waitlist: free, no account, no telemetry, and sessions that survive a reboot",
+      "url": "https://www.superlogical.com/updates/rex-available-to-everyone",
+      "hn_url": "https://news.ycombinator.com/item?id=50749139",
+      "points": 1069,
+      "comments": 374,
+      "bullets": [
+        "What it actually is: a terminal front-end paired with a multiplexer back-end, from Superlogical. The post, by Alasdair Monk on 3 December, frames it as the first step toward “a multiplexer for all work”.",
+        "The gate is gone. No waitlist, no invite, no account. Public testing started on 5 October, about 140,000 early-access invitations went out, and the post claims tens of thousands of daily users.",
+        "What ships today: Rex for macOS (15 or later, and it can run its own server or connect to someone else's), Rex for iPhone and iPad (iOS 26 or later), and Rex Server for Linux, Windows and FreeBSD. A native Linux client is promised for the new year; the Windows client is in alpha with a public release expected early 2027.",
+        "The remote story is the reason to care. Sessions persist across disconnects and reboots, it connects over SSH, Unix sockets or Tailscale, and it will carry clipboard text and images between machines.",
+        "Scripting is first-class: the Rex CLI can run a command in a pane, wait for it, read its output and stream events, and `rex do` drives the whole thing from Lua. Elsewhere, a command palette, custom keybindings, 41 built-in themes, and an Activity Mode that sorts processes into working, waiting and done. Free, self-hostable, and the post states no telemetry, analytics or tracking."
+      ]
+    },
+    {
+      "title": "Qwen4-35B-A3B: 35B parameters with 3B active, a million-token context, and only one mixing layer in four actually doing attention — released Apache 2.0",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "hn_url": "https://news.ycombinator.com/item?id=50755448",
+      "points": 972,
+      "comments": 238,
+      "bullets": [
+        "The shape: 35B total parameters with 3B activated per token, plus 20B of n-gram embedding parameters and 2B of multi-token-prediction parameters — which is why the Hub's file info shows 57B of weights. Forty layers, hidden dimension 2048.",
+        "The architecture is the news. Ten repeating blocks, each made of three Gated DeltaNet → MoE units followed by one Qwen Sparse Attention → MoE unit. Three-quarters of the mixing is linear-attention rather than attention, and the sparse attention that remains indexes a budget of 512 blocks or 2,048 tokens, with 16 query heads to 2 KV heads at head dimension 256.",
+        "Mixture of experts: 256 experts, 8 routed plus 1 shared per token, expert intermediate dimension 512. An n-gram embedding table with 10,000,000 bigram and trigram entries sits at layer 2, and the padded vocabulary is 248,320.",
+        "Context is 1,048,576 tokens natively. Thinking is on by default, reasoning effort runs xhigh / high / low / off, and the card carries a warning worth reading twice: lowering reasoning effort can *increase* total latency on multi-turn agentic tasks.",
+        "The published numbers are thin and asterisked — Deep-SWE 61.8, GPQA Diamond 86.9, Terminal Bench 4.1 21.2 — with some agentic scores credited to Artificial Analysis and the Mercor APEX-Agents leaderboard and others to internal benchmarks. The card says the model shares architecture and training with the Qwen4-Max flagship; the citation block still says “Qwen3.8-Next”, so the naming has not caught up with the release."
+      ]
+    },
+    {
+      "title": "Prelude 9B, the first model out of the EU-funded OpenEuroLLM consortium: ten trillion tokens on 1,024 GPUs at CINECA, 35 languages, Apache 2.0, and deliberately not a chatbot",
+      "url": "https://openeurollm.eu/blog/prelude-announcement",
+      "hn_url": "https://news.ycombinator.com/item?id=50749376",
+      "points": 964,
+      "comments": 267,
+      "bullets": [
+        "What it is: a dense, decoder-only, text-only *base* model that follows the Qwen 3 architecture closely — 36 layers, untied embeddings, RoPE, WSD training. The consortium is co-funded by the European Union under the Digital Europe Programme, grant agreement 101195233, under the tagline “Transparent AI for Europe”.",
+        "The run: about 10 trillion tokens on the Leonardo supercomputer at CINECA using 1,024 GPUs, trained at 4K context and later extended to 256k. The tokeniser is a 256k SentencePiece BPE built for European languages, with a 128k variant also released.",
+        "The data mix is named in full — DCLM, Nemotron-CC, FinePDFs, HPLT 3.0, MultiSynt/MT, Starcoder, Olmo-mix, MegaMath, FineMath — and is roughly 80% English, maths and code, with the remaining 20% spread across the other languages. Thirty-five languages in total, Europe-weighted.",
+        "The claims: consistently among the strongest open models on multilingual benchmarks including Belebele, Global MMLU, INCLUDE, MultiBLiMP and xHellaSwag, and broadly competitive with other fully open models of its size on decontaminated English. German, Norwegian and Finnish get in-depth evaluations of their own.",
+        "The release is the actual product: base model, pre- and post-anneal checkpoints, intermediate checkpoints, training data, configuration and code, Weights & Biases logs and evaluation results, all Apache 2.0. It is not instruction-tuned, aligned or safety-filtered, has no conversational ability or tool use, and its knowledge stops at the end of 2025. The authors warn against deploying it as a chatbot; an instruct version is “a few weeks” away."
+      ]
+    },
+    {
+      "title": "Cloudflare has pulled its deadline for being entirely post-quantum forward from 2029 to the end of 2027, and one of the reasons it gives is AI-accelerated research",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "hn_url": "https://news.ycombinator.com/item?id=50744609",
+      "points": 910,
+      "comments": 459,
+      "bullets": [
+        "The commitment: every system that depends on RSA or elliptic-curve cryptography moves to post-quantum by the end of 2027, two years earlier than the previous target. The post cites a joint statement from the NSA, CISA and the Office of the National Cyber Director saying recent advances “do not present an immediate and widespread threat to that cryptography” — and accelerates anyway.",
+        "Where it already is: 73% of browser-generated connections to Cloudflare are post-quantum encrypted, per Cloudflare Radar, and visitor-to-Cloudflare post-quantum encryption has been on by default since 2022.",
+        "What is still classical is identity, not secrecy. Encryption went first because traffic recorded today can be decrypted later; authentication cannot be attacked retroactively, so certificates were left for round two — and that is now the main remaining gap.",
+        "The schedule: key components including the internal certificate authority post-quantum by the end of 2026; ready to issue post-quantum Merkle Tree Certificates for the WebPKI in Q1 2027, with Cloudflare's own post-quantum CA launching early next year; post-quantum JWT tokens and post-quantum encrypted *and* authenticated TLS and SSH in Q2 2027; all products and internal infrastructure by the end of 2027, at which point critical vendors will also be required to protect Cloudflare's data this way.",
+        "Product state today: origin connections already support post-quantum encryption and post-quantum authentication with a private CA; Cloudflare Tunnel has the encryption with authentication “coming soon”; Cloudflare One supports post-quantum key agreement on every on-ramp and off-ramp including IPsec, with certificate support in progress. It has been free to customers and the post says it stays free. The post names no algorithms."
+      ]
+    }
+  ],
+  "markets": {
+    "indices": [
+      {
+        "name": "Session",
+        "value": "Friday 4 December 2026 close — Indian markets are shut for the weekend, so these are the last completed session's numbers",
+        "direction": "flat",
+        "change": "The session was the Reserve Bank's. The Monetary Policy Committee raised the repo rate 50 basis points to 6%, double what most economists expected, on a 5–1 vote and with the stance left at “calibrated tightening”; equities went up anyway, snapping a three-session losing run. Index and sector levels below are the 4 December NSE and BSE closes as tabulated by DSIJ's closing bell, with the benchmark figures matching Upstox's wrap; FII/DII cash figures are NSE provisional data as published in Kotak Neo's FII/DII table; the rupee is the Reuters interbank close reported by Business Recorder. The sources disagree on the Nifty IT move — two of three put it up 1.94%, which is also what the top-gainer list implies, and that is the figure used here."
+      },
+      {
+        "name": "Repo rate",
+        "value": "6.00%",
+        "direction": "up",
+        "change": "+50 bp from 5.50%, the first half-point move since September 2022, against a consensus of 25. CPI inflation hit 6.09% in October, through the top of the RBI's tolerance band; the FY27 inflation forecast went to 5.3% from 5.2% and the FY27 growth forecast to 7.5% from 7.1%. Governor Sanjay Malhotra said the hike was “not expected to have a significant impact on growth”, and the RBI said the “quantum and duration of the hiking cycle is unknown at this juncture”"
+      },
+      {
+        "name": "Sensex",
+        "value": "83,796.94",
+        "direction": "up",
+        "change": "+429.57 points (+0.52%), ending a three-session losing streak. Intraday high 84,178.36, so it gave back about 380 points into the close"
+      },
+      {
+        "name": "Nifty 50",
+        "value": "25,698.90",
+        "direction": "up",
+        "change": "+50.40 points (+0.20%). Intraday high 25,802.65 — a fifth of a percent held onto out of four-tenths earned"
+      },
+      {
+        "name": "Sectors · best",
+        "value": "Nifty PSU Bank +1.95% · Nifty IT +1.94% · Nifty Bank +1.33%",
+        "direction": "up",
+        "change": "Seven of twelve sector indices advanced: also FMCG +0.84%, Financial Services +0.42%, Realty +0.11%, Media +0.09%. The Nifty 50's top gainers were HCL Technologies +4.37%, Axis Bank +2.52%, Kotak Mahindra Bank +2.44%, Tech Mahindra +2% and TCS +1.84% — banks on the rate decision, IT on its own"
+      },
+      {
+        "name": "Sectors · worst",
+        "value": "Nifty Auto −0.62% · Nifty Energy −0.62%",
+        "direction": "down",
+        "change": "Five fell. Midcap Select −0.24%, Pharma −0.20%, Metal −0.19%. The sharpest Nifty 50 losses were UltraTech Cement −2.9%, Bajaj Finance −2.8%, Trent −2.63%, Bajaj Finserv −2.28% and Max Healthcare −2%"
+      },
+      {
+        "name": "Breadth",
+        "value": "1,673 advances · 1,945 declines",
+        "direction": "down",
+        "change": "Of 3,728 stocks traded on the NSE, 110 were unchanged. More stocks fell than rose on a day both benchmarks closed green — the rally was narrow and lived in large-cap banks and IT"
+      },
+      {
+        "name": "USD/INR",
+        "value": "92.97",
+        "direction": "flat",
+        "change": "One paisa weaker than Thursday's 92.96, and roughly flat across the week. Reuters attributes the resilience to the outsized hike, which lifted dollar-rupee forward premiums; importer and oil-company dollar demand and a firmer dollar pulled the other way. Bond yields rose on the decision"
+      },
+      {
+        "name": "FII · cash, 4 December",
+        "value": "−₹456 cr",
+        "direction": "down",
+        "change": "Provisional NSE cash: bought ₹12,452.48 cr, sold ₹12,908.79 cr, for a net −₹456.31 cr — a second straight session of foreign net selling"
+      },
+      {
+        "name": "DII · cash, 4 December",
+        "value": "+₹743 cr",
+        "direction": "up",
+        "change": "Bought ₹16,147.01 cr, sold ₹15,403.82 cr, for a net +₹743.19 cr. Domestic institutions more than covered the foreign selling, on gross volumes about 30% larger"
+      }
+    ]
+  },
+  "trends": [
+    {
+      "tag": "India",
+      "headline": "Delhi has finally written the rules that make one of the four central labour codes operable in the capital, and the arithmetic buried in them is the part to read: an hourly wage is the daily wage divided by eight, a monthly wage is the daily wage times 26",
+      "url": "https://theprint.in/india/delhi-notifies-code-on-wages-rules-2026-lays-down-framework-for-minimum-wages-overtime-bonus/3116876/",
+      "subject": "Delhi's wage-code notification fixes the capital's pay arithmetic: an hourly rate is one-eighth of a day, a salary is twenty-six of them.",
+      "subtitle": "PTI report via ThePrint, 3 December 2026 · Code on Wages (Delhi) Rules, 2026, notified by the Delhi Labour department",
+      "bullets": [
+        "The code itself is seven years old — the Code on Wages, 2019 — and came into force on 21 November 2025. What was missing was the state rules that turn a statute into something an employer can actually comply with. Delhi has now notified them.",
+        "The hours: eight hours is the normal working day for daily-paid employees, weekly hours are capped at 48, and every worker gets one rest day a week. Work on that rest day is paid at not less than twice the normal wage rate.",
+        "The conversions matter more than they look. An hourly rate is the daily wage divided by eight; a monthly rate is the daily wage multiplied by 26, not 30. That 26 is a quiet assumption that a month holds 26 working days, and it is what turns a daily minimum into a salary.",
+        "Variable dearness allowance is revised twice a year, before 1 April and before 1 October, against the average Consumer Price Index for Industrial Workers published by the Labour Bureau — so the floor moves with measured inflation rather than with a negotiation.",
+        "If a contractor fails to pay the minimum bonus to eligible workers, the principal employer has to, once the default is reported and confirmed. And the thing not in the notification: the actual minimum-wage amounts, which come later in separate government orders. The framework has arrived; the numbers have not."
+      ]
+    },
+    {
+      "tag": "Platform",
+      "headline": "AWS switches off the standalone Infrastructure Composer console on Monday, and the line worth reading is in the FAQ: there will be no blog post about it, because AWS policy says blog posts are not used to announce that a service is going away",
+      "url": "https://docs.aws.amazon.com/infrastructure-composer/latest/dg/infrastructure-composer-end-of-support.html",
+      "subject": "Amazon switches off the standalone Infrastructure Composer console on 7 December 2026 and refuses, as policy, to blog about it.",
+      "subtitle": "AWS documentation, Infrastructure Composer end of support · effective 7 December 2026",
+      "bullets": [
+        "The date, in the documentation's own words: “After December 7, 2026, you will no longer be able to use Infrastructure Composer.” New sign-ups were blocked by allowlist from 29 October; existing accounts keep the standalone console until Monday, after which `console.aws.amazon.com/composer` simply stops resolving.",
+        "The replacement is local rather than hosted. The same drag-and-drop canvas lives on in the AWS Toolkit for Visual Studio Code — open a CloudFormation or SAM template, press the Infrastructure Composer button, and nothing about that integration is changing.",
+        "Nothing you built disappears. Templates stored in Amazon S3 or on a local filesystem are untouched, and existing stacks, deployments and workflows keep working. There is also nothing to migrate at the API layer, because Infrastructure Composer never exposed a customer-facing API, SDK, CLI command or service endpoint.",
+        "Two buttons vanish elsewhere: “Export to Infrastructure Composer” in the Lambda console, and the same option in the Step Functions state-machine Actions menu. The version embedded in the CloudFormation console is being swapped for a new visual editor built directly into that console.",
+        "And the disclosure channel, verbatim: “Is there a blog post about this change? No. Per AWS policy, blog posts are not used to communicate service availability changes. All official information is available on the documentation page and through AWS Health notifications.” A retirement you find out about by reading the docs — which is worth knowing is the policy, not an oversight."
+      ]
+    },
+    {
+      "tag": "Wildcard",
+      "headline": "For thirty years the Colosseum's lost dedication has been read as a monument paid for with the spoils of Jerusalem. A laser scan of the holes the letters left behind suggests it may be about Domitian's trapdoors instead",
+      "url": "https://gizmodo.com/historians-thought-the-colosseums-ghost-inscription-credited-war-plunder-they-may-be-wrong-2000848172",
+      "subject": "A Warwick laser scan of the Colosseum's dowel holes credits Domitian's trapdoor machinery, not Titus's Jerusalem plunder.",
+      "subtitle": "Gizmodo, 2 December 2026 · Journal of Roman Archaeology, DOI 10.1017/S1047759426100981 · Alison Cooley and colleagues, University of Warwick",
+      "bullets": [
+        "What survives is not an inscription but its negative. The bronze letters were prised off in antiquity; the two large marble fragments, recovered at the Colosseum in 1813, carry only the dowel holes the letters were pinned into — hence “ghost inscription”. Alterations in the fifth century destroyed as many as half of the original holes.",
+        "Géza Alföldy's 1995 reconstruction read it as recording that the amphitheatre was built *ex manubiis*, from the spoils of war — in practice, Titus's capture of Jerusalem. It became the standard account. Alföldy's own caveats, including holes whose placement did not quite fit his text, got dropped along the way, and his hypothesis was increasingly presented as fact.",
+        "Warwick's historians and engineers scanned the blocks at high resolution, mapping how the front face had been cut back and the cross-section and depth of each hole, then looked for patterns and compared them with similar inscriptions. Alföldy had been working largely from drawings of the holes, which turn out not to be fully accurate.",
+        "Their alternative credits Titus's brother Domitian, and specifically the works below the floor: the tunnels and the mechanical system that lifted scenery and wild animals into the arena.",
+        "The framing is unusually careful for a result this quotable. Cooley: “Our work both supports and challenges different aspects of earlier work on the dedicatory inscription.” The paper concedes it is “entirely possible” that Alföldy was right. The claim is not that the old reading is wrong — it is that it should never have carried the authority it was given."
+      ]
+    }
+  ],
+  "research": [
+    {
+      "tag": "Industry · Google",
+      "title": "Train a reasoning model from question-and-answer pairs alone, with no written-out rationales, by turning one knob that slides between reinforcement learning and supervised fine-tuning. The setting that escapes a cold start fastest is also the one that breaks first on noisy labels",
+      "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+      "subject": "Commitment tuning: a single Tsallis q slides RLVR into maximum likelihood, so GARL bootstraps rationales from bare answers.",
+      "subtitle": "Chu-Cheng Lin and Eugene Ie, Google, 4 December 2026 · Google Research blog",
+      "bullets": [
+        "The problem is the standard recipe. You bootstrap reasoning with supervised fine-tuning on annotated reasoning traces, then apply RL from verifiable rewards. Three things go wrong: RLVR stalls when the model almost never gets the answer right to begin with, SFT cheerfully fits the noise in imperfect traces, and for robotics, cross-modal control and science the annotated traces barely exist.",
+        "The method folds both into one loss, J_Q, built on the Tsallis q-logarithm. At q = 0 it is RLVR — specifically the VeriFree algorithm. At q = 1 it is maximum likelihood, close to SFT. In between, commitment acts as a per-example gradient amplifier: each example's gradient is scaled by its current success probability raised to the power −q, so the least likely targets get pushed the hardest.",
+        "Cold start, measured: plain GRPO trained with no prompts and no reward shaping scored zero on all three benchmarks. GARL escapes above a per-model threshold — q ≥ 0.75 for Qwen 3 0.6B, q = 0.85 for Qwen 3 8B, and q = 0.5 on FinQA and HotPotQA or 0.75 on MuSiQue for Gemma 4 E4B.",
+        "Then the ordering reverses, which is the finding worth keeping. Corrupt 20% of FinQA's labels and at q = 1 pass@1 falls 29% relative (21.9 → 15.6), pass@16 falls 12% and majority vote 19%. At q = 0.75 nothing falls by more than 3%. The settings that break a cold start fastest are the most fragile under noise.",
+        "And the comparison that should not have worked: GARL trained cold still beat GRPO that was given prompts *and* reshaped rewards, by +1.5 to +2.0 points on majority-vote@16 for Qwen 3 0.6B, +3.7 to +6.9 for Qwen 3 8B and +2.8 to +29.7 for Gemma 4 E4B — even though GRPO was optimising the same reward the evaluation uses."
+      ]
+    },
+    {
+      "tag": "Academia · Princeton and the Institute for Advanced Study",
+      "title": "Language runs forwards. Measure how strongly a model prefers a text in its original order over the same chunks reversed, and the number rises with reasoning ability — tracking task performance more closely than the loss the model was actually trained on",
+      "url": "https://arxiv.org/abs/2612.05007",
+      "subject": "Semantic irreversibility: a transformer's dislike of chunk-reversed text rises with reasoning skill and beats next-token loss at predicting it.",
+      "subtitle": "arXiv:2612.05007, submitted 3 December 2026 · 24 pages, 14 figures · Junang Li and Weishun Zhong, Princeton University and the Institute for Advanced Study",
+      "bullets": [
+        "The measure takes one sentence to describe. Cut a text into intact chunks, reverse the order of the chunks, and ask how much more the model likes the original. That gap is semantic irreversibility — a scale-resolved probe rather than a single score.",
+        "It behaves like a physical quantity. Across corpora it follows a universal power law, and it decreases as the preserved chunks get larger: shuffle whole paragraphs and the model barely minds; shuffle at the scale of words and it minds a great deal.",
+        "Run it across pre-training and you get a trajectory rather than a number. Models become coherent over steadily longer spans, which the authors read as learning outward from local syntax to global discourse structure — the arrow of time in text being acquired at one scale after another.",
+        "Through post-training it rises with reasoning ability, and the comparative claim is the one they rest on: semantic irreversibility “aligns more closely with task performance than next-token prediction loss does”. Next-token loss is the quantity being optimised; a sensitivity to word order turns out to be the better predictor of what the model can do.",
+        "The honest caveat is that the listing gives no exponents, no model names and no benchmark table, so you cannot read the size of that gap off the abstract. Twenty-four pages, fourteen figures, and the figures are where the argument lives."
+      ]
+    }
+  ],
+  "wild": [
+    {
+      "tag": "Airports · Helsinki",
+      "headline": "Helsinki Airport put a desk in its arrivals hall for one day, staffed by what it called a trained emotional baggage handler, where arriving passengers wrote their worries on a form and watched them go into a shredder",
+      "url": "https://www.finavia.fi/en/newsroom/2026/worlds-first-emotional-baggage-drop-was-introduced-helsinki-airport",
+      "entities": [
+        "Finavia",
+        "Helsinki Airport",
+        "Helsinki Partners",
+        "Block Report",
+        "Retail24"
+      ],
+      "subject": "Finavia shredded arriving passengers' handwritten worries at an Emotional Baggage Desk in Helsinki's arrivals hall for one day.",
+      "subtitle": "Finavia newsroom, 2 December 2026 · Helsinki Airport arrivals hall, 30 November 2026 · concept Block Report, production Retail24",
+      "bullets": [
+        "The mechanic is a desk, a form, a pen and a shredder. A staff member described as a trained emotional baggage handler helped arriving passengers write down whatever was bothering them, then destroyed it in front of them. The shredded paper went to recycling.",
+        "The targeting is narrow and deliberate: British visitors, leaning on Finland's happiest-country-in-the-world positioning. The numbers Helsinki Partners put behind it were 91% of UK adults reporting high or very high stress in the past year, 64% saying worries about home follow them while travelling, 48% lying awake over health or finances, and 72% hiding how they actually feel.",
+        "There is a real finding underneath — that writing a worry down and then physically discarding it helps people let go of it — and the organisers were careful not to dress the desk up as anything more than a gesture.",
+        "Leena Lassila of Helsinki Partners said the limit out loud: “We cannot solve these problems for people.” Hanna Hämäläinen of Finavia gave the reason for choosing arrivals: “For many international visitors, the airport is their first point of contact with Finland.”",
+        "It ran for a single day and was never a service. The press release mentions, in the same breath, that Helsinki Airport has been recognised as the best airport in Europe — which is roughly the context in which a shredder in the arrivals hall reads as confidence rather than a cry for help."
+      ]
+    },
+    {
+      "tag": "Retail · Orlando",
+      "headline": "Build-A-Bear's biggest shop yet runs over three floors and includes a scent bar with twenty tubes, twelve stuffing machines where an ordinary store has one, a two-storey heart-shaped chandelier, a slide between floors and a bakery on the roof terrace",
+      "url": "https://www.eventmarketer.com/article/build-a-bear-orlando-immersive-workshop/",
+      "entities": [
+        "Build-A-Bear",
+        "Icon Park"
+      ],
+      "subject": "Build-A-Bear's Icon Park flagship: twenty scent tubes, twelve stuffing machines, a two-storey heart chandelier and an indoor slide.",
+      "subtitle": "Event Marketer, 13 November 2026 · Icon Park, Orlando · opened 5 November 2026",
+      "bullets": [
+        "The scale is the stunt. The company has 650-plus stores and has been at this since one shop in St Louis in October 1997; this one spans three floors at Icon Park and carries the largest plush selection of any of them, including animals you can only get at that address.",
+        "The Scent Bar holds 20 scents in tubes, on tables built at three different heights, and a Scent Finder quiz recommends a blend off three questions. Beside it, sound booths let you drop songs, sound effects, character voices or a 6-to-30-second recording of your own voice inside the toy.",
+        "The stuffing station has a dozen machines where a typical store has one or two. The Heart Ceremony — warming the heart before it goes in — now happens under a heart-shaped chandelier two storeys tall.",
+        "Second floor: themed rooms, birthday party rooms, an appointment-only Design Studio for fully custom plush, a giant spinning bear sculpture, and a slide down to the ground floor. Third floor: a Bakeshop doing brownies, pretzels, cheesecake, cake pops, cupcakes and cookies, with decorate-your-own, opening onto an open-air Celebration Terrace above the Orlando Eye.",
+        "Read it as an argument rather than a shop. Every step that used to be a counter — choose, scent, stuff, dress, name — has been promoted to a room you walk through, which is a theory about what people are actually buying."
+      ]
+    },
+    {
+      "tag": "Music · New York",
+      "headline": "Spotify opened a shop on the Bowery for one afternoon in which nothing had a price tag. You showed the app how many minutes you had listened to this year, and your own listening total decided what you were allowed to take home",
+      "url": "https://www.nycforfree.co/events/2026-wrapped-presents-superfan-shop",
+      "entities": [
+        "Spotify"
+      ],
+      "subject": "Spotify's Superfan Shop charged for artist merchandise in Wrapped listening minutes, three tiers, one Friday afternoon.",
+      "subtitle": "NYC for Free event listing · 213 Bowery, Lower East Side · Friday 4 December 2026, 2pm until sold out",
+      "bullets": [
+        "The currency was your own listening history. Entry was free to anyone 18 or over; what you could take was decided by your 2026 Wrapped “Minutes Listened” figure, across three tiers. First come, first served, from 2pm until the stock was gone.",
+        "Nothing in the shop carried a price. The merchandise came from ADÉLA, Anderson .Paak, Cordae, Ella Langley, KATSEYE, KAROL G, Lil Baby, sombr, Olivia Rodrigo, Yung Miami and Zara Larsson, alongside a limited-edition 2026 Wrapped capsule collection.",
+        "The address was listed as to-be-announced and sent to people who had registered interest — while the listing is explicit that an RSVP was neither required nor any guarantee of getting in. Which is how a free shop manufactures a queue.",
+        "The advertised closing time was not a time. It was “until sold out”, in a shop where nothing was for sale.",
+        "The neat inversion is what gets rewarded. A loyalty scheme normally pays you back for money spent; this one paid out on hours of attention you had already given away for nothing, and then turned the receipt into the ticket."
+      ]
+    }
+  ],
+  "learn": {
+    "title": "The cash register was not invented to serve customers. It was invented to catch bartenders stealing — and the 99 at the end of a price tag is part of the same machine",
+    "subject": "James Ritty built the cash register to catch his own bartenders; prices ending in 99 made clerks open the drawer and log the sale.",
+    "tags": [
+      "Origin stories"
+    ],
+    "body": [
+      "James Ritty's saloon in Dayton, Ohio was always busy and never very profitable. He was fairly sure his bartenders were pocketing payments rather than putting them in the till, and he could not prove it, because nothing anywhere recorded that a drink had been sold. On a steamboat crossing to Europe in 1878 he became fascinated by a mechanism that counted how many times the ship's propeller went round, and wondered whether the same trick would work on his bar. He and his brother John, a skilled mechanic, built several failures and then a third design, and took out a patent on 4 November 1879 titled “Cash Register and Indicator”. A later model was sold under a name that gave the whole game away: Ritty's Incorruptible Cashier.",
+      "The first machine was almost comically limited. It could not work out your change, and it had no cash drawer at all. What it had was a dial like a clock face with two hands, one for dollars and one for cents, which added up the day's takings — so at closing time the owner could compare the dial against the money in the till and see the size of the hole. Some accounts say it also carried a bell, which rang when a sale was entered, so a manager across the room could hear the sales that were not being entered. The phrase we still use for making a sale — to ring it up — comes from that bell; Merriam-Webster dates the expression to 1900. Ritty, overwhelmed by running two businesses at once, sold the lot, patent included, for $1,000 a couple of years later. The buyers' company eventually became National Cash Register.",
+      "The best part is downstream, and it is in your pocket. Early register owners noticed something useful about prices that did not end in a round number: charge $19.99 and the clerk has to open the register to fetch a cent of change, and opening the register records the sale. A price ending in 99 is almost always explained as psychology — a trick to make a number feel smaller than it is. Bill Bryson's *Made in America* suggests part of it was audit: a way of forcing the employee to use the machine that was watching them. Next time a shop charges you ₹499 instead of ₹500, some of the reason may be that a saloon owner, a century and a half ago, did not trust his staff."
+    ]
+  },
+  "ideas": {
+    "prompt": "Ten things that should be built to last a lifetime",
+    "items": [
+      {
+        "text": "A laptop designed for fifty years, where everything that wears out is a part you buy rather than a machine you replace.",
+        "why": "A recurring wish in the Ask HN thread on ideas that are not venture-backable: heirloom consumer electronics, replaced by momentum rather than by need."
+      },
+      {
+        "text": "A kettle sold with the four parts that always fail, and one screwdriver that opens all of them."
+      },
+      {
+        "text": "A school bag the shop that sold it will repair free, for as long as you own it."
+      },
+      {
+        "text": "One good pan, re-seasoned at the counter whenever you bring it back in."
+      },
+      {
+        "text": "A ceiling fan whose motor is rated in decades and whose blades are a separate purchase."
+      },
+      {
+        "text": "Spectacle frames that will take new lenses forever, with the hinge sold as a spare part."
+      },
+      {
+        "text": "A wallet that comes with a needle, a length of thread and a five-minute lesson."
+      },
+      {
+        "text": "Furniture that ships with a map of every joint, so the next owner can take it apart without breaking it."
+      },
+      {
+        "text": "A bicycle built only from parts a shop is willing to promise it will still stock in thirty years."
+      },
+      {
+        "text": "A repair logbook that lives with the object, so the fifth owner can read what the second one fixed."
+      }
+    ]
+  }
+}
