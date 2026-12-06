@@ -1,0 +1,369 @@
+{
+ "date_line": "Sunday, 6 December 2026",
+ "issue": 1,
+ "preheader": "Diane Arbus on the disclosure that leaves you knowing less; a folder-level REVIEW.md, and the bug that was quietly skipping yours; what a viral launch on X actually costs, with the rate card; the case that the NSA has known about the elliptic-curve weakness since 2015; Anthropic and OpenAI saying out loud that their unreleased models found holes in the cryptography that protects the internet; Play Integrity locking GrapheneOS out of a Volkswagen app; an agent that improved a coding-theory bound in twelve seconds without being asked; India's reserves slipping under $700 billion on gold prices, not on dollars; GitHub Actions blocking pull_request_target by default; light reflected off a boundary in time rather than in space; Jared Kaplan's reply to pacing the frontier on pretraining loss; a third of video-benchmark questions answerable without watching the video; a billboard baked out of gingerbread during peak hour; Steve Buscemi as a 1989 investigative news anchor for a tank game; a phone in an IKEA showroom that rings every sixteen minutes; why a chilli burns and why a bird does not mind; and ten statues worth putting up in your city.",
+ "quote": {
+  "text": "A picture is a secret about a secret, the more it tells you the less you know.",
+  "author": "Diane Arbus",
+  "source_url": "https://www.goodreads.com/quotes/tag/secrecy",
+  "note": "The second clause is the one that stings, and it is not a photographer's mysticism — it is what happens whenever a disclosure is specific enough to be checked. Today's cryptography statement is exactly that shape: two labs tell you their unreleased models found real weaknesses in real mathematics, and every detail they add about the finding widens the space of things they have chosen not to say."
+ },
+ "agent_craft": {
+  "items": [
+   {
+    "text": "Put a `REVIEW.md` in the folder that holds your trickiest code, not just at the repo root — since 2.1.334, a local `/code-review` also follows REVIEW.md files in folders above a committed change, so the rules can live next to the code they are about. Then upgrade past 2.1.336 before you trust it: that release fixed `/code-review` skipping REVIEW.md rules “past 150,000 bytes, in folders with brackets or parentheses in their name, and sometimes in every folder of a large repository” — three ways your checklist was being ignored without telling you.",
+    "source": "Claude Code changelog, v2.1.334 and v2.1.336",
+    "url": "https://code.claude.com/docs/en/changelog"
+   }
+  ]
+ },
+ "hn": [
+  {
+   "title": "Four AI launches that looked organic on X were seeded to 80–100 accounts in the first hour, and the agency behind them now prices a launch from $200,000",
+   "url": "https://tornikeo.com/your-attention-costs-100k/",
+   "hn_url": "https://news.ycombinator.com/item?id=50772169",
+   "points": 1030,
+   "comments": 440,
+   "bullets": [
+    "The four launches: TypeSafe AI's Jev at 40.2 million views, Tavus's Griffin at 21.3 million, Tacit at 11 million and Truffle at 2.5 million. The author says the agency Doomers AI organised them and that the spend was at least $100,000 — a figure first raised by a Hacker News commenter, “cootsnuck”, in October. The agency's own pricing guide now starts a launch at $200,000.",
+    "The arithmetic is from published rate cards, not an invoice, and the author says so. Technical creators on X are listed at $40–$50 per thousand views; a sponsored post runs $250–$5,000 for an account with 10,000–50,000 followers and $2,000–$10,000+ above 250,000. For TypeSafe, the agency says it seeded the post to 80–100 accounts within the first hour.",
+    "The playbook is a timetable. Two weeks out, the product is reduced to one checkable claim — a benchmark, a speed multiplier, a founder credential. Creators are picked on median views and audience fit rather than follower count, and the client can strike anyone off before briefing.",
+    "Launch day is compressed on purpose: the founder posts first, paid creators follow about fifteen minutes later, the founder works the replies at the thirty-minute mark, a second wave lands around six hours in. The claim is that X's ranker mostly judges how fast engagement arrives in the first 30–60 minutes, so spreading the same posts across a week does almost nothing.",
+    "Each creator writes from a different angle so the posts do not read as copy-paste and get muted, and paid posts carry X's Paid Partnership label. The author's point is narrower than “X is fake”: reach is purchasable, so an organic-looking launch is evidence about a budget before it is evidence about a product."
+   ]
+  },
+  {
+   "title": "The NSA says recent discoveries affect cryptographic systems in use. One cryptographer's case that the agency has known since 2015 at the latest — built entirely on what it quietly stopped recommending",
+   "url": "https://an.dywa.ng/ecc.html",
+   "hn_url": "https://news.ycombinator.com/item?id=50762585",
+   "points": 982,
+   "comments": 669,
+   "bullets": [
+    "The claim under discussion is an expensive but feasible attack on 256-bit elliptic curves, Curve25519 among them — the curve behind Chrome, Firefox, WireGuard, Signal and WhatsApp. The author does not confirm a mechanism, and points instead at a 2015 Menezes et al. paper (eprint 2015/1018) describing an n^(1/3)-style attack, which would leave a 256-bit curve at roughly 128-bit security. A figure of about 2^84 against Curve25519 is in circulation; at that cost it is a tool for high-value targets, not mass decryption — though without forward secrecy it would reach traffic already recorded.",
+    "The evidence is circumstantial and the author is explicit about that. CNSA 1.0, published in 2015, demands 192-bit security from elliptic curves (P-384) while accepting 128-bit security from RSA and finite-field Diffie–Hellman at 3072 bits — an asymmetry with no obvious justification. P-256 vanished from the approved list.",
+    "Also in 2015, the NSA told vendors not to make significant investments in moving to ECC and to prepare for post-quantum algorithms instead, while RSA stayed acceptable for longer. In 2017 NIST announced it would standardise Curve25519 for US government use at the 128-bit level; that did not happen.",
+    "The pattern the author leans on hardest is hybrids. The NSA and GCHQ reportedly resisted schemes that combine ECC with a post-quantum algorithm and pushed for post-quantum-only. If you believed ECC was sound, a hybrid is free insurance; if you believed it was weak, the hybrid is the part you would want gone. The author concedes other readings, including worry about leaking which curves matter.",
+    "The conclusion is about secrecy, not mathematics: a result that a language model can reproduce cannot be kept quiet, so the author argues the agency's cost–benefit has flipped — continued public use of 256-bit curves is now worth less to it than the exposure. Alfred Menezes, co-author of the 2015 paper, reportedly suspects the same attack."
+   ]
+  },
+  {
+   "title": "Anthropic and OpenAI say that while testing unreleased models, researchers at each company separately found weaknesses in some of the cryptography that protects the internet — and are not publishing the methods or the timelines",
+   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "hn_url": "https://news.ycombinator.com/item?id=50775641",
+   "points": 899,
+   "comments": 659,
+   "bullets": [
+    "The statement is joint, dated 5 December, and names no individual signatories. The weaknesses are described as sitting in the underlying mathematics and as having always existed — the models found them, they did not create them. Both companies say the findings do not affect NIST's post-quantum standards and are not an immediate threat to the public.",
+    "Both reported to the US government promptly and consulted it on what to disclose and when. The NSA's own announcement of 2 December refers to the findings, which is the link between this statement and the week's advisory traffic.",
+    "They also disclaim a connection a lot of readers had already made for them: the weaknesses are unrelated to Anthropic's recent papers on lattice cryptography.",
+    "The concrete commitment is a migration date. Both say they support accelerating the move to post-quantum cryptography — which rests on different mathematics and does not carry these weaknesses — and have pulled their own systems in from several years out to the first half of 2027, with critical systems finishing earlier.",
+    "The rest is restriction: access to the findings is limited, security around their most capable models is tightened, methods and discovery timelines are unpublished, and safeguards on commercial and internal models are being strengthened to stop them helping build new attacks on widely used cryptography. The argument for testing models for cryptographic capability before release is that defenders get the warning first; the statement cites Shafi Goldwasser's point that slowing legitimate research would not stop an adversary from finding the same thing."
+   ]
+  },
+  {
+   "title": "Volkswagen's app stopped controlling cars running GrapheneOS, and the mechanism is Google deciding which operating systems count as genuine",
+   "url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems",
+   "hn_url": "https://news.ycombinator.com/item?id=50770970",
+   "points": 808,
+   "comments": 431,
+   "bullets": [
+    "The mechanism: Google announced in 2022 that the SafetyNet Attestation API would be replaced by the Play Integrity API, and shut SafetyNet down entirely in January 2025. Play Integrity's `MEETS_DEVICE_INTEGRITY` and `MEETS_STRONG_INTEGRITY` tiers depend on Google certifying the device, so an app that demands either runs only on an operating system Google has approved. Both tiers also require Android 13 or later.",
+    "The 2026 case is Volkswagen. GrapheneOS owners reported the official app would no longer let them control their cars; Volkswagen support replied that the app supports only “Android devices with supported operating system versions”, which excludes custom ROMs such as GrapheneOS and LineageOS. Separately, the Carnet API shutdown moved third-party vehicle-data access into an official Volkswagen Group app.",
+    "Government services are in the same position. The EU Digital Identity Wallet's Android app enforced Play Integrity from February 2025, and a GitHub issue asking for the requirement's removal reported that the check blocked LineageOS, GrapheneOS, unlocked bootloaders and older devices from digital government documents. An EU age-verification app drew the same criticism in July 2025; its developer, Scytales, replied that it is a white-label product and Play Integrity is only one of several device checks an implementer can choose.",
+    "GrapheneOS's objection is that the exclusion is commercial rather than technical: apps can support it through the standard Android hardware attestation API and by allowing its official release signing keys, which it argues is a stronger check than Play Integrity. Android Authority reported the same reading in May 2026. Google's framing is anti-fraud — confirming a request comes from a genuine app installed through Google Play on a certified Android device.",
+    "Two things moving: Unified Attestation, a free open-source scheme led by Volla Systeme GmbH that runs alongside Google's check — which GrapheneOS opposes, on the grounds that it swaps one vendor-managed allow-list for another — and a March 2026 Motorola partnership with the GrapheneOS Foundation to build a future phone, with no release date committed."
+   ]
+  },
+  {
+   "title": "An always-on agent read its owner's interests, went looking on its own, and improved a published lower bound in coding theory in about twelve seconds of ordinary CPU time",
+   "url": "https://echo.ls/dots-cwc/",
+   "hn_url": "https://news.ycombinator.com/item?id=50768834",
+   "points": 797,
+   "comments": 411,
+   "bullets": [
+    "The author works on constant-weight codes and had earlier asked OpenAI's Dot — an always-on agent introduced in September 2026 — to watch the internet for news on problems they cared about. On 4 December at 4pm it reported a new lower bound for A(32,12,15): a 633-word code, three above the 630 in Brouwer's table.",
+    "The method is unglamorous and that is the interesting part. It started from Drake Stapleton's published 630-word seed, dated to an email of 2 December, enumerated the 2^20 words in the seed's affine span, kept the 285,139 of weight 15, and searched for compatible swaps. It reached 632, then a three-out, four-in swap took it to 633.",
+    "It then checked all 200,028 pairs, confirmed every word has weight 15 and that the minimum distance is 12. All of it ran in its hosted JavaScript runtime on ordinary CPU — no GPU, no separately purchased compute — in about twelve seconds for the discovery pass and seventeen more for follow-up and verification.",
+    "Nobody asked for it. Asked why, the agent said it acted on its own because it knew the author's interests. The author rebuilt the code from the agent's patch and verified it independently, and notes that 633 is a verified lower bound, not a proof of optimality.",
+    "The author's own hedge is the honest one: the improvement looks like low-hanging fruit, and because Dot works from a persistent chat they cannot tell whether the initiative traces back to an instruction given months ago. What is not in doubt is that the result arrived before the request did."
+   ]
+  }
+ ],
+ "markets": {
+  "indices": [
+   {
+    "name": "Session",
+    "value": "Week ended Friday 4 December 2026 — Indian markets are shut for the weekend, so these are the last completed session and the week that ended with it",
+    "direction": "flat",
+    "change": "Friday's own numbers ran in yesterday's issue; what follows is the week, which is the part that was still being tallied. The week's figures are ANI's wrap as published by The Tribune, cross-checked against Navia's weekly roundup; the US close is the Associated Press table carried by Yahoo Finance; commodity and volatility levels are Navia's. The two Indian sources disagree on the rupee by two paise and that disagreement is shown below rather than resolved."
+   },
+   {
+    "name": "Sensex · week",
+    "value": "83,796.94",
+    "direction": "up",
+    "change": "+457.68 points (+0.55%) over the five sessions. The index crossed 85,000 during the week and could not hold it"
+   },
+   {
+    "name": "Nifty 50 · week",
+    "value": "25,698.90",
+    "direction": "up",
+    "change": "+91.70 points (+0.36%). It also traded above 26,000 intra-week and gave it back — profit-taking at the highs capped both benchmarks"
+   },
+   {
+    "name": "Banks · week",
+    "value": "Nifty Bank 64,118.75 (+1.71%) · Fin Nifty 28,733.40 (+1.40%)",
+    "direction": "up",
+    "change": "The week's gains were a rate-decision trade: lenders rose after the Monetary Policy Committee's 50-basis-point hike and the Governor's assurance that it would not significantly dent growth. Nifty PSU Bank added about 1.1%, Private Bank about 3%"
+   },
+   {
+    "name": "Sectors · week, best",
+    "value": "Nifty India Defence about +4.6%",
+    "direction": "up",
+    "change": "The strongest index of the week by a distance. Pharma and Private Bank were next at roughly +3% each, with Healthcare in the same band; Media, PSU Bank and Capital Markets added about 1%"
+   },
+   {
+    "name": "Sectors · week, worst",
+    "value": "Nifty Consumer Durables about −1.4%",
+    "direction": "down",
+    "change": "Infrastructure and Oil & Gas also fell about 1%, and Auto ended lower. Four sector indices down against a market that finished up is the week in one line"
+   },
+   {
+    "name": "Broader market · week",
+    "value": "Smallcap 100 +1.2% · Midcap 100 +0.3%",
+    "direction": "up",
+    "change": "Smallcaps outran both the midcaps and the benchmarks — the opposite of Friday, when the Smallcap 100 closed slightly down"
+   },
+   {
+    "name": "India VIX",
+    "value": "15.02",
+    "direction": "down",
+    "change": "−9% over the week. The rate decision was the week's known unknown; it resolved, and the price of insurance fell with it"
+   },
+   {
+    "name": "USD/INR",
+    "value": "92.98 – 93.00",
+    "direction": "flat",
+    "change": "ANI puts Friday's close at 92.98 against 92.99 the previous week and calls it largely unchanged; Navia's roundup rounds the week's end to 93.00. Either way the rupee did nothing across a week containing a half-point rate rise"
+   },
+   {
+    "name": "FII · cash, week",
+    "value": "+₹6,645 cr",
+    "direction": "up",
+    "change": "Provisional exchange data via ANI: net foreign buying of ₹6,645.44 crore across the five sessions, a sixth consecutive week of net inflows — which is worth holding next to Friday alone, when FIIs sold a net ₹456 crore. The week was bought early and sold late"
+   },
+   {
+    "name": "DII · cash, week",
+    "value": "+₹604 cr",
+    "direction": "up",
+    "change": "Net domestic buying of ₹604.34 crore — an eleventh of the foreign number, after months in which domestic institutions were the ones holding the market up"
+   },
+   {
+    "name": "Commodities · week (MCX)",
+    "value": "Gold ₹1,24,793/10g (−0.83%) · Silver ₹1,50,634/kg (−2.20%) · Crude ₹7,834/bbl (+1.21%)",
+    "direction": "flat",
+    "change": "Natural gas ₹339.80/mmBtu (+0.44%). Brent finished Friday at $91.63 a barrel, up almost 2% on the week"
+   },
+   {
+    "name": "Wall Street · Friday 4 December",
+    "value": "S&P 500 7,297.07 · Dow 50,760.79 · Nasdaq 24,186.78",
+    "direction": "down",
+    "change": "S&P 500 −108.91 (−1.5%), Dow −396.08 (−0.8%), Nasdaq −586.24 (−2.4%), Russell 2000 2,772.90, −5.79 (−0.2%). A chip-led selloff, and yet the week finished flat: the S&P was down 0.42 of a point for the week and the Dow down 14.15, both under a tenth of a percent, while the Nasdaq rose 0.2% and the Russell 2000 gained 0.8%. Year to date: S&P +6.6%, Dow +5.6%, Nasdaq +4.1%, Russell 2000 +11.7%"
+   }
+  ],
+  "stories": [
+   {
+    "title": "Sensex, Nifty end volatile week with modest gains as profit-booking caps rally",
+    "url": "https://www.tribuneindia.com/news/amol-athawale/sensex-nifty-end-volatile-week-with-modest-gains-as-profit-booking-caps-rally"
+   },
+   {
+    "title": "Navia weekly roundup, 30 November – 4 December 2026",
+    "url": "https://navia.co.in/blog/navia-weekly-roundup-nov-30-dec-4-2026/"
+   },
+   {
+    "title": "How major US stock indexes fared Friday 12/4/2026 (Associated Press)",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-211829885.html"
+   }
+  ]
+ },
+ "trends": [
+  {
+   "tag": "India",
+   "headline": "India's foreign exchange reserves have slipped under $700 billion — and the week's whole $1.51 billion fall is gold being marked down, because the actual dollar pile went up",
+   "url": "https://www.chinimandi.com/indias-forex-reserves-rise-usd-13-16-billion-year-on-year-to-usd-699-39-billion-rbi/",
+   "subject": "RBI weekly data: reserves fell to $699.39bn on a $3.33bn drop in gold's valuation while foreign currency assets rose $1.86bn.",
+   "subtitle": "PTI report via ChiniMandi, 5 December 2026 · RBI Weekly Statistical Supplement, week ended 27 November 2026, released 4 December",
+   "bullets": [
+    "The headline: total reserves $699.39 billion, down $1.51 billion on the week, back below the $700 billion line.",
+    "The composition is the story. Foreign currency assets — the part that is actually dollars, euros, yen and pounds — rose $1.86 billion to $585.04 billion. Gold fell $3.33 billion to $91.19 billion, its third straight weekly decline in reported value. Special drawing rights edged up $36 million to $18.41 billion and the reserve position with the IMF slipped $4 million to about $4.73 billion.",
+    "So nothing left the country. India's gold holdings are reported at market value, and gold has been falling; the headline number moved because the price of one asset did, not because the central bank spent anything defending the rupee — which is consistent with a rupee that barely moved all week.",
+    "The two reference points cut opposite ways: reserves are $13.16 billion higher than a year ago, and $5.05 billion lower than at the end of March 2026. A buffer that is up year-on-year and down financial-year-to-date is one where the gold revaluation is doing most of the talking.",
+    "Governor Sanjay Malhotra was asked about the cushion at Thursday's post-policy press conference and called the position comfortable, citing roughly ten months of import cover and coverage of about 89.9% of external debt. The number to watch is not the $700 billion threshold but which line item moves next: dollars leaving is a different event from gold being repriced, and only one of them is a policy problem."
+   ]
+  },
+  {
+   "tag": "Platform",
+   "headline": "Since Wednesday, GitHub Actions blocks `pull_request_target` by default in affected public repositories — the workflow trigger that runs fork code in the base repo's context, with its secrets",
+   "url": "https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/",
+   "subject": "GitHub Actions now blocks pull_request_target by default in affected public repos unless an event policy allows it.",
+   "subtitle": "GitHub Changelog, announced 2 November 2026, enforced 2 December 2026",
+   "bullets": [
+    "What changed: as of 2 December, a `pull_request_target` workflow in an affected public repository runs only if an applicable GitHub Actions event policy explicitly allows it. Otherwise it is blocked.",
+    "Why that trigger specifically: `pull_request_target` runs in the base repository's context and can reach its secrets. Point it at untrusted fork code and you have handed a stranger's pull request your credentials and your build pipeline. It is the mechanism behind a long line of CI compromises.",
+    "Who is affected: public repositories on GitHub Free, Team and Enterprise Cloud. Private and internal repositories are untouched, and any event policy already configured there still applies.",
+    "What to do, in GitHub's order: check Policy insights for blocked runs; move the workflow to a safer event such as `pull_request` where you can; and only if it genuinely needs the privileged context, write an event policy allowing it — scoped to specific workflow files rather than the whole repo.",
+    "The last step in GitHub's own list is the one worth reading twice: allow the event only after confirming the workflow will not run untrusted pull request code with access to secrets or a privileged token. The default has moved from “works until someone exploits it” to “broken until you say why”, which is the right direction and will still break somebody's release on a Monday."
+   ]
+  },
+  {
+   "tag": "Wildcard",
+   "headline": "Physicists have reflected light off a boundary in time rather than in space, so the wave retraced its own path — a prediction made nearly seventy years ago, and six years of trial and error to catch it",
+   "url": "https://www.sciencealert.com/for-the-first-time-physicists-have-observed-light-reflecting-backward-in-time",
+   "subject": "Technion team observed time-reflection of light at optical frequencies in a 3-micrometre indium-doped cadmium oxide film.",
+   "subtitle": "ScienceAlert on Konforty, Schiller, Segal and Segev et al., Science, DOI 10.1126/science.aek6411 · Technion, with Penn State collaborators",
+   "bullets": [
+    "An ordinary mirror is a boundary in space: the material changes at a surface, and the wave turns round. A temporal boundary is the material changing everywhere at once, at an instant. The prediction is that a wave crossing one retraces its path as if its history were being played backwards.",
+    "The apparatus, in numbers: a cadmium oxide film doped with a little indium, 3 micrometres thick, grown by collaborators at Penn State. The probe was infrared light completing one oscillation in 13 femtoseconds. The switching flash lasted 8 femtoseconds and moved the refractive index by more than 0.6 in about 7 femtoseconds — a bigger jump than air-to-glass, delivered faster than a single oscillation of the wave being switched.",
+    "The returning signal was about one ten-millionth of the inbound pulse's power, which is why this took about six years. The team checked five predicted fingerprints — propagation path, the rotation direction of the electric field, timing relative to the index change, the weakening as the change was slowed, and colour — and all five matched. The clincher was stretching the switching flash until the signal vanished and shortening it until it came back.",
+    "The authors put the caveat first themselves: “First, time itself is not reversed – nothing travels back in time.” What reverses is the motion of the wave. Earlier demonstrations managed this with sound, water waves and microwaves; optical frequencies are harder because the switch has to beat a 13-femtosecond clock.",
+    "The point of chasing it is a photonic time crystal, where an index that flips back and forth rapidly would amplify light instead of merely turning it round. That needs the material to switch both ways at speed, and this one takes thousands of femtoseconds to relax. So: one direction solved, the return trip outstanding."
+   ]
+  }
+ ],
+ "research": [
+  {
+   "tag": "Industry · Anthropic",
+   "title": "Three Claude Sonnets with near-identical pretraining loss score 130, 133 and 140 on an aggregate capability index — Anthropic's chief scientist on why you cannot pace the frontier on loss alone, and why capping it could make things worse",
+   "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+   "subject": "Jared Kaplan argues pretraining loss is an insufficient pacing metric, publishing Anthropic's loss-vs-capability-index curve.",
+   "subtitle": "Jared Kaplan, Co-founder and Chief Science Officer, Anthropic · 4 December 2026",
+   "bullets": [
+    "The context is a proposal from OpenAI's chief scientist to pace frontier development against pretraining loss — one number, agreed across labs. This is the reply, and it comes with Anthropic's own curve: pretraining loss measured on its internal codebase, plotted against an internal version of the Epoch Capabilities Index.",
+    "The first objection is a measurement one, and it undercuts the whole premise of a shared number. Each lab computes loss on its own corpus, so the values are not comparable between labs at all. Anthropic publishes its curve anyway, next to OpenAI's figures, with that caveat attached.",
+    "The second is the data. Claude 3.5, 3.6 and 3.7 Sonnet have essentially the same pretraining loss and index scores of 130, 133 and 140. GPT-4o at loss about 0.904 scores about 127, o1 about 142.5, o3 at loss about 0.902 about 149. GPT-4.5 has lower loss than o3 — about 0.876 — and a lower index score, 137. Loss, as the post puts it, “misses a lot about what makes models capable”, because most of the recent gain came from reinforcement learning after pretraining. METR estimates OpenAI's loss has been falling four to ten times faster since early 2026, which makes the two labs' numbers even less commensurable.",
+    "The third objection is the uncomfortable one: a loss cap is gameable by training choices that raise loss without weakening the finished model, and worse, it pushes effort from pretraining into RL — which Anthropic considers the more dangerous half for alignment. A limit that redirects capability gain into the less understood pipeline is not a safety measure.",
+    "What it proposes instead is a basket: post-training capability (something like the Epoch index), internal evaluations of whether models can evade monitors, and a measure of how much AI is accelerating AI research — plus independent evaluators embedded at labs. One number worth noting on the way past: in an automated audit, misaligned-behaviour scores got better as pretrained models got bigger, 3.19 for Haiku 5.5, 3.10 for Sonnet 5.5, 2.79 for Opus 5.5 and 2.67 for Fable 5.2. Anthropic calls that evidence “preliminary and circumstantial”."
+   ]
+  },
+  {
+   "tag": "Academia · Carnegie Mellon & UCLA",
+   "title": "A third of the questions in a leading video benchmark can be answered without watching the video, and that is where reasoning appears to help. Sample more frames and the gains move: +19.84 points from frame density, +1.44 from reasoning",
+   "url": "https://arxiv.org/abs/2612.04859",
+   "subject": "Controlling frame sampling shows video-benchmark reasoning gains concentrate on shortcut questions; density beats reasoning.",
+   "subtitle": "Zhuohao Yu, Zhou Yu, Zhecan Wang, Rui Sun, Kai-Wei Chang and colleagues, Carnegie Mellon University and UCLA · arXiv 2612.04859, 3 December 2026 · accepted at NeurIPS 2026",
+   "bullets": [
+    "The question is whether inference-time reasoning — letting a model think at length before answering — actually helps a model understand video. The trick is to control frame sampling density, which most comparisons leave free, and to separate questions that need temporal visual evidence from those that do not.",
+    "First the audit. Across VideoMME, Video-MMMU and LVBench, 33.33%, 41.00% and 12.46% of questions respectively can be answered by a shortcut: world knowledge, the structure of the answer choices, or a single frame. On a video benchmark, between an eighth and two-fifths of the test does not require watching the video.",
+    "Then the split. On existing benchmarks, reasoning adds 3.99 points on shortcut questions and loses 2.84 on the rest — a paired contrast of +6.83 points, 95% CI [+5.68, +7.98]. The published benefit of reasoning is concentrated almost entirely in the questions that were not testing video understanding in the first place.",
+    "So they built TGVMME: 1,500 questions that require both the right answer and correct temporal localisation — you have to say when, not just what. On it, raising Qwen3-VL's frame density from 0.2 to 1 frame per second is worth +19.84 accuracy points. Turning on reasoning at 1 fps is worth +1.44.",
+    "The conclusion is a budget argument, and a useful one for anyone paying for inference: if the evidence is not in the frames you sampled, no amount of thinking will put it there. Spend on frames and frame-efficient architectures, and evaluate on benchmarks that demand temporal grounding, or you are measuring how well a model guesses from a thumbnail and a plausible set of options."
+   ]
+  }
+ ],
+ "wild": [
+  {
+   "tag": "Beverages · Melbourne",
+   "headline": "Pepsi Max built a billboard in Federation Square out of gingerbread and icing, baked and assembled on the footpath during the morning commute, and let it stand for one day",
+   "url": "https://mumbrella.com.au/meet-the-gingerboard-pepsi-and-special-bake-edible-billboard-946689",
+   "entities": [
+    "Pepsi Max",
+    "PepsiCo Australia",
+    "Morgan Hipworth"
+   ],
+   "subject": "PepsiCo baked an entirely edible gingerbread billboard in Melbourne's Federation Square to launch Pepsi Max Gingerbread.",
+   "subtitle": "Mumbrella, 1 December 2026 · Federation Square, Melbourne · one day only",
+   "bullets": [
+    "The object is a billboard made entirely of gingerbread and icing, which existed to launch a limited-edition drink, Pepsi Max Gingerbread. Baker Morgan Hipworth, of Bistro Morgan and Maven, led the team that baked, iced and decorated it.",
+    "The build was the ad. It went up on site during peak hour rather than arriving finished overnight, so the thing commuters stopped to film was a structure being assembled out of biscuit in front of them. Bottles of the drink were handed out while it went up.",
+    "The creative directors on it described building the billboard “one gingerbread brick at a time” during peak hour, and counted commuters stopping to film as the result they wanted. Hipworth's own line, in an Instagram video: “Meet the gingerboard. And yes, it's edible.”",
+    "PepsiCo's marketing director for beverages in Australia and New Zealand made the logic explicit — the point of an outdoor site you can smell and taste is that it does the one thing a picture of a drink cannot. The flavour launched nationally into supermarkets and convenience stores for the festive season.",
+    "Mumbrella reports it as Australia's first real gingerbread billboard. The honest summary is that a brand spent a morning's labour on a sign designed to be eaten, in a square chosen because 200,000 people walk through it, and got filmed doing it."
+   ]
+  },
+  {
+   "tag": "Games · Wargaming",
+   "headline": "A tank game's December event opens with an eleven-minute pastiche of late-1980s local television news, in which Steve Buscemi plays an investigative reporter drafted onto the anchor desk after a studio light falls on the star presenter",
+   "url": "https://screenrant.com/world-of-tanks-holiday-ops-2027-steve-buscemi-interview-trailer/",
+   "entities": [
+    "Wargaming",
+    "World of Tanks",
+    "Steve Buscemi"
+   ],
+   "subject": "Wargaming cast Steve Buscemi as reporter Coldstone in a 1980s TV-news satire to launch World of Tanks Holiday Ops 2027.",
+   "subtitle": "ScreenRant, 27 November 2026 · World of Tanks Holiday Ops 2027",
+   "bullets": [
+    "The conceit: the lowest-rated network in the country loses its anchor on air, and the replacement is Coldstone, the deadpan host of an investigative strand, played by Buscemi. A run of mysterious holiday disasters follows and he starts pulling at it.",
+    "The execution is period-accurate rather than winking — an analogue collage of live news, retro commercials and control-room panic, closer to a 1980s network satire than to a game trailer. Ad Age's coverage reaches for Scrooged as the comparison.",
+    "Then it becomes a game. On PC, from 4 December to 11 January, players work through 20 assignments set by Buscemi's character; finishing the Holiday Ops Challenge unlocks him as a recruitable tank commander with his own voice lines. Modern Armor runs 1 December to 4 January, Blitz 4 December to 6 January.",
+    "Buscemi on why he took it: he was “curious for sure”, and a nosy reporter in a holiday mystery sounded fun. On seeing himself in a game: “surreal”, and he is “not a gamer myself but hope[s] people have fun with it”.",
+    "The line that explains the whole production is his one about the craft: technology can be useful, but acting “comes from people, from real choices and real imperfections” — delivered, in the end, to sell a cosmetic item in a free-to-play shooter about tanks."
+   ]
+  },
+  {
+   "tag": "Retail · Portugal",
+   "headline": "IKEA Portugal put working telephones among the room sets in one of its showrooms and had them ring every sixteen minutes, which is how often a domestic violence report is filed in the country. The part that is not a stunt is option 8",
+   "url": "https://www.adsoftheworld.com/campaigns/a-wake-up-call",
+   "entities": [
+    "IKEA Portugal",
+    "Uzina"
+   ],
+   "subject": "IKEA Portugal rang showroom phones every 16 minutes to publicise its customer-service option 8 for domestic violence victims.",
+   "subtitle": "Ads of the World, November 2026 · agency Uzina · timed to 25 November, the International Day for the Elimination of Violence Against Women",
+   "bullets": [
+    "The mechanic: phones placed in the showroom displays, ringing on a sixteen-minute cycle. Pick one up and you hear a recorded message of figures from CIG, Portugal's Commission for Citizenship and Gender Equality, which reports one domestic violence report filed every sixteen minutes.",
+    "The design idea is older than the campaign and better than it. Since March 2023, anyone in Portugal experiencing or witnessing domestic violence can call IKEA's ordinary customer service number and press 8 to reach a trained CIG professional. The reason that matters is the itemised phone bill: the call appears as a call to a furniture shop.",
+    "It is used. The line took 216 calls in its first year, 396 in 2024, 710 in 2025, and 356 between January and October 2026 — more than 1,500 in total. A helpline hidden inside a retailer's phone menu has been answering several hundred calls a year without anyone outside Portugal noticing.",
+    "The backdrop CIG gives: more than 23,000 cases reported in 2026 by the time the campaign ran, the large majority of victims women, and 17 women killed.",
+    "The campaign was built by the agency Uzina and timed to 25 November. Strip the ringing phones away and what is left is the genuinely odd idea: a flat-pack furniture company deciding that the useful thing it owns is not shelving but a phone number nobody would question you for calling."
+   ]
+  }
+ ],
+ "learn": {
+  "title": "A chilli does not trick your mouth into feeling heat. It opens the exact same alarm that real heat opens — and a bird has the alarm but not the lock",
+  "subject": "Capsaicin opens TRPV1, the same channel noxious heat opens; bird TRPV1 senses heat but barely responds to capsaicin.",
+  "tags": [
+   "Science of ordinary things"
+  ],
+  "body": [
+   "There is a protein sitting in the membrane of the nerve endings in your tongue whose job is to notice when things have got dangerously hot. Above about 40°C it opens, ions rush in, and the nerve sends the signal your brain reads as burning. In 1997 a group led by David Julius went looking for whatever it was that chilli pepper acted on, and found that this was it: the very same protein, now called TRPV1, opens when capsaicin binds to it. So the burn of a chilli is not a clever illusion and your mouth is not being fooled. The alarm that reports a hot pan has been pressed directly, by a molecule, and your nervous system has no way to tell the difference. Julius shared the Nobel Prize in Physiology or Medicine in 2021 for this and the work that followed.",
+   "Which raises the obvious question of why a plant would make a molecule whose only function is to set off a pain alarm in whoever eats it. The best answer is that it is aimed at some mouths and not others. Chew a chilli and you lose the seeds; swallow one whole and you plant them somewhere else. A 2001 paper in Nature by Joshua Tewksbury and Gary Nabhan put this plainly — capsaicin deters the animals that destroy seeds, chiefly rodents, while leaving the ones that scatter them alone.",
+   "The trick is in the lock, not the alarm. A chicken's version of TRPV1 still detects noxious heat perfectly well; it simply responds to capsaicin far more weakly than a human's, a rat's or a dog's does — and rabbits, frogs and zebrafish are in the same category. A 2025 review in Zoological Science puts it in one sentence: “The reduced sensitivity of bird TRPV1 to capsaicin may facilitate seed dispersal of capsicum species.” Which is worth remembering the next time you watch a bird strip a chilli bush without flinching. It is not braver than you. It is holding the same fire alarm, and capsaicin is not a key that fits."
+  ],
+  "source_url": "https://bioone.org/journals/zoological-science/volume-42/issue-1/zs240060/Evolution-of-Temperature-Receptors-and-Their-Roles-in-Sensory-Diversification/10.2108/zs240060.full"
+ },
+ "ideas": {
+  "prompt": "Ten statues worth putting up in your city",
+  "items": [
+   {
+    "text": "The auto driver who turned the meter on without being asked."
+   },
+   {
+    "text": "A life-size bronze of the one working water fountain, so people remember where it was."
+   },
+   {
+    "text": "The person who invented the retractable queue barrier, shown holding the line."
+   },
+   {
+    "text": "An empty plinth with a form beside it, and whoever gets the most nominations that year stands on it."
+   },
+   {
+    "text": "The night watchman of a building nobody famous ever lived in."
+   },
+   {
+    "text": "A stray dog that everyone on one street fed, cast at the exact corner it slept on."
+   },
+   {
+    "text": "The first woman to drive a bus in the city, with her route number on the base."
+   },
+   {
+    "text": "A statue of a pothole, maintained at municipal expense, so the real ones have competition.",
+    "why": "The spiteful-monument idea is a recurring one on r/CrazyIdeas; this is the version a city could actually pay for."
+   },
+   {
+    "text": "A bus conductor mid-argument, arm out, in the posture everyone who grew up there can imitate."
+   },
+   {
+    "text": "Whoever planted the oldest tree on your street, even if the plaque has to admit nobody knows who it was."
+   }
+  ]
+ }
+}

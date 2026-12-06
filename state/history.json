@@ -12619,6 +12619,150 @@
         "nycforfree.co",
         "theprint.in"
       ]
+    },
+    {
+      "date": "2026-12-06",
+      "issue": 1,
+      "quote_text": [
+        "A picture is a secret about a secret, the more it tells you the less you know."
+      ],
+      "quote_author": [
+        "Diane Arbus"
+      ],
+      "idea_text": [
+        "The auto driver who turned the meter on without being asked.",
+        "A life-size bronze of the one working water fountain, so people remember where it was.",
+        "The person who invented the retractable queue barrier, shown holding the line.",
+        "An empty plinth with a form beside it, and whoever gets the most nominations that year stands on it.",
+        "The night watchman of a building nobody famous ever lived in.",
+        "A stray dog that everyone on one street fed, cast at the exact corner it slept on.",
+        "The first woman to drive a bus in the city, with her route number on the base.",
+        "A statue of a pothole, maintained at municipal expense, so the real ones have competition.",
+        "A bus conductor mid-argument, arm out, in the posture everyone who grew up there can imitate.",
+        "Whoever planted the oldest tree on your street, even if the plaque has to admit nobody knows who it was."
+      ],
+      "idea_prompt": [
+        "Ten statues worth putting up in your city"
+      ],
+      "tip_text": [
+        "Put a `REVIEW.md` in the folder that holds your trickiest code, not just at the repo root — since 2.1.334, a local `/code-review` also follows REVIEW.md files in folders above a committed change, so the rules can live next to the code they are about. Then upgrade past 2.1.336 before you trust it: that release fixed `/code-review` skipping REVIEW.md rules “past 150,000 bytes, in folders with brackets or parentheses in their name, and sometimes in every folder of a large repository” — three ways your checklist was being ignored without telling you."
+      ],
+      "hn_id": [
+        "50772169",
+        "50762585",
+        "50775641",
+        "50770970",
+        "50768834"
+      ],
+      "link": [
+        "https://tornikeo.com/your-attention-costs-100k/",
+        "https://an.dywa.ng/ecc.html",
+        "https://www.anthropic.com/news/joint-statement-cryptography",
+        "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems",
+        "https://echo.ls/dots-cwc/",
+        "https://www.chinimandi.com/indias-forex-reserves-rise-usd-13-16-billion-year-on-year-to-usd-699-39-billion-rbi/",
+        "https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/",
+        "https://www.sciencealert.com/for-the-first-time-physicists-have-observed-light-reflecting-backward-in-time",
+        "https://mumbrella.com.au/meet-the-gingerboard-pepsi-and-special-bake-edible-billboard-946689",
+        "https://screenrant.com/world-of-tanks-holiday-ops-2027-steve-buscemi-interview-trailer/",
+        "https://www.adsoftheworld.com/campaigns/a-wake-up-call",
+        "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+        "https://arxiv.org/abs/2612.04859",
+        "https://www.tribuneindia.com/news/amol-athawale/sensex-nifty-end-volatile-week-with-modest-gains-as-profit-booking-caps-rally",
+        "https://navia.co.in/blog/navia-weekly-roundup-nov-30-dec-4-2026/",
+        "https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-211829885.html"
+      ],
+      "subject": [
+        "RBI weekly data: reserves fell to $699.39bn on a $3.33bn drop in gold's valuation while foreign currency assets rose $1.86bn.",
+        "GitHub Actions now blocks pull_request_target by default in affected public repos unless an event policy allows it.",
+        "Technion team observed time-reflection of light at optical frequencies in a 3-micrometre indium-doped cadmium oxide film.",
+        "PepsiCo baked an entirely edible gingerbread billboard in Melbourne's Federation Square to launch Pepsi Max Gingerbread.",
+        "Wargaming cast Steve Buscemi as reporter Coldstone in a 1980s TV-news satire to launch World of Tanks Holiday Ops 2027.",
+        "IKEA Portugal rang showroom phones every 16 minutes to publicise its customer-service option 8 for domestic violence victims.",
+        "Jared Kaplan argues pretraining loss is an insufficient pacing metric, publishing Anthropic's loss-vs-capability-index curve.",
+        "Controlling frame sampling shows video-benchmark reasoning gains concentrate on shortcut questions; density beats reasoning.",
+        "Capsaicin opens TRPV1, the same channel noxious heat opens; bird TRPV1 senses heat but barely responds to capsaicin."
+      ],
+      "brand": [
+        "Pepsi Max",
+        "PepsiCo Australia",
+        "Morgan Hipworth",
+        "Wargaming",
+        "World of Tanks",
+        "Steve Buscemi",
+        "IKEA Portugal",
+        "Uzina"
+      ],
+      "brand_mention": [
+        "Pepsi Max Gingerbread Baker Morgan Hipworth",
+        "Bistro Morgan",
+        "Maven",
+        "Meet",
+        "PepsiCo's",
+        "Australia",
+        "Zealand",
+        "Coldstone",
+        "Buscemi",
+        "Ad Age's",
+        "Scrooged",
+        "Holiday Ops Challenge",
+        "Modern Armor",
+        "Blitz 4",
+        "CIG",
+        "Portugal's Commission",
+        "Citizenship",
+        "Gender Equality",
+        "Portugal",
+        "IKEA's",
+        "Uzina",
+        "Strip"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "India's foreign exchange reserves have slipped under $700 billion — and the week's whole $1.51 billion fall is gold being marked down, because the actual dollar pile went up"
+        ],
+        [
+          "trends",
+          "Since Wednesday, GitHub Actions blocks `pull_request_target` by default in affected public repositories — the workflow trigger that runs fork code in the base repo's context, with its secrets"
+        ],
+        [
+          "trends",
+          "Physicists have reflected light off a boundary in time rather than in space, so the wave retraced its own path — a prediction made nearly seventy years ago, and six years of trial and error to catch it"
+        ],
+        [
+          "wild",
+          "Pepsi Max built a billboard in Federation Square out of gingerbread and icing, baked and assembled on the footpath during the morning commute, and let it stand for one day"
+        ],
+        [
+          "wild",
+          "A tank game's December event opens with an eleven-minute pastiche of late-1980s local television news, in which Steve Buscemi plays an investigative reporter drafted onto the anchor desk after a studio light falls on the star presenter"
+        ],
+        [
+          "wild",
+          "IKEA Portugal put working telephones among the room sets in one of its showrooms and had them ring every sixteen minutes, which is how often a domestic violence report is filed in the country. The part that is not a stunt is option 8"
+        ],
+        [
+          "research",
+          "Three Claude Sonnets with near-identical pretraining loss score 130, 133 and 140 on an aggregate capability index — Anthropic's chief scientist on why you cannot pace the frontier on loss alone, and why capping it could make things worse"
+        ],
+        [
+          "research",
+          "A third of the questions in a leading video benchmark can be answered without watching the video, and that is where reasoning appears to help. Sample more frames and the gains move: +19.84 points from frame density, +1.44 from reasoning"
+        ],
+        [
+          "learn",
+          "A chilli does not trick your mouth into feeling heat. It opens the exact same alarm that real heat opens — and a bird has the alarm but not the lock"
+        ]
+      ],
+      "editorial_domains": [
+        "adsoftheworld.com",
+        "blog.github.com",
+        "chinimandi.com",
+        "mumbrella.com.au",
+        "sciencealert.com",
+        "screenrant.com"
+      ]
     }
   ]
 }
