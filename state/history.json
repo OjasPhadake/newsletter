@@ -12763,6 +12763,152 @@
         "sciencealert.com",
         "screenrant.com"
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "issue": 1,
+      "quote_text": [
+        "They studied what was measurable, rather than what was meaningful."
+      ],
+      "quote_author": [
+        "Roger Lowenstein"
+      ],
+      "idea_text": [
+        "A repair stall at the gate of the recycling centre that fixes whatever people have driven there to discard, and sells it back to them before they reach the skip.",
+        "Buy the cardboard from appliance shops, cut it to standard sizes, and rent moving boxes by the week.",
+        "A van that parks outside student hostels on the last day of term and buys everything too heavy to take home.",
+        "Collect wedding flowers the morning after and sell them as Monday bouquets at a third of the price.",
+        "Strip the buttons, zips and buckles off donated clothes too worn to resell, and sell them to tailors by weight.",
+        "Store the shelving, counters and signage from shops that close, and rent them to shops that are opening.",
+        "Hotel linen is retired for a single stain — buy it by the kilo and sell it as painters' drop cloths.",
+        "Take used cooking oil off small restaurants for free and sell it on to soap makers.",
+        "Photograph and list the contents of a house clearance before the skip is booked, and split whatever sells with the family.",
+        "Rent out the planks, props and tarpaulins left at the end of one building job to the site on the next street."
+      ],
+      "idea_prompt": [
+        "Ten businesses you could build out of things people throw away"
+      ],
+      "tip_text": [
+        "If you have any code that drives Claude in a loop — an SDK harness, a scheduled job, a fan-out of subagents — run `/claude-api harness-audit` over it. Added in 2.1.335, it looks specifically for assumptions written for older models (hard loop limits, hand-rolled context management, injected reminders, session-start code) and hands you a diff rather than advice."
+      ],
+      "hn_id": [
+        "50784883",
+        "50783703",
+        "50771319",
+        "50772977",
+        "50779419"
+      ],
+      "link": [
+        "https://hy.tencent.ai/research/hymath?langVersion=en",
+        "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+        "https://calmatters.digitaldemocracy.org/bills/b-29278",
+        "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08e",
+        "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+        "https://www.newsonair.gov.in/bank-credit-grows-19-3-year-on-year-till-mid-november-2026-rbi-report/",
+        "https://blog.deps.dev/",
+        "https://www.sci.news/paleontology/vampyrocamelus-welshi-15239.html",
+        "https://london-post.co.uk/au-vodka-is-bringing-a-life-size-gold-vault-to-shoreditch-for-14-hours-only/",
+        "https://www.esmmagazine.com/retail/ms-goes-japanese-with-sweet-christmas-sandwich-327106",
+        "https://news.trimet.org/2026/11/all-aboard-the-holiday-express-your-zoolights-ticket-is-also-your-ticket2ride-trimet/",
+        "https://openai.com/index/how-we-measure-alignment",
+        "https://arxiv.org/abs/2612.04885",
+        "https://upstox.com/news/market-news/stocks/market-wrap-dec-4-sensex-rises-430-pts-nifty-50-near-25-700-as-bank-stocks-rally-hcl-tech-axis-bank-lead-gains/article-204507/",
+        "https://www.stockgro.club/posts/capital-investo-research/fii-dii-activity-fiis-remain-net-sellers-diis-continue-buy-797f4955-d927-48f1-8eae-2fe6bbba1a2b/",
+        "https://www.angelone.in/news/economy/rupee-strengthens-to-92-76-against-dollar-after-rbi-announces-50-basis-points-policy-rate-increase",
+        "https://www.thestar.com.my/news/world/2026/12/05/us-stocks-close-lower"
+      ],
+      "subject": [
+        "Indian bank credit grew 19.3% year on year to 15 November 2026 while deposits grew 16.4% and broad money M3 grew 16.2%.",
+        "Open Source Insights will stop generating new transitive resolution graphs and dependent counts for newly published package versions from 14 December 2026.",
+        "A new Late Miocene camel, Vampyrocamelus welshi, named from Texas and Oklahoma fossils, with fang-like upper canines in males only.",
+        "Au Vodka is running a one-day gold vault code-cracking stunt at Protein Studios on 9 December 2026, with hourly codes and a rolling jackpot.",
+        "M&S has launched a limited-edition sweet chocolate-and-clementine sandwich in its grab-and-go range, modelled on the Japanese fruit sando.",
+        "TriMet's Ticket2Ride promotion makes an Oregon Zoo ZooLights admission ticket valid as free fare on buses, MAX, LIFT and the Portland Streetcar from 20 November 2026 to 3 January 2027.",
+        "OpenAI sets out static evals, training and deployment monitoring, and adversarial auditing as its three alignment measurement approaches, with limitations for each.",
+        "Persona-prompted LLM survey responses are less accurate than assigning every demographic group the survey mean, and accuracy is worst for disadvantaged groups.",
+        "A sprinkler head is held shut by a glycerin-filled glass bulb or a solder link that releases at its own rated temperature, so standard sprinklers operate individually rather than as a system."
+      ],
+      "brand": [
+        "Au Vodka",
+        "Marks & Spencer",
+        "Marks",
+        "TriMet",
+        "Oregon Zoo"
+      ],
+      "brand_mention": [
+        "Protein Studios",
+        "Inn Yard Anyone",
+        "GMT",
+        "Shoreditch Lewys Canton",
+        "Au Vodka's DNA",
+        "OnePoll",
+        "Londoners",
+        "Belgian",
+        "Wimbledon",
+        "Grocer's",
+        "ZooLights",
+        "TriMet",
+        "MAX",
+        "LIFT",
+        "Portland Streetcar",
+        "Metro's Regional Travel Options",
+        "Explore Washington Park",
+        "Federal Transit Administration",
+        "Washington Park MAX",
+        "Blue",
+        "Red",
+        "Park",
+        "Ride",
+        "Robertson Tunnel",
+        "Portland's West Hills",
+        "Oregon Visitors"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "Indian bank credit is growing at 19.3% a year while the central bank raises rates to slow the economy down, and the money supply is expanding at 16.2% against 9.8% a year ago"
+        ],
+        [
+          "trends",
+          "From 14 December Google's deps.dev stops working out the full dependency tree of any newly published npm, Cargo, Maven or PyPI release — direct requirements only from then on"
+        ],
+        [
+          "trends",
+          "There was a camel in Texas thirteen million years ago, built like a giraffe, and the males had fangs — named this month from bones that have sat in a New York museum for decades, under a name nobody ever published"
+        ],
+        [
+          "wild",
+          "Au Vodka has put a life-size gold vault in a Shoreditch studio for fourteen hours, with a new four-digit code every hour and a gold bar behind the door"
+        ],
+        [
+          "wild",
+          "Marks & Spencer's festive sandwich is clementine pieces and Belgian dark chocolate sauce in cocoa brioche, sold from the grab-and-go chiller next to the pigs in blankets"
+        ],
+        [
+          "wild",
+          "TriMet has made the Oregon Zoo's light-festival ticket work as a bus and train fare, in both directions, for the whole six-week run"
+        ],
+        [
+          "research",
+          "Three ways to measure whether a model is aligned, each with its own failure, and an admission that evaluation awareness is rising with capability — so the evidence that satisfied one generation will not satisfy the next"
+        ],
+        [
+          "research",
+          "Ask three leading models to answer a survey as a 45-year-old man with no degree and you do worse than if you had given every group the overall average — and the error is largest for the groups with least"
+        ],
+        [
+          "learn",
+          "Films have taught everyone that setting off one fire sprinkler soaks the building. Each head is its own thermometer, and in nine out of ten fires only one or two ever open"
+        ]
+      ],
+      "editorial_domains": [
+        "blog.deps.dev",
+        "esmmagazine.com",
+        "london-post.co.uk",
+        "news.trimet.org",
+        "newsonair.gov.in",
+        "sci.news"
+      ]
     }
   ]
 }
