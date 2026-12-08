@@ -12909,6 +12909,149 @@
         "newsonair.gov.in",
         "sci.news"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "issue": 1,
+      "quote_text": [
+        "Real mathematics must be justified as art if it can be justified at all."
+      ],
+      "quote_author": [
+        "G.H. Hardy"
+      ],
+      "idea_text": [
+        "Hand dryers in restaurant bathrooms, which are louder than the restaurant and still leave your hands wet.",
+        "The beep a microwave makes when it finishes, at two in the morning, nine times.",
+        "Supermarket freezer cabinets, which hum at exactly the pitch that makes a shop tiring without anyone knowing why.",
+        "Reversing alarms on delivery lorries, which could be directional rather than broadcast to an entire neighbourhood.",
+        "The last ninety seconds of a kettle, which is when it makes almost all of its noise.",
+        "Open-plan office air conditioning, measured at head height rather than at the ceiling where nobody sits.",
+        "Film trailers, which are mixed louder than the film they precede so that the film sounds quiet.",
+        "Hospital infusion pumps and monitors, where a patient trying to sleep is in the same room as about forty alarms.",
+        "Leaf blowers, a machine that moves leaves five metres and can be heard for five hundred.",
+        "Restaurant interiors with hard floors, bare ceilings and no soft surfaces, where the only way to be heard is to make the room louder."
+      ],
+      "idea_prompt": [
+        "Ten things that should be quieter than they are"
+      ],
+      "tip_text": [
+        "If a permission prompt appears while you are mid-sentence, you no longer have to lose the sentence: press Ctrl+S to stash the unsent message, answer the prompt, and it comes back. As of 2.1.339 the prompt waits for you instead of swallowing the keystrokes — and in the same release, when Claude asks a multiple-choice question and none of the options is right, just start typing on any option to answer in your own words."
+      ],
+      "hn_id": [
+        "50798828",
+        "50787332",
+        "50795676",
+        "50790743",
+        "50783316"
+      ],
+      "link": [
+        "https://news.ycombinator.com/item?id=50798828",
+        "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
+        "https://www.materia-ui.com/",
+        "https://chetaslua.github.io/pelican-ride/",
+        "https://www.potluria.com/blog/local-models-are-good-enough-now",
+        "https://entrackr.com/news/upi-daily-average-transaction-volume-rises-to-824-mn-despite-monthly-decline-in-november-12855325",
+        "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+        "https://www.sciencenews.org/article/earliest-animal-transport-wallabies-sea",
+        "https://sporked.com/article/heinz-gta-6-ketchup/",
+        "https://extra.ie/2026/12/03/entertainment/bank-of-quality-street-dublin",
+        "https://www.financialcontent.com/article/bizwire-2026-11-16-even-santa-needs-hair-repair-dove-sleighs-the-damage-this-holiday-season",
+        "https://research.google/blog/bringing-climate-risk-into-focus-with-genfocal/",
+        "https://arxiv.org/abs/2612.06971",
+        "https://www.kotakneo.com/news/market-news/stock-market-ends-in-green-as-sensex-nifty-extend-gains/",
+        "https://www.businesstoday.in/markets/stocks/story/bt-closing-bell-sensex-rises-681-pts-nifty-closes-above-25900-it-shares-lead-gainers-571664-2026-12-07",
+        "https://theopenpress.in/article/indian-stock-market-today-sensex-nifty-december-7-2026",
+        "https://businessupturn.com/finance/stock-market/fiis-and-diis-both-net-buyers-on-7-december-dii-rs3-345-crore-fii-rs684-crore-fii-index-futures-long-short-ratio-at-24-76/"
+      ],
+      "subject": [
+        "UPI volume eased to 24.72 billion in November while the average day set a record of 824 million",
+        "CVE-2026-143532 lets an unprivileged local user steal a listening TCP port via SO_REUSEPORT bind caching",
+        "Two wallaby species reached Fordata in Wallacea 42,000 BP, roughly 100 km of open ocean from any native population",
+        "Heinz manufactured GORGE, the parody ketchup bottle from Grand Theft Auto VI, and gave it away",
+        "Bank of Quality Street in Dublin swapped Monopoly play money for sweets on 4-5 December",
+        "Dove used Santa's own hair to advertise Intensive Repair on Toronto hoardings",
+        "GenFocal downscales coarse simulations to 25 km, recovering 80 cyclones from a run showing 17",
+        "A self-conditioning writer at million-token length defeats scaling-based detectors but not vocabulary ones",
+        "The Benjamin Franklin effect: being asked a favour directly raises liking, an intermediary lowers it"
+      ],
+      "brand": [
+        "Heinz",
+        "Theft Auto VI",
+        "Quality Street",
+        "Monopoly",
+        "Dove"
+      ],
+      "brand_mention": [
+        "GORGE",
+        "Heinz's",
+        "United States",
+        "Banker's Desk",
+        "Monopoly",
+        "Bank",
+        "Quality Street",
+        "Ireland",
+        "Chance Card",
+        "Quality Street Edition",
+        "Sleighs",
+        "Damage",
+        "Santa's",
+        "Toronto",
+        "TV",
+        "Intensive Repair",
+        "Serum Mask",
+        "Leah Barro",
+        "Dove",
+        "Dove Men",
+        "Care",
+        "Unilever Canada",
+        "Edelman Everything"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "UPI's monthly total fell 2.9% in November and its average day set a record at the same time — the whole difference is that November has one fewer day than October"
+        ],
+        [
+          "trends",
+          "A nine-year-old shortcut in the Linux kernel lets any unprivileged local user take over a TCP port another process is already listening on, without stopping that process"
+        ],
+        [
+          "trends",
+          "Two species of wallaby turn up 42,000 years ago on an Indonesian island neither has ever lived on, about 100 km of open sea from the nearest population — which would make it the oldest known case of people moving animals by boat by some 20,000 years"
+        ],
+        [
+          "wild",
+          "Grand Theft Auto VI put a fictional ketchup in Vice City called GORGE, in a bottle shaped suspiciously like Heinz's. Heinz has manufactured the fake one for real and filled it with Heinz"
+        ],
+        [
+          "wild",
+          "Quality Street opened a bank on St Stephen's Green for two days in which the only accepted currency was Monopoly money"
+        ],
+        [
+          "wild",
+          "Dove's holiday out-of-home campaign is built on Santa's actual hair, on the stated grounds that his hair has been through a lot"
+        ],
+        [
+          "research",
+          "A climate model blurs a coastline into a 150 km smudge. Google's downscaler produced 80 tropical cyclones over 2010-2019 against the 78 that happened — from a simulation in which only 17 were visible, and distorted"
+        ],
+        [
+          "research",
+          "An AI writer was run out to a million tokens and set against 10,000 Project Gutenberg books. It passed every long-range statistical test used to tell machine writing from human writing, and failed on vocabulary"
+        ],
+        [
+          "learn",
+          "Benjamin Franklin turned a hostile legislator into an ally by asking to borrow a book. The uncomfortable part, confirmed in a 1969 experiment, is that doing someone a favour is what makes you like them"
+        ]
+      ],
+      "editorial_domains": [
+        "entrackr.com",
+        "extra.ie",
+        "financialcontent.com",
+        "openwall.com",
+        "sciencenews.org",
+        "sporked.com"
+      ]
     }
   ]
 }

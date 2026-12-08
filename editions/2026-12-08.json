@@ -1,0 +1,348 @@
+{
+ "date_line": "Tuesday, 8 December 2026",
+ "issue": 1,
+ "preheader": "G.H. Hardy on mathematics needing to be justified as art or not at all; a keystroke that saves a half-typed prompt when a permission dialog steals the screen; a full-time engineer who took one Open University maths module a year for six years and is thanking the comment that started it; Commerce investigators routing their Nvidia cases to the FBI; a Final Fantasy VII component library with 45 components and the menu sounds in the box; a pelican on a bicycle raymarched one character cell at a time; the case for a 27-billion-parameter model on a $1,000 card as insurance rather than quality; Monday's close in detail and the one figure two sources disagree on; a UPI record and a UPI decline in the same month, thirty days against thirty-one; a nine-year-old Linux shortcut that hands any local user someone else's TCP port; two species of wallaby that crossed 100 km of ocean 42,000 years ago, probably in a boat; Google's downscaler finding 80 hurricanes where the raw simulation found 17; a million-token AI novel that beats every long-range test for machine writing and fails the boring ones; Heinz manufacturing its own counterfeit; a bank in Dublin that only takes Monopoly money; Santa's actual hair sold as a hair-repair argument; why asking someone for a favour makes them like you; and ten things that should be quieter than they are.",
+ "quote": {
+  "text": "Real mathematics must be justified as art if it can be justified at all.",
+  "author": "G.H. Hardy",
+  "work": "A Mathematician's Apology",
+  "source_url": "https://www.goodreads.com/quotes/tag/mathematics",
+  "note": "Hardy spent a book refusing the defence everyone expects — that mathematics is worth funding because it is useful — and resting the whole case on beauty instead. It is the right line for a morning whose most-read story is a man who spent six years and about 3,200 pages of reading on analytic number theory and algebraic graph theory for no professional reason whatsoever."
+ },
+ "agent_craft": {
+  "items": [
+   {
+    "text": "If a permission prompt appears while you are mid-sentence, you no longer have to lose the sentence: press Ctrl+S to stash the unsent message, answer the prompt, and it comes back. As of 2.1.339 the prompt waits for you instead of swallowing the keystrokes — and in the same release, when Claude asks a multiple-choice question and none of the options is right, just start typing on any option to answer in your own words.",
+    "source": "Claude Code changelog, v2.1.339 (7 December 2026)",
+    "url": "https://code.claude.com/docs/en/changelog"
+   }
+  ]
+ },
+ "hn": [
+  {
+   "title": "A full-time engineer took one Open University maths module a year for six years, finished with a distinction, and has come back to thank the Hacker News comment that started it",
+   "url": "https://news.ycombinator.com/item?id=50798828",
+   "hn_url": "https://news.ycombinator.com/item?id=50798828",
+   "points": 864,
+   "comments": 92,
+   "bullets": [
+    "Six modules, one a year, each running eight months: Analytic Number Theory I (M823) in 2020, Calculus of Variations and Advanced Calculus (M820) in 2021, Analytic Number Theory II (M829) in 2022, Coding Theory (M836) in 2023, Galois Theory (M838) in 2024 and a dissertation in Algebraic Graph Theory (M840). The MSc can be done in three years. Weekdays went to a full-time job, so he took six.",
+    "He counted the workload, which is the part worth reading: about 1,800 pages of course notes plus five textbooks totalling about 1,400 pages, averaging over 60 pages of mathematics a month, and roughly 350 tutor-marked assignment problems on top of hundreds of textbook exercises. Overall distinction, distinctions in four of the six modules, and 91 for the dissertation.",
+    "He had no mathematics degree. His last formal study was an engineering bachelor's fifteen years earlier, working through Kreyszig in 2001-2003; he chose analytic number theory specifically to learn the analytic side of something he already knew elementarily, up to a proof of the prime number theorem. The dissertation write-up cites Tutte's 1947 bound of s <= 5 for cubic graphs and Weiss's 1981 general bound of s <= 7.",
+    "The thanks are specific and the reason the post is here. Six years ago an HN comment on item 22407624 pushed him to enrol, and he names the commenter, EliRivers — who turned up in this thread to agree that three-hour maths exams are brutal, and to say the training changed the way he phrases claims in English.",
+    "The comments became a register of people studying late: one reader started a CS PhD at 42 and at 62 is working through the mathematics for general relativity, solving every exercise by hand; a former OU tutor noted that tutors almost never find out how their students ended up. His own tutor's line the night before the final exam was that the result is just a piece of paper."
+   ]
+  },
+  {
+   "title": "Commerce Department investigators sent their Nvidia chip-smuggling cases to the FBI, because — according to officials speaking anonymously to CBS — the cases kept dying inside Commerce",
+   "url": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
+   "hn_url": "https://news.ycombinator.com/item?id=50787332",
+   "points": 749,
+   "comments": 423,
+   "bullets": [
+    "The allegation, as relayed by The New Republic from CBS News reporting on 3 December: Commerce Secretary Howard Lutnick and Jeffrey Kessler, the undersecretary who runs the Bureau of Industry and Security, repeatedly held up departmental inquiries during 2025 into foreign entities suspected of selling Nvidia chips into China. One former official's summary was that cases died inside Commerce — opened, then nothing.",
+    "The named case is Megaspeed, where investigation was reportedly discouraged. Its chief executive, Alice Huang, was in a relationship with Nvidia's chief executive Jensen Huang; the company subsequently bought $13 billion of Nvidia servers.",
+    "The scale one source claims is the striking figure: 50 or 60 investigations into Nvidia chips reaching other companies, shut down after meetings with Jensen Huang and Nvidia's chief counsel Tim Teter. A CBS source says Teter was speaking to Kessler several times a day.",
+    "What the investigators did about it is the actual news. Frustrated BIS staff routed their work to the FBI, which the article says produced leads on billions of dollars of chips allegedly smuggled abroad. A spokesperson for Lutnick told CBS the allegations are completely false.",
+    "Context from the same day's Senate Banking Committee hearing: Huang testified the affair began in the second half of 2024, said he first read reports of Megaspeed's smuggling in May 2025, continued the relationship into early 2026, and acknowledged instructing company representatives to deny it publicly. Senator Mark Warner raised reports that Lutnick's family had invested in Nvidia; Huang said he was unaware of it. All of the Commerce material rests on anonymous sourcing at one remove — read it as allegation, not finding."
+   ]
+  },
+  {
+   "title": "A React component library that is the 1997 PlayStation Final Fantasy VII menu: 45 components, six of the game's window colour themes, and the menu sound effects bundled in",
+   "url": "https://www.materia-ui.com/",
+   "hn_url": "https://news.ycombinator.com/item?id=50795676",
+   "points": 725,
+   "comments": 146,
+   "bullets": [
+    "`@bruceblay/materia-ui` is React 19 and plain CSS: 45 shadcn-style components, keyboard interaction handled by `@ui-sdk/react`, six classic FF7 Window Color themes, and Web Audio menu sound effects shipped inside the package. MIT licensed, TypeScript, and structured as a monorepo with a framework-free CSS-and-sprites package alongside the React one.",
+    "It is not a novelty set of three components. The documentation screenshots are a chart, a data table and progress gauges — somebody has built an admin dashboard kit out of a 29-year-old role-playing game's menu system.",
+    "Sound is opt-in through a provider rather than per-component: wrap the tree in `<SoundProvider defaultEnabled>` and `Window` and `Button` do the rest. That is the tidiest decision in the design, and the one most likely to be copied.",
+    "The dates say something about how this went. The GitHub repository was created on 6 December 2026, the day before it reached the front page, and had 346 stars by this morning. The README does the legal work in one line: unofficial, fan-made, Final Fantasy VII is a Square Enix trademark.",
+    "The documentation site is a JavaScript application that renders nothing to a fetcher, so every figure above comes from the repository and its README rather than the interactive playground."
+   ]
+  },
+  {
+   "title": "Every pixel on the page is a text character: a pelican riding a bicycle, raymarched once per character cell, inside a single `<pre>` element",
+   "url": "https://chetaslua.github.io/pelican-ride/",
+   "hn_url": "https://news.ycombinator.com/item?id=50790743",
+   "points": 699,
+   "comments": 151,
+   "bullets": [
+    "The whole thing is 821 lines of one HTML file with no dependencies. A single `<pre id=\"scr\">` is the screen: the page measures how many 8x14 pixel character cells fit the window, works out columns and rows from that, and writes one glyph per cell per frame.",
+    "The pelican and the bicycle are signed-distance shapes, raymarched once per text cell, shaded, then given a character from one of five ramps — `\" .:-=+*#%@\"` for solids, with separate ramps for the wing, the pouch, the scarf and the bill — and outlined with slope glyphs, where the code picks `-`, `/`, `|` or `\\` from the surface angle.",
+    "The thin parts are handled completely differently, and that is the trick worth stealing: spokes, chain and cables are projected as line glyphs with their own depth test against the per-cell depth buffer, because a raymarched wire narrower than a character cell would simply never be hit.",
+    "The world is analytic rather than modelled. The road's centre line is `1.5*sin(0.05X) + 0.75*sin(0.13X + 1)`, with its first and second derivatives written out explicitly so the bicycle can lean into the curve, and the mountains, clouds and grass come out of a hand-rolled value-noise fbm.",
+    "It is also a toy, and the help line at the bottom lists the whole interface: drag to orbit, scroll to change cadence between 12 and 120 rpm, shift-scroll to zoom, space to hop, `w` to wave, `b` for the bell, `f` to throw a fish, `r` to re-render. The HUD reports cadence, km/h, metres travelled and fish eaten."
+   ]
+  },
+  {
+   "title": "The case for running a 27-billion-parameter model on a $1,000 card, written by someone who cancelled his Claude subscription over it — and who frames the whole thing as insurance rather than quality",
+   "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+   "hn_url": "https://news.ycombinator.com/item?id=50783316",
+   "points": 630,
+   "comments": 493,
+   "bullets": [
+    "Alec Potluri's post, dated 6 December, says Qwen3.8-27B was the first open-weight model that solved nearly everything in his problem space, and that it ended his Claude subscription. The addendum is the important caveat: that problem space is deploying and configuring home infrastructure, not general software work.",
+    "The hardware argument is specific. The target is a 24GB card; his is an AMD RX 7900 XTX, picked on dollars per gigabyte per watt. He argues roughly $1,000 buys something usable if you accept slower output, and that at that budget AMD and Intel work where Nvidia does not.",
+    "The quantisation advice is the part you can act on: below 4-bit is where he sees intelligence start to fall away — with the honest caveat that he does not expect that line to stay put — and an 8-bit KV cache, no lower, which still leaves over 200K tokens of context. He also reckons output degrades past about 200K anyway, so for most tasks compaction stops mattering.",
+    "He names Inkling 2 Mini as a good-enough alternative, benchmarked privately against Qwen3.8, and notes its mixture-of-experts architecture could run on a 16GB or even 8GB card with RAM offloading. Qwen4-35B-A3B arrived while he was drafting and is excluded for lack of rigorous testing, though his preliminary numbers put it above both.",
+    "The limits are stated plainly, and they are about concurrency rather than intelligence: no real-time inference, no hosted-provider speeds, and a single GPU cannot hold dozens of parallel sessions, so he wrote his own scheduler to queue agents onto the card. Note that the post contains no benchmark scores and no tokens-per-second figures at all — the argument is a hedge against what he calls a tokenpocalypse, not a measurement."
+   ]
+  }
+ ],
+ "markets": {
+  "indices": [
+   {
+    "name": "Session",
+    "value": "Monday 7 December 2026 — the last completed session. Tuesday's session is in progress as this goes out",
+    "direction": "flat",
+    "change": "Benchmark and sector levels from Kotak Neo's closing bell and The Open Press; the IT point move and the rupee from Business Today; cash-market flows from Business Upturn, provisional and subject to custodial confirmation. India VIX and the advance-decline count could not be verified from a named source this morning and are left out rather than approximated."
+   },
+   {
+    "name": "Sensex",
+    "value": "84,478.13",
+    "direction": "up",
+    "change": "+681.19 points (+0.81%). One sector did almost all of it — see below"
+   },
+   {
+    "name": "Nifty 50",
+    "value": "25,921.20",
+    "direction": "up",
+    "change": "+222.30 points (+0.87%), a first close above 25,900 since the rate decision"
+   },
+   {
+    "name": "Sectors · up",
+    "value": "Nifty IT +4.62% (34,443.95) · Nifty Pharma +1.66% · Nifty Healthcare +1.33%",
+    "direction": "up",
+    "change": "The BSE IT index added 1,353 points to 32,433. A single-day 4.6% move in IT is not a sector rotation, it is a currency and demand re-rating landing all at once"
+   },
+   {
+    "name": "Sectors · down",
+    "value": "Nifty Realty −2.04%",
+    "direction": "down",
+    "change": "The only sector index reported materially lower. Rate-sensitive property taking the other side of a market that rose 0.8% is the clearest read on Friday's 50-basis-point hike still working through"
+   },
+   {
+    "name": "Top gainers",
+    "value": "Tech Mahindra +5.48% · HCL Technologies +4.97% · TCS +4.48% · Infosys +4.33%",
+    "direction": "up",
+    "change": "All four are IT exporters. On the other side Kotak Mahindra Bank, Trent, Asian Paints, ICICI Bank and Reliance fell by up to 1.32% — the losses were shallow, the gains were not"
+   },
+   {
+    "name": "Broader market",
+    "value": "Nifty Midcap 100 62,385.60 (+0.56%) · Nifty Smallcap 100 19,915.95 (+1.00%)",
+    "direction": "up",
+    "change": "Smallcaps outpaced both benchmarks. Nifty Bank closed at 64,265.60, up 146.85 points (+0.23%) on The Open Press's figures — the banks barely participated"
+   },
+   {
+    "name": "USD/INR",
+    "value": "92.72",
+    "direction": "up",
+    "change": "Business Today reports the rupee closing 25 paise stronger at 92.72. Worth flagging that The Hindu reported the same 92.72 level as a 31-paise gain, with an intraday high of 92.64; the level is agreed and the day's change is not, so take the level"
+   },
+   {
+    "name": "FII · cash, 7 December",
+    "value": "+₹683.64 cr",
+    "direction": "up",
+    "change": "Domestic institutions bought far more than foreign ones: DII net +₹3,344.60 crore, about five times the foreign figure, for roughly ₹4,028 crore of net institutional buying between them. Both sides net buyers on a day the index rose 0.8% — nobody was selling into it. Business Upturn also has foreign index-futures positioning at 24:76 long to short; it says that positioning data was not checked against exchange records, so treat the ratio as indicative and the cash figures (which Kotak Neo's provisional table matches) as firm."
+   },
+   {
+    "name": "Commodities · intraday, not closes",
+    "value": "Brent (Feb-27) $92.78 · WTI (Jan-27) $83.93 · MCX gold (Feb-27) ₹1,30,370/10g · MCX silver (Mar-27) ₹1,61,180/kg",
+    "direction": "flat",
+    "change": "Quoted around 15:37-15:39 IST rather than at settlement: gold +0.10%, silver −0.74%. Brent in the low nineties is the number sitting behind every Indian inflation forecast right now"
+   }
+  ],
+  "stories": [
+   {
+    "title": "Closing Bell, 7 December 2026: Sensex and Nifty Manage to Hold on Gains; Finish in Green (Kotak Neo)",
+    "url": "https://www.kotakneo.com/news/market-news/stock-market-ends-in-green-as-sensex-nifty-extend-gains/"
+   },
+   {
+    "title": "BT Closing Bell: Sensex rises 681 pts, Nifty closes above 25,900; IT shares lead gainers (Business Today)",
+    "url": "https://www.businesstoday.in/markets/stocks/story/bt-closing-bell-sensex-rises-681-pts-nifty-closes-above-25900-it-shares-lead-gainers-571664-2026-12-07"
+   },
+   {
+    "title": "Indian Stock Market Today: Sensex Jumps 681 Points (The Open Press) — benchmark, Bank Nifty and broader-market levels",
+    "url": "https://theopenpress.in/article/indian-stock-market-today-sensex-nifty-december-7-2026"
+   },
+   {
+    "title": "FIIs and DIIs both net buyers on 7 December: DII ₹3,345 crore, FII ₹684 crore (Business Upturn)",
+    "url": "https://businessupturn.com/finance/stock-market/fiis-and-diis-both-net-buyers-on-7-december-dii-rs3-345-crore-fii-rs684-crore-fii-index-futures-long-short-ratio-at-24-76/"
+   }
+  ]
+ },
+ "trends": [
+  {
+   "tag": "India",
+   "headline": "UPI's monthly total fell 2.9% in November and its average day set a record at the same time — the whole difference is that November has one fewer day than October",
+   "url": "https://entrackr.com/news/upi-daily-average-transaction-volume-rises-to-824-mn-despite-monthly-decline-in-november-12855325",
+   "subject": "UPI volume eased to 24.72 billion in November while the average day set a record of 824 million",
+   "subtitle": "Entrackr, 1 December 2026, on the NPCI monthly figures released that morning",
+   "bullets": [
+    "November: 24.72 billion transactions worth ₹31.13 lakh crore, against October's 25.47 billion worth ₹31.53 lakh crore. Volume down 2.9% on the month, value down 1.3%.",
+    "Normalise for the calendar and the sign flips. Average daily transactions were about 824 million in November against about 822 million in October, and average daily value ₹1,03,764 crore against ₹1,01,707 crore. Thirty days versus thirty-one is enough to turn a record into a decline, and most of the headlines took the decline.",
+    "The year-on-year numbers are the ones that matter for trend: volume up 21%, value up 18%. Volume growing faster than value means the average UPI payment is still shrinking — the system keeps absorbing smaller and smaller transactions.",
+    "For context on the festive distortion either side of it, September was 24.07 billion transactions worth ₹29.37 lakh crore. October's total was a festive peak, which is the other half of why November reads as a fall.",
+    "What is not in this report: IMPS, FASTag and AePS volumes, which NPCI publishes alongside. They are left out here rather than guessed at."
+   ]
+  },
+  {
+   "tag": "Platform",
+   "headline": "A nine-year-old shortcut in the Linux kernel lets any unprivileged local user take over a TCP port another process is already listening on, without stopping that process",
+   "url": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+   "subject": "CVE-2026-143532 lets an unprivileged local user steal a listening TCP port via SO_REUSEPORT bind caching",
+   "subtitle": "oss-security, 7 December 2026 · found and fixed by Juan Agustin Niccolini, reviewed by Eric Dumazet and Kuniyuki Iwashima",
+   "bullets": [
+    "The mechanism is a cache that forgot what it was caching. When a socket binds a port, the kernel checks it against the sockets already on that port. For `SO_REUSEPORT` sockets it remembers one socket that already passed the check and skips the check for later sockets that resemble it — and the resemblance test ignores `SO_BINDTODEVICE` and `IPV6_V6ONLY`, which are precisely the options that determine whether two sockets conflict.",
+    "The attack is three steps and needs no privileges. Bind an IPv6-only socket to the victim's port, which genuinely does not conflict, so it is accepted and cached. Bind dual-stack `SO_REUSEPORT` sockets to the same port and they are waved through unchecked. Then use `SO_BINDTODEVICE` and `SO_INCOMING_CPU` so that incoming connections match your socket more closely than the victim's. New connections come to you; the victim service is never stopped or restarted and need not be listening on anything exotic — `0.0.0.0` is enough.",
+    "Age and reach: introduced by commit 637bc8bbe6c0 in v4.11 on 30 April 2017, as a performance optimisation that skipped conflict checks. The post's own line is that all unpatched kernels are affected no matter the configuration they use. The kernel CNA scores it CVSS 7.8.",
+    "The fix keeps the optimisation rather than reverting it — commit f675070191f2, in v7.4-rc4 on 22 November — and reached stable on 6 December in 6.1.194, 6.6.164, 6.12.121, 6.18.67 and 7.3.8. The CVE was only assigned on 7 December, which is why this is news a fortnight after the patch.",
+    "There is no clean mitigation. Restricting unprivileged port binding, or limiting which ports a given service may bind, can help but has side effects and needs per-system configuration; the advice is to update the kernel. A proof of concept is published — a privilege-free Python script, MIT licensed, which in the example takes over port 3306 and prints the client data, and which exits cleanly on a patched kernel because the bind is refused."
+   ]
+  },
+  {
+   "tag": "Wildcard",
+   "headline": "Two species of wallaby turn up 42,000 years ago on an Indonesian island neither has ever lived on, about 100 km of open sea from the nearest population — which would make it the oldest known case of people moving animals by boat by some 20,000 years",
+   "url": "https://www.sciencenews.org/article/earliest-animal-transport-wallabies-sea",
+   "subject": "Two wallaby species reached Fordata in Wallacea 42,000 BP, roughly 100 km of open ocean from any native population",
+   "subtitle": "Science News on H.A.F. Kaharudin et al., Science, 3 December 2026 · Australian National University",
+   "bullets": [
+    "The dig was one square metre, cut in 2022 into a rock overhang on Fordata Island in Indonesia's Tanimbar group. It produced hundreds of pulverised bone fragments from two animals with no business being there: the agile wallaby, Notamacropus agilis, which has since vanished from the island, and a pademelon of the genus Thylogale.",
+    "Carbon dating puts the bones at about 42,000 years, which is roughly when humans first appear on the island. The previous records for people moving animals across water were cuscus possums to an island off New Guinea about 20,000 years ago and wild boar to Okinawa about 24,000 years ago.",
+    "The case for deliberate transport is negative evidence used well. Wallabies are not strong long-distance swimmers, the nearest source population sat about 100 km across open ocean, and it would have had to happen twice, once per species. Shimona Kealy of ANU calls a natural crossing incredibly unlikely.",
+    "The dissent is the useful part. Corey Bradshaw, an ecologist at Flinders and not an author, points out that lower sea levels at the time would have exposed more land and could have made the swim far shorter than 100 km — and separately that human transport implies watercraft capable of carrying people and cargo together, which is a large claim to rest on bone fragments.",
+    "Kealy's own caveat is the right one to end on: this is one square metre on one island. The interpretation needs more holes in the ground before it is a record rather than a reading."
+   ]
+  }
+ ],
+ "research": [
+  {
+   "tag": "Industry · Google Research",
+   "title": "A climate model blurs a coastline into a 150 km smudge. Google's downscaler produced 80 tropical cyclones over 2010-2019 against the 78 that happened — from a simulation in which only 17 were visible, and distorted",
+   "url": "https://research.google/blog/bringing-climate-risk-into-focus-with-genfocal/",
+   "subject": "GenFocal downscales coarse simulations to 25 km, recovering 80 cyclones from a run showing 17",
+   "subtitle": "Google Research blog, 30 November 2026 · paper in Nature Machine Intelligence · Wan, Lopez-Gomez, Carver, Schneider, Anderson, Sha and Zepeda-Núñez",
+   "bullets": [
+    "The obstacle is a data-pairing problem, not a resolution problem. A free-running climate simulation does not line up with real weather day by day, so you cannot pair a simulated day with the observed day it corresponds to — which is exactly what supervised downscaling wants. Cheap statistical alternatives like BCSD and STAR-ESDM get around it with simplifying rules that can break the physical links between temperature, humidity and wind.",
+    "GenFocal splits the work in three. A generative rectified-flow model maps the distribution of coarse daily climate output onto coarsened ERA5, removing bias without needing matched dates. A conditional diffusion model, trained on paired coarse and fine ERA5, then adds terrain- and coastline-aware detail at 2-hourly, roughly 25 km resolution, and can be sampled repeatedly to quantify uncertainty. Both stages operate on multi-day windows and are blended, so daily heating cycles and week-long storm tracks survive the join.",
+    "The hurricane count is the cleanest result in the post. Trained on 1980-1999 and tested on 2010-2019, GenFocal generated 80 tropical cyclones where ERA5 has 78; the raw CESM2-LENS2 simulation it was fed resolved 17, misshapen. One sampled storm has the structure of a Category 2 resembling Hurricane Earl.",
+    "Against the statistical baselines over the contiguous US, summers 2010-2019: bias in the 99th-percentile heat index cut by over 35%, error in concurrent heat-and-humidity extremes by 44%, and bias in five-day heat streaks above the National Weather Service extreme-caution threshold by 44% against BCSD and 57% against STAR-ESDM. It also reproduced the way San Francisco's sea breezes decouple the city from inland Californian heat spikes, which the baselines smear away.",
+    "Where it matters most is the projections, because that is where you cannot check the answer. For the hottest 10% of summer days from 2020 to 2080 GenFocal tracked 9 km WRF runs — coastal moderation in San Diego, sharper inland warming in Sacramento, Phoenix, Albuquerque and Portland — while the statistical methods returned a near-uniform 2-3 °C everywhere. Across 8,000 downscaled August-October hurricane seasons it projects more frequent Gulf and East Coast landfalls by the 2050s, with stronger coastal winds shifting toward the Carolinas and the Mid-Atlantic. Code, pretrained checkpoints, evaluation benchmarks and the downscaled ensembles are released."
+   ]
+  },
+  {
+   "tag": "Academia · ETH Zurich",
+   "title": "An AI writer was run out to a million tokens and set against 10,000 Project Gutenberg books. It passed every long-range statistical test used to tell machine writing from human writing, and failed on vocabulary",
+   "url": "https://arxiv.org/abs/2612.06971",
+   "subject": "A self-conditioning writer at million-token length defeats scaling-based detectors but not vocabulary ones",
+   "subtitle": "arXiv 2612.06971, submitted 4 December 2026 · Sarin Nhek, Alessandra Biancolillo, Nicolò Defenu · ETH Zurich per OpenAlex · cs.CL, cross-listed cond-mat.stat-mech and cs.AI",
+   "bullets": [
+    "The setup is what makes it worth reading. Instead of comparing a few thousand words, they built a writer that self-conditions iteratively out to million-token lengths, and compared the output against 10,000 length-matched books from Project Gutenberg. The question is whether there is any quantitative marker of human writing that survives at book scale.",
+    "The negative result is the headline. The long-range statistical patterns used as authorship markers are reproduced by the machine, and reproduced even under degenerate conditioning. The cross-list to cond-mat.stat-mech tells you what family of measures these are — the physics-style scaling statistics — and the conclusion is that on their own they cannot establish that a text was written by a person.",
+    "What does separate the corpora is duller and more linguistic: descriptors of token usage and semantic coherence. A linear discriminant on interpretable descriptors already separates them, and a supervised classifier trained on the same features does it comfortably.",
+    "The shape of the failure is specific and recognisable to anyone who has read long model output: narrower vocabularies, more regular token repetition, and ideas revisited rather than new material added. The authors' own line is that the writer has learned the form of language, but not yet the way humans use words and organise meaning.",
+    "What to hold back on: the abstract reports no accuracy or F1 figures, so treat the classification claim as directional rather than measured. The comments note the work was submitted before a concurrent paper, arXiv:2611.26216, whose results it says agree with its own."
+   ]
+  }
+ ],
+ "wild": [
+  {
+   "tag": "Condiments · United States",
+   "headline": "Grand Theft Auto VI put a fictional ketchup in Vice City called GORGE, in a bottle shaped suspiciously like Heinz's. Heinz has manufactured the fake one for real and filled it with Heinz",
+   "url": "https://sporked.com/article/heinz-gta-6-ketchup/",
+   "entities": [
+    "Heinz"
+   ],
+   "subject": "Heinz manufactured GORGE, the parody ketchup bottle from Grand Theft Auto VI, and gave it away",
+   "subtitle": "Sporked, 23 November 2026 · announced on Heinz's Instagram · entries closed 27 November",
+   "bullets": [
+    "Players spotted GORGE among the game's fictional brands, in a squeeze bottle with virtually the same silhouette and keystone label as Heinz's own. The response was neither a cease-and-desist nor a licensing deal: Heinz printed the parody label itself and put its own ketchup inside it.",
+    "You could not buy one. Entry was an Instagram follow, a like on the pinned post and two friends tagged in the comments; United States only, over 18, closing 27 November. No retail release was announced, and the coverage reports no involvement from the game's publisher either way.",
+    "The mechanic is the clever part, and it inverts the usual arrangement. The brand collects the credit while the product carries somebody else's name. A player's screenshot did the advertising; Heinz's only contribution was to agree with it in physical form.",
+    "What cannot be established from the coverage is how many bottles exist. The announcement gave no count, and the figure of 50 that circulated traces to a single secondary source, so it is left out here rather than repeated."
+   ]
+  },
+  {
+   "tag": "Confectionery · Dublin",
+   "headline": "Quality Street opened a bank on St Stephen's Green for two days in which the only accepted currency was Monopoly money",
+   "url": "https://extra.ie/2026/12/03/entertainment/bank-of-quality-street-dublin",
+   "entities": [
+    "Quality Street",
+    "Monopoly"
+   ],
+   "subject": "Bank of Quality Street in Dublin swapped Monopoly play money for sweets on 4-5 December",
+   "subtitle": "Extra.ie, 3 December 2026 · No. 5 Stephen's Green, Dublin · 4 and 5 December, two days only",
+   "bullets": [
+    "The format is a bank, played straight. There is a Banker's Desk where you get a consultation, activities derived from the board game, and you leave having chosen your own sweets. What you hand over is play money out of a Monopoly set.",
+    "It is the first Bank of Quality Street in Ireland, following the London original, and it ran for two days with free entry and nothing for sale. The entire premise is a currency that is worthless everywhere else being good here.",
+    "The number worth keeping is in the on-pack promotion behind it. Specially marked tubs carry a Chance Card: 5,000 Monopoly: Quality Street Edition boards, cash prizes from €5 to €500, and a top prize of €20,580 — which is the exact amount of money in a standard Monopoly bank.",
+    "The pairing is tighter than it first looks. A tub of sweets that sits unopened on a sideboard until late December, and a board game that comes out of the cupboard in the same fortnight, are competing for one evening rather than one wallet. Turning the game's money into the sweets' price is the only idea here, and it is enough."
+   ]
+  },
+  {
+   "tag": "Haircare · Toronto",
+   "headline": "Dove's holiday out-of-home campaign is built on Santa's actual hair, on the stated grounds that his hair has been through a lot",
+   "url": "https://www.financialcontent.com/article/bizwire-2026-11-16-even-santa-needs-hair-repair-dove-sleighs-the-damage-this-holiday-season",
+   "entities": [
+    "Dove"
+   ],
+   "subject": "Dove used Santa's own hair to advertise Intensive Repair on Toronto hoardings",
+   "subtitle": "Dove Canada press release via Business Wire, 16 November 2026 · creative and digital out-of-home across Toronto, to 27 December",
+   "bullets": [
+    "The campaign is called Sleighs the Damage, and the creative device is Santa's real hair appearing in the out-of-home work — high-impact placements across Toronto, from 16 November to 27 December, with digital video, connected TV and retail behind it.",
+    "What it is carrying is the Intensive Repair range: shampoo, conditioner, and a 10-in-1 Serum Mask from $8.97 as the hero product, with a claim of stopping 98% of visible damage measured against a non-conditioning shampoo.",
+    "The justification, from Leah Barro, brand manager for Dove and Dove Men+Care at Unilever Canada, is that hair goes through a lot, especially during the busy holiday season. Applied to a man who spends one night a year going down chimneys, that is very nearly a defensible product claim.",
+    "What the release does not say is how the hair was obtained or photographed, and it credits no agency; the press contact is at Edelman. Everything about the hair's provenance is therefore the brand's own assertion, which for a campaign whose single idea is the authenticity of the hair is a slightly awkward place to leave it."
+   ]
+  }
+ ],
+ "learn": {
+  "title": "Benjamin Franklin turned a hostile legislator into an ally by asking to borrow a book. The uncomfortable part, confirmed in a 1969 experiment, is that doing someone a favour is what makes you like them",
+  "subject": "The Benjamin Franklin effect: being asked a favour directly raises liking, an intermediary lowers it",
+  "tags": [
+   "Human behaviour and quirks"
+  ],
+  "body": [
+   "Franklin, sitting in the Pennsylvania Provincial Assembly, had a rival who disliked him and opposed him. He heard the man owned a very scarce and curious book. So he wrote and asked whether he might borrow it for a few days. The book arrived; Franklin returned it about a week later with a note of thanks. The next time the two met in the House, the man spoke to him civilly for the first time, and went on offering to help him, and they remained friends until he died. Franklin's own explanation was an old maxim he liked to quote: \"He that has once done you a kindness will be more ready to do you another, than he whom you yourself have obliged.\" Note what he did not do. He gave the man nothing, flattered him with nothing, and asked for something he did not need.",
+   "In 1969 two psychologists, Jecker and Landy, put it in a laboratory and published the result in Human Relations under the title \"Liking a Person as a Function of Doing Him a Favour\". Students competed in a question-and-answer contest for cash. Afterwards, a third of the winners were approached by the researcher himself, who explained his own funds had run short and asked for the money back. Another third were asked by a secretary, on behalf of the psychology department. The last third were not asked at all. Then everyone rated how much they liked the researcher. The students he had asked directly liked him most — that is the famous bit. The students asked through the secretary liked him least, below the group he had never bothered.",
+   "That middle group is the whole finding. Handing over the money does not generate goodwill on its own; it has to arrive as a request from a person, and the moment it is routed through someone else it reverses. Yu Niiya's 2015 replication, with Japanese and American subjects, reads the effect as the favour-doer reciprocating what looks like an attempt to be friendly — which is precisely what an intermediary removes. The same machinery runs backwards, too: in a 1971 study subjects taught a tapping task to a confederate and insulted them for their mistakes, and afterwards rated them as less likeable people. We talk ourselves into liking those we help and out of liking those we have been unkind to. The practical version fits in one line, and is nearly free: when you want somebody on your side, ask them for something small — and ask them yourself."
+  ],
+  "source_url": "https://en.wikipedia.org/wiki/Benjamin_Franklin_effect"
+ },
+ "ideas": {
+  "prompt": "Ten things that should be quieter than they are",
+  "items": [
+   {
+    "text": "Hand dryers in restaurant bathrooms, which are louder than the restaurant and still leave your hands wet."
+   },
+   {
+    "text": "The beep a microwave makes when it finishes, at two in the morning, nine times."
+   },
+   {
+    "text": "Supermarket freezer cabinets, which hum at exactly the pitch that makes a shop tiring without anyone knowing why."
+   },
+   {
+    "text": "Reversing alarms on delivery lorries, which could be directional rather than broadcast to an entire neighbourhood."
+   },
+   {
+    "text": "The last ninety seconds of a kettle, which is when it makes almost all of its noise."
+   },
+   {
+    "text": "Open-plan office air conditioning, measured at head height rather than at the ceiling where nobody sits."
+   },
+   {
+    "text": "Film trailers, which are mixed louder than the film they precede so that the film sounds quiet."
+   },
+   {
+    "text": "Hospital infusion pumps and monitors, where a patient trying to sleep is in the same room as about forty alarms."
+   },
+   {
+    "text": "Leaf blowers, a machine that moves leaves five metres and can be heard for five hundred."
+   },
+   {
+    "text": "Restaurant interiors with hard floors, bare ceilings and no soft surfaces, where the only way to be heard is to make the room louder."
+   }
+  ]
+ }
+}
