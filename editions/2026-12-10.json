@@ -1,0 +1,362 @@
+{
+ "date_line": "Thursday, 10 December 2026",
+ "issue": 1,
+ "preheader": "Primo Levi on being the impurity that makes the zinc react; clicking a file path in a reply to open it beside the chat; Google's image model that splits a picture into layers and fills in what was behind them; an Ask HN burnout thread with 627 replies and one line that explains all of them; Knuth's Christmas lecture on Claude, and the $2.56 error bounty he has had to suspend; a leaked Brussels draft that would let an administrative body order the scanning of everyone's messages without a judge; why a cryptographer reads NSA's approved list for what it leaves out; Wednesday's close, and the one Sensex digit two outlets disagree on; ₹8,872.85 crore for ports, handed out by contest rather than by entitlement; Stripe's MCP server stops accepting your ordinary secret key on 11 January; the most famous dinosaur in cinema turns out to be four species; Claude writing its own shift-and-stack code and finding a dwarf planet in archives from 2010; frontier models beating a specialist chemistry model at spotting reaction traps; a retired mechanic singing a ballad about tyre storage; Burger King Brazil advertising food in black and white; a Mayfair charity shop built as a 2000s TV channel hop; why a tyre company invented the restaurant star; and ten things that would make a shopping mall worth visiting again.",
+ "quote": {
+  "text": "I am the impurity that makes the zinc react, I am the grain of salt or mustard.",
+  "author": "Primo Levi",
+  "work": "The Periodic Table",
+  "source_url": "https://www.goodreads.com/work/quotes/1533977",
+  "note": "Levi is writing about the zinc chapter of his own chemistry course, where he learned that very pure zinc sits in acid and does nothing: the reaction needs a trace of something else to start. He turns it on the purity politics of 1930s Italy in one move, and leaves behind a fact worth keeping on its own — that in a great many systems the thing that makes anything happen at all is the contaminant somebody tried to remove."
+ },
+ "agent_craft": {
+  "items": [
+   {
+    "text": "Stop asking Claude to print a file you want to look at. In fullscreen outside VS Code, inside a git repository, in a terminal 110 columns or wider, click any file path in a reply or a tool row and the file opens beside the chat at the line named — no tokens spent, no scrollback lost. If nothing happens, widen the window: the column count is the condition people miss.",
+    "source": "Claude Code changelog, v2.1.335 (3 December 2026)",
+    "url": "https://code.claude.com/docs/en/changelog"
+   }
+  ]
+ },
+ "hn": [
+  {
+   "title": "Google's new image model will split a flat picture into background, object and text layers, and paint in whatever each layer was hiding",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+   "hn_url": "https://news.ycombinator.com/item?id=50810966",
+   "points": 1295,
+   "comments": 587,
+   "bullets": [
+    "Layer splitting is the headline capability and the one that is hard to fake. The model separates a single flat image into background, object and text layers and generates the content that was occluded behind each one, so an object can be moved rather than smudged out. Object isolation works from a tap, a doodle or a text prompt, and the edit is confined to the thing selected.",
+    "The controls are specific rather than conversational. You recolour an object by giving a hex code and restyle text by naming a font. Backgrounds can be made transparent, either to cut a subject out of an existing photo or to generate stickers and icons that way from the start.",
+    "In the API and in Google Flow it emits editable SVG: text inside the vector file can be rewritten or repositioned afterwards, and effects such as shadows and reflections re-adapt to the scene rather than staying where they were drawn. That is the part aimed at people who were previously exporting a raster and redoing the work.",
+    "Output is native 1K and 2K with upscaling to 4K and 8K. Everything generated or edited carries a SynthID watermark and C2PA Content Credentials.",
+    "Distribution is unusually wide for a launch post: the Gemini app, Search and Gemini Notebook for consumers; Flow, Adobe, Comfy, Figma Weave and Unreal Engine for creatives; Antigravity, the paid Gemini API tier and AI Studio for builders; Workspace and Google Ads for businesses.",
+    "What the post does not contain: a single benchmark, a named predecessor, a quantified comparison, or a price. Access is described only by which paid tier or subscription you need, so the cost of the thing cannot be stated from this page and is left out here."
+   ]
+  },
+  {
+   "title": "\"Ask HN: I'm burned out\" — a developer says it is the worst of his career and that he is excited about agentic coding at the same time, and 627 replies arrive at the same diagnosis",
+   "url": "https://news.ycombinator.com/item?id=50808749",
+   "hn_url": "https://news.ycombinator.com/item?id=50808749",
+   "points": 1120,
+   "comments": 627,
+   "bullets": [
+    "The post is four or five sentences and gives no age, role or employer. What it does give is the contradiction that made it the most-replied thread of the day: he is \"equally excited about all the things that AI, agentic coding, and frontier models are allowing us to do\", and this is the worst burnout of his entire career. Both at once, not in sequence.",
+    "His stated bottleneck is not building. It is that getting an idea noticed and distributed is now harder than making it — which is the specific thing that abundant building capacity does to a person who already had more ideas than hours.",
+    "The top-voted reply is about containment rather than rest: keep work in a box, and do not let it set your sense of your own worth. The thread's second theme is adaptability over resistance, usually via the serenity prayer.",
+    "The most practically useful comment is a habits one. \"It is much harder to stop doing something, than it is to do something different instead.\" Replace the routine; do not try to delete it.",
+    "The bleakest line, and the one that drew the most agreement from working developers, is a different complaint from the poster's: \"I didn't love software before and now I have to do the worst parts faster than ever.\" The thread also carries a sole-breadwinner describing the job as unsustainable, a parent who chose to earn less for time with his children, and several people pointing out that \"productivity is all you need\" is itself the injury."
+   ]
+  },
+  {
+   "title": "Donald Knuth's annual Christmas lecture was about Claude. He has had to suspend the $2.56 bounty he pays for errors found in his books, because the reports now arrive 200 at a time",
+   "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+   "hn_url": "https://news.ycombinator.com/item?id=50809071",
+   "points": 1091,
+   "comments": 673,
+   "bullets": [
+    "The lecture was given on 3 December 2026 and titled \"Claude and The Art of Computer Programming\". The write-up is by an attendee, cross-posted to LessWrong from his own blog, and draws on Knuth's paper on \"claude-cycles\".",
+    "The bounty is the concrete casualty. Knuth pays $2.56 — one hexadecimal dollar — for each error reported in his books. From around May 2026 the reports stopped being a trickle: emails arrived listing 17 errors, then 91, then over 200. He has suspended it.",
+    "The genuinely unsettling part is not volume but reach. Machine-generated reports began answering the open \"future research\" problems Knuth leaves at the ends of his chapters, and his site has acquired a \"BREAKING NEWS\" section. An agent found a more fundamental error inside one proof, and a scholar's fix — suggested by the agent — may be what saves the argument.",
+    "He also showed his own 2022 position, printed out: a rebuke he sent Stephen Wolfram, who had forwarded a GPT-written MMIX program for Knuth to debug, telling him he should be fixing binomial coefficients instead. Alongside it he showed failures — Gemini insisting on a Spanish translation of a book Knuth knows was never finished, and a model unable to get from AGENT to HUMAN in a word ladder.",
+    "Read the ending with care, and this is the author's own warning rather than a caveat added here: he fell asleep near the end, woke to a blank screen, and the recording has since been taken down, so the close is reconstructed from memory. Several commenters say the piece drifts into magical realism at that point."
+   ]
+  },
+  {
+   "title": "A leaked Brussels draft would let an administrative body — not a judge — order a messaging service to scan every user's private messages, which the Council's own lawyers called indiscriminate surveillance in 2023",
+   "url": "https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance",
+   "hn_url": "https://news.ycombinator.com/item?id=50810882",
+   "points": 1056,
+   "comments": 457,
+   "bullets": [
+    "What exists today is a derogation: a temporary carve-out from the EU's ePrivacy rules, adopted in 2021, letting providers voluntarily scan private communications for child sexual abuse material, with end-to-end encrypted content excluded. It has been extended repeatedly.",
+    "The procedural detail is the story. Parliament had rejected another extension in July; Parliament President Roberta Metsola reopened the file through an emergency procedure, and the extension passed even though a majority of MEPs voted against it.",
+    "The leaked draft goes much further than the 2023 Parliament mandate, which allowed detection only against named suspects and only on a judicial order. Under the draft, an \"independent administrative authority\" could issue detection orders itself, covering all users of a service whenever part of that service was used for abuse. End-to-end encrypted content stays excluded — but client-side scanning, which checks the message on your device before it is encrypted, does not.",
+    "The Council's own Legal Service concluded in 2023 that orders aimed at all users would amount to indiscriminate surveillance. The rapporteur named as party to the compromise is Javier Zarzalejos (EPP, Spain); shadow rapporteurs from other groups are reported not to share it. A trilogue on 8 December was expected to be the final round.",
+    "The figure worth keeping is the Swiss federal police estimate that about 80% of machine-flagged content turns out not to be illegal — which is the false-positive rate a judge would otherwise be weighing. More than 600 cybersecurity and privacy academics have signed an open letter against it, and Europol has reportedly suggested extending detection to terrorism, drug offences and copyright.",
+    "This is an opinion piece, and the draft's contents reach it secondhand from other reporting. Treat the leaked text as reported rather than confirmed; the procedural history and the Legal Service opinion are the parts that stand on the public record."
+   ]
+  },
+  {
+   "title": "NSA's post-quantum approved list contains no elliptic curve smaller than 384 bits, and a former ACLU technologist argues the useful information is in what the list leaves out",
+   "url": "https://soghoian.net/blog/internet-needs-new-locks/",
+   "hn_url": "https://news.ycombinator.com/item?id=50826306",
+   "points": 1037,
+   "comments": 407,
+   "bullets": [
+    "The tell is an omission. NSA's approved list includes only curves of 384 bits and above, which cryptographers read as a statement that the 256-bit curves are broken or much weaker than advertised. Mozilla has called out the most common 256-bit curve by name, and Google will stop trusting certificates that use it from 15 March 2027.",
+    "NSA's two post-quantum picks, ML-KEM for key exchange and ML-DSA for signatures, rest on the same structured lattice mathematics — the thing that makes them fast and compact, and the thing some cryptographers dislike, because a break in the structure would take both at once.",
+    "The author's alternatives are deliberately less elegant. FrodoKEM, recommended by the German and French agencies and now an international standard, has keys about 14 times larger and is slower, and no major browser supports it. SLH-DSA relies only on hash functions and is absent from NSA's list. LMS and XMSS are permitted for software and firmware, and he calls them footguns: the signer must never reuse an internal counter.",
+    "The case for distrust is a history, not a suspicion. NIST approved the NSA-designed Dual_EC_DRBG random number generator in 2006; Microsoft researchers flagged a possible backdoor in 2007; leaked memos in 2013 indicated the weakness was engineered. A reported $10 million contract made it the default in RSA's widely used library. Juniper added it from 2008, reportedly at the Pentagon's insistence, later swapped in its own constant, and attackers reportedly exploited the altered software. In 2015 NSA abruptly told industry not to spend money migrating to the 256-bit curves it had spent years promoting.",
+    "The argument about AI is the newest part. He contends NSA's proposed restrictions on AI-driven cryptography research would push researchers toward foreign open-weight models, and recommends running open-weight models locally instead of sending sensitive cryptanalysis to a provider.",
+    "His actual ask: design for a crumple zone rather than adequacy, make FrodoKEM routine before the next forced migration, and have European governments publish their own list with bigger margins than NSA's."
+   ]
+  }
+ ],
+ "markets": {
+  "indices": [
+   {
+    "name": "Session",
+    "value": "Wednesday 9 December 2026 — the last completed session. Thursday's session is open as this goes out, with the Sensex reported up over 250 points in early trade",
+    "direction": "flat",
+    "change": "Benchmarks from Business Today's closing bell (PTI figures); sector and broader-market percentages and the commodity quotes from Kotak Neo; the rupee from PTI copy carried by DT Next; cash-market flows from Tapetide's provisional table, whose figures match two independent trackers row for row. India VIX, the advance-decline count and percentage moves for individual gainers and losers could not be verified from a named source this morning and are left out rather than approximated."
+   },
+   {
+    "name": "Sensex",
+    "value": "84,512.45",
+    "direction": "up",
+    "change": "+105.51 points (+0.13%). Worth flagging the disagreement: Kotak Neo's own closing report gives 84,507.89 (+0.12%), about 4.5 points lower. Most outlets carry 84,512.45, so that is the figure used here"
+   },
+   {
+    "name": "Nifty 50",
+    "value": "25,963.35",
+    "direction": "up",
+    "change": "+28.00 points (+0.11%) after a session that crossed the flat line repeatedly. Both sources agree on this one"
+   },
+   {
+    "name": "Sectors · up",
+    "value": "Nifty IT +1.41% · Nifty PSU Bank +1.36% · Nifty Bank +0.22%",
+    "direction": "up",
+    "change": "IT led for a third session. State-run banks moving 1.36% while the broad Nifty Bank managed 0.22% means the private lenders did not participate — the whole banking move was public-sector"
+   },
+   {
+    "name": "Sectors · down",
+    "value": "Nifty FMCG −0.83%",
+    "direction": "down",
+    "change": "The clearest laggard, and the reason a 0.13% index gain reads as flat. Consumer staples selling off on a rising day is a rate story, not a demand story"
+   },
+   {
+    "name": "Broader market",
+    "value": "Nifty Midcap 100 −0.13% · Nifty Smallcap 100 +0.78%",
+    "direction": "flat",
+    "change": "Smallcaps up six times the benchmark while midcaps fell. That split, on a day the index barely moved, is where the actual activity was"
+   },
+   {
+    "name": "Top gainers · Nifty 50",
+    "value": "Eternal · HCL Technologies · Power Grid · Infosys · BSE Ltd",
+    "direction": "up",
+    "change": "Two IT exporters in the top five, consistent with the sector figure. Percentage moves for individual names were not published by either source and are not guessed at here"
+   },
+   {
+    "name": "Top losers · Nifty 50",
+    "value": "Adani Enterprises · ONGC · NTPC · Titan · Tata Steel",
+    "direction": "down",
+    "change": "Two power generators and an oil producer on the losing side of a session led by banks and software"
+   },
+   {
+    "name": "USD/INR",
+    "value": "92.54 (provisional)",
+    "direction": "up",
+    "change": "The rupee gained 10 paise from Tuesday's 92.64, its second straight advance after an 8-paise gain. Traders credited softer crude. One caution on the same report: its stated intraday high of 92.28 and low of 92.72 are inconsistent with each other and with an opening of 92.72, so the range is not reproduced here — only the close, which several outlets agree on"
+   },
+   {
+    "name": "FII · cash, 9 December",
+    "value": "+₹3,412.23 cr",
+    "direction": "up",
+    "change": "A complete reversal of the day before. On 8 December foreign institutions sold ₹10,230.39 crore and domestic institutions bought ₹14,879.40 crore; on 9 December foreigners bought ₹3,412.23 crore and domestic institutions were net sellers of ₹654.44 crore. Two sessions, both sides switching hands — and the index moved 0.13%. Provisional and subject to custodial confirmation"
+   },
+   {
+    "name": "Commodities · futures quotes, not settlements",
+    "value": "Brent (Feb-27) $90.67 · WTI (Jan-27) $82.28 · MCX gold (Feb-27) ₹1,29,800/10g · MCX silver (Mar-27) ₹1,58,700/kg",
+    "direction": "flat",
+    "change": "Gold +0.03%, silver +0.01% — effectively unchanged. Brent in the low nineties, down about 0.24% on the day, is the number doing the work in the rupee report above and in every Indian inflation forecast right now"
+   }
+  ],
+  "stories": [
+   {
+    "title": "BT Closing Bell: Sensex, Nifty rise; IT, PSU bank stocks lead market gains (Business Today, 9 December 2026)",
+    "url": "https://www.businesstoday.in/markets/stocks/story/bt-closing-bell-sensex-nifty-rise-it-psu-bank-stocks-lead-market-gains-572176-2026-12-09"
+   },
+   {
+    "title": "Closing Bell, 9 December 2026: Markets Witness Choppy Session (Kotak Neo) — sector, broader-market and commodity levels",
+    "url": "https://www.kotakneo.com/news/market-news/closing-bell-9-december-2026-markets-witness-choppy-session-bse-sensex-and-nifty-50-end-in-green/"
+   },
+   {
+    "title": "Rupee rises 10 paise to close at 92.54 against US dollar (DT Next, PTI copy)",
+    "url": "https://www.dtnext.in/news/business/rupee-rises-10-paise-to-close-at-9254-against-us-dollar"
+   },
+   {
+    "title": "FII/DII provisional cash-market flows, daily table for December 2026 (Tapetide)",
+    "url": "https://tapetide.com/insight/reports/fii-dii-flows/2026-12"
+   }
+  ]
+ },
+ "trends": [
+  {
+   "tag": "India",
+   "headline": "₹8,872.85 crore for ports over ten years, and the money is not allocated — states and ports have to win it in a contest, after signing a reform agreement",
+   "url": "https://www.etvbharat.com/en/bharat/union-cabinet-decisions-december-9-press-briefing-by-piyush-goyal-enn26120904446",
+   "subject": "Union Cabinet cleared Sagarmala 2.0 on 9 December 2026, a ten-year port programme whose grants are awarded by competition and conditional on a reform memorandum with each coastal state",
+   "subtitle": "ETV Bharat, 9 December 2026, from the Cabinet briefing in New Delhi by Commerce and Industry Minister Piyush Goyal",
+   "bullets": [
+    "The outlay is ₹8,872.85 crore across ten years, FY2026-27 to FY2035-36 — about ₹887 crore a year, which is small for a scheme described in these terms and is the first thing to notice.",
+    "The allocation mechanism is the actual news. Projects are selected through challenge mode, and the Ministry of Ports, Shipping and Waterways will identify reforms for each state and union territory and sign an MoU with each one. Funding is reform-linked, so a coastal state that does not sign gets nothing, and a state that does is bidding against the others for the same pot.",
+    "The Centre pays up to 50% of a project's cost. The exception is island development, where it pays up to 100% — specifically for the Andaman & Nicobar Islands and Lakshadweep, covering port facilities, jetties, passenger infrastructure and connectivity, with 18 island projects projected.",
+    "Five pillars: port-led development, island development, coastal community development and coastal shipping, port modernisation, and port connectivity. Eligible recipients are state governments, union territories, major ports and other government agencies — not private operators directly.",
+    "Projected outcomes, which are projections and not commitments: about 160 MTPA of added port capacity, five port-linked industrial clusters, five RoRo/RoPax facilities, road and rail connectivity inside major port limits, a Maritime Research Institute at the National Maritime Heritage Complex at Lothal, and 35,000-50,000 fishermen benefiting from fishing harbour work."
+   ]
+  },
+  {
+   "tag": "Platform",
+   "headline": "From 11 January, Stripe's MCP server stops accepting the key you are probably using — a full-access secret key, or any restricted key not explicitly tagged for agents, gets a 401",
+   "url": "https://docs.stripe.com/mcp",
+   "subject": "Stripe MCP will reject full-access secret keys and non-agent restricted API keys from 11 January 2027, requiring an agent API key or OAuth",
+   "subtitle": "Stripe's own MCP documentation, deprecation notice on the authentication section",
+   "bullets": [
+    "The notice is unambiguous: \"Starting January 11, 2027, Stripe MCP will no longer accept full-access secret keys or non-agent restricted API keys.\" A request with an unsupported key gets a 401 with an OAuth discovery challenge, which means a config that works today fails silently-looking rather than loudly.",
+    "This is scoped to the MCP server, not to the Stripe API. Your existing keys keep working for ordinary API calls; it is the agent entry point that is being narrowed.",
+    "An agent API key is just a restricted key with an agent tag, created by choosing the agent-access option when Stripe asks what the key is for. It carries an Agent badge in the Dashboard, and you grant it only the permissions the client actually needs. Stripe's own advice is to test the replacement in a sandbox first and then expire the old key.",
+    "The alternative is OAuth, which is what interactive clients should use — `claude mcp add --transport http stripe https://mcp.stripe.com/` then `/mcp` to authorise. The catch worth knowing before you choose: OAuth refresh tokens expire after 14 days, and refreshing does not extend the session past 14 days from the original authorisation, so an unattended job will stop and ask for a human.",
+    "Two cases force the key rather than OAuth. MCP does not support OAuth when acting on behalf of connected accounts, and autonomous clients that cannot run a browser flow need the bearer token. Stripe's documented pattern puts it in an environment variable referenced from `.mcp.json` rather than on the command line.",
+    "Separately, and worth reading in the same sitting: Stripe now routes some actions — refunds, currency conversion, sending and transferring money — through a Dashboard confirmation that expires after 24 hours, independent of your client's own tool-approval setting."
+   ]
+  },
+  {
+   "tag": "Wildcard",
+   "headline": "The most famous dinosaur in cinema was never one animal. Museum drawers labelled Velociraptor mongoliensis hold four species, three of them Velociraptor and one a new genus",
+   "url": "https://phys.org/news/2026-12-gobi-fossils-reveal-multiple-velociraptor.html",
+   "subject": "A PNAS study splits Velociraptor mongoliensis into four species, naming V. galtuul, V. djadokhtari and the new genus Pterolestes fenex",
+   "subtitle": "Phys.org, 7 December 2026, on a paper in PNAS led by James Napoli of Stony Brook University and the American Museum of Natural History",
+   "bullets": [
+    "Three new names come out of it: Velociraptor galtuul, from the Mongolian word for volcano, after where it was found; Velociraptor djadokhtari, after the Djadokhta Formation; and Pterolestes fenex, a new genus whose name refers to the quill knobs on the specimen — the attachment points for feathers.",
+    "Most of the material was collected in the 1990s on joint American Museum of Natural History and Mongolian Academy of Sciences expeditions in the Gobi. It has been sitting in drawers under one label the whole time.",
+    "The method is the transferable part. Rather than eyeballing skull differences, the team built an algorithm that looks only at traits which form early in development and stay stable through growth — the positions of cranial nerves and blood vessels, and how the skull bones join — and calibrated it against the variation seen in living animals. The approach was published separately in Paleobiology.",
+    "Napoli's framing is a warning about a correction that went too far: palaeontologists have been \"mistakenly interpreting species-defining differences as within-species variation\". The field spent decades learning that one species can look very different at different ages, and in doing so taught itself to explain away real species boundaries.",
+    "What the coverage does not give, and is therefore not stated here: how many specimens or skulls were examined, and what fraction of the existing material changes hands."
+   ]
+  }
+ ],
+ "research": [
+  {
+   "tag": "Industry · Anthropic",
+   "title": "Claude wrote its own shift-and-stack pipeline, searched up to 25,000 motion paths per patch of sky, and pulled a 700-900 km dwarf planet candidate out of telescope archives going back to 2010",
+   "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+   "subject": "Anthropic's write-up of Claude locating a previously unknown dwarf planet in archival TESS, ZTF and Pan-STARRS imagery",
+   "subtitle": "Anthropic research, 8 December 2026 · written by Nolan Koblischke, a University of Toronto PhD student whose own field is galaxies",
+   "bullets": [
+    "The brief was Planet 9, or anything with H_V below 4.5. Claude worked for just under five hours and did not find Planet 9. It found an object with an estimated diameter of 700-900 km — roughly a third of Pluto's, around twentieth by size among known dwarf planets and candidates, and at its farthest nearly twice Pluto's distance from the Sun.",
+    "Mechanically, it wrote the shift-and-stack software itself: co-adding frames along a hypothesised motion path so a faint moving object sums while the stars smear. Most of the effort went not into the search but into subtracting starlight, which it validated by planting synthetic objects in real images and checking it could recover them. It then swept the northern Milky Way band, trying up to 25,000 candidate paths per sky patch.",
+    "The confirmation chain is the reason this is more than a demo. The object first surfaced in TESS images from December 2019; Claude then re-found it in TESS 2022-2023, in Zwicky Transient Facility data, and in Pan-STARRS images from 2010-2014. The strongest evidence came afterwards and from the human: a Subaru image from 3 December 2019 that had not been used to compute the orbit, and in which the object was where the orbit said it should be.",
+    "Context for why nobody had seen it. Very bright trans-Neptunian objects were discovered 18 times in the 2000s, 8 times in the 2010s and once between 2020 and 2025 — the easy sky was finished. An MIT team led by Te Han searched eight years of TESS images and reported eleven new objects, found the same body independently, and Koblischke joined their paper as a co-author. Astronomers estimate about three more this bright are still out there outside the Milky Way band, and probably more inside it.",
+    "The takeaway is not about telescopes. It is that the data was public, had been public for up to sixteen years, and the limiting resource was someone willing to write and debug a search for it. Dwarf-planet specialists Matt Holman and Mario Jurić were consulted; Jurić is the one who suggested checking the additional archives."
+   ]
+  },
+  {
+   "tag": "Academic · EPFL",
+   "title": "Frontier language models beat a purpose-built chemistry model at spotting which functional group will ruin a reaction — and the authors' conclusion is that neither one is reasoning, both are remembering reaction centres",
+   "url": "https://arxiv.org/abs/2612.12524",
+   "subject": "An EPFL-led adversarial benchmark and round-trip test find LLMs outperform QUARC at reaction-condition incompatibility, and argue condition predictors memorise reaction centres rather than reason mechanistically",
+   "subtitle": "arXiv:2612.12524, submitted 8 December 2026 · Neukomm, Armstrong, Choudhury, Strunden, Rols, Baldassari, Dobbelaere, Zhu, Gerber-Lemaire, Miéville and Schwaller, École Polytechnique Fédérale de Lausanne",
+   "bullets": [
+    "The question is narrower and more useful than \"can a model do chemistry\". A condition predictor proposes a solvent, a reagent, a temperature. The paper asks whether it understands how those conditions change reactivity, and where a functional group elsewhere in the molecule makes the proposed conditions fatal.",
+    "Test one is adversarial: incompatibility traps built around functional-group context, positional relationships and stereochemistry. Frontier LLMs beat both a naive baseline and QUARC, a state-of-the-art machine-learning condition predictor trained on patent data. The specialist loses to the generalist on the specialist's own subject.",
+    "Test two is a round trip. Give a forward-prediction model the reactants plus conditions and see whether it recovers the known product. Four condition regimes were compared — permuted, absent, QUARC-predicted and LLM-predicted — and recovery rose across them in that order, with LLM-predicted conditions giving the highest recovery for every forward model tested, approaching what the literature-reported conditions achieve.",
+    "The conclusion is the part a chemical engineer should sit with. Most condition predictors, including the patent-trained specialists, appear to lean on memorised reaction centres rather than mechanistic reasoning — which is exactly why they hold up on reactions near the patent distribution and why the authors tested reactions far from it.",
+    "Their ask is methodological: benchmarks that can falsify a proposed set of conditions, rather than benchmarks that reward reproducing the conditions somebody already published. Specific accuracy figures are in the paper rather than the abstract and are not quoted here."
+   ]
+  }
+ ],
+ "wild": [
+  {
+   "tag": "Tyres · Europe",
+   "headline": "A tyre brand's mascot is a retired mechanic, and in the film that went live yesterday he has taken up music and written a guitar ballad about the correct way to store tyres",
+   "url": "https://www.adsoftheworld.com/campaigns/hank-retired-in-the-wild",
+   "entities": [
+    "Hankook",
+    "INNOCEAN Berlin"
+   ],
+   "subject": "Hankook released a film called Tire Song on 9 December 2026, the latest in its Hank Retired In The Wild run, on Instagram and Facebook in 14 markets",
+   "subtitle": "Ads of the World, December 2026 · INNOCEAN Berlin · 'Tire Song' broke 9 December, running on Instagram and Facebook in 14 markets in local languages",
+   "bullets": [
+    "The character is Hank, a retired mechanic introduced in 2025 on the line \"Live your life. Leave tires to us.\" The strategy is to refuse the category's two available subjects: no performance claims, no safety claims. A tyre company's entire output is a man who no longer works on cars.",
+    "'Tire Song' is the third film in this year's run of six. Hank's fans learn he has taken up music in retirement, and the song is about how to store tyres. It is running on Instagram and Facebook in 14 markets with local-language versions, supported by cutdowns, stills, behind-the-scenes clips, teasers and stories.",
+    "The best of the set is the aquaplaning film, because it solves a real problem. Aquaplaning is normally illustrated with a car on a wet road at night, which nobody watches. Here Hank puts on bathing shorts and goes down a garden water slide. Another film follows him into a forest tracking off-road tyres through binoculars as though watching wildlife.",
+    "The number Hankook quotes for the 2025 work is over 200 million impressions across Europe. Credits: Lars Heberer, Creative Lead EU at Hankook Tire; Gabriel Mattar, European Chief Creative Officer at INNOCEAN Berlin; Steffen Pferr, Business Director Social Media."
+   ]
+  },
+  {
+   "tag": "Fast food · Brazil",
+   "headline": "Burger King's Brazilian arm is advertising its food in black and white, on the grounds that it took the artificial colouring out and would rather you noticed the absence than the burger",
+   "url": "https://creativebrandsmag.com/burger-king-goes-monochrome-to-highlight-natural-ingredients-in-bold-new-brazilian-campaign/",
+   "entities": [
+    "Burger King",
+    "AlmapBBDO"
+   ],
+   "subject": "Burger King's Clean Menu campaign in Brazil advertises its food in monochrome to mark the removal of artificial colourings",
+   "subtitle": "Creative Brands Magazine, 10 December 2026 · AlmapBBDO · outdoor placements with Streetwise, including Avenida Paulista in São Paulo",
+   "bullets": [
+    "The line is \"Some add color. We decided to take it away.\" Food advertising is a saturation-and-contrast industry — the entire craft is making the thing look redder than it is — and the campaign's whole move is to delete the variable it normally fights over.",
+    "The monochrome images are shot by a fashion photographer, Paulo Vainer, at large format and close up: Whopper, Mega Stacker, Supreme fries, onion rings, flame-grilled patties and the brownie batter shake. They ran as outdoor placements in major Brazilian cities, including Avenida Paulista, developed with the media agency Streetwise.",
+    "The claim is scoped more carefully than the posters are. \"100% free of artificial coloring\" covers the proprietary products Burger King develops and sells in Brazil — sandwiches, sides, sauces, desserts. It does not cover partner-brand soft drinks and ready-made beverages, or some limited-edition desserts made with other companies.",
+    "One correction a Brazilian outlet made and the campaign does not: free of artificial colouring is not the same as free of colouring. The colour is still there, now from natural sources. The honest version of the ad would be that they changed the supplier, not that they removed the ingredient.",
+    "No performance metrics have been published. Pedro Barbosa is the chain's chief marketing officer in Brazil."
+   ]
+  },
+  {
+   "tag": "Charity retail · London",
+   "headline": "A homelessness charity's Mayfair shop has been built as a 2000s TV channel hop, and you buy donated shoes in a zone called Have I Got Shoes For You",
+   "url": "https://365retail.co.uk/pop-up-crisis-mayfair-2000s-tv-charity-store/",
+   "entities": [
+    "Crisis",
+    "Dalziel & Pow"
+   ],
+   "subject": "Crisis's seventh Pop-Up Crisis festive shop, themed as 2000s TV, ran 7-12 December 2026 at St George Street Gallery in Mayfair",
+   "subtitle": "365 Retail, 8 December 2026 · designed by Dalziel & Pow · St George Street Gallery, 31 St George Street, London W1S 2FJ, 7-12 December",
+   "bullets": [
+    "The gallery is divided into four zones named after television genres — Gold, Music, Live and Lifestyle — so that moving through the shop is meant to feel like changing channels. Footwear sits in \"Have I Got Shoes For You\", the music section is \"Top of the Pop Ups\", homeware is \"Extreme Makeover: Home Edition\", and the coffee cart is \"Ready Steady Coffee\".",
+    "The reason the puns are doing real work: this is a charity shop, and the stock is donated. More than 50 brands contributed new pieces, and celebrities contributed out of their own wardrobes, so the shop has to justify Mayfair prices on secondhand clothing without pretending it is a boutique. Naming the shoe section after a satirical news quiz is the cheapest possible way to say that out loud.",
+    "In \"Pop Up Crisis Live\" the live news reports are about UK homelessness, which is the one zone where the format stops being a joke. The raffle sits there too, at £10 a ticket.",
+    "Seventh annual edition, and it has raised more than £805,000 since starting on Savile Row in 2018. Molly Goldby, the Dalziel & Pow designer, says the team \"fast-forwarded 20 years from the 1980s TV studios\" of a previous year. Liz Choonara, Crisis's executive director of commerce and enterprise, calls it one of the most anticipated events in the charity's calendar.",
+    "It closed on 12 December, which is after this edition goes out — included because the design decision is the interesting part, not the shopping. Selected stock continues online."
+   ]
+  }
+ ],
+ "learn": {
+  "title": "A tyre company invented the restaurant star. The Michelin Guide exists because two brothers wanted French drivers to wear out more tyres, and it only started charging money after André Michelin found a stack of them propping up a workbench",
+  "subject": "The Michelin Guide began in 1900 as free tyre marketing, started charging 7 francs in 1922 after the workbench incident, and introduced stars in 1926",
+  "tags": [
+   "Origin stories"
+  ],
+  "body": [
+   "In 1900 there were fewer than 3,000 cars in the whole of France, and Édouard and André Michelin were in the business of selling them tyres. The constraint was obvious: tyres wear out by being driven on, and nobody was driving. So they printed a book and gave away nearly 35,000 copies of it. It was not a restaurant guide. It was a list of auto mechanics, hotels and petrol stations across France, with road maps, and — the part that gives the game away — instructions on how to repair and replace a tyre. The business case was that a driver with somewhere to go and somewhere to sleep drives further, and a driver who drives further buys tyres.",
+   "The guide stayed free for twenty-two years, and the reason it stopped is the best detail in the story. André Michelin visited a tyre merchant and found copies of his guide being used to prop up a workbench. He is said to have recalled the principle that man only truly respects what he pays for. From 1922 the guide cost 7 francs. That is the pivot: the moment a marketing giveaway became a product, and the moment it had to start being good enough that someone would hand over money for it.",
+   "The stars came later still, and in two stages. In 1926 Michelin began awarding a single star to the best restaurants. In 1931 it introduced the nought-to-three hierarchy that every chef in the world now organises a career around, and as the restaurant section grew popular the brothers started recruiting anonymous inspectors. So the most feared verdict in professional cooking descends from a tyre firm's customer-acquisition scheme, and the reason inspectors arrive unannounced and pay their own bill is that a tyre company in the 1930s worked out it was the only way the ratings would be worth anything. Most markets stopped printing the book in 2021 and moved to a free app, which returns the guide roughly to where it started."
+  ]
+ },
+ "ideas": {
+  "prompt": "Ten things that would make a shopping mall worth visiting again",
+  "items": [
+   {
+    "text": "A repair counter beside the phone shop, where somebody fixes the thing you were about to replace, for a posted price."
+   },
+   {
+    "text": "A refill bar for shampoo, detergent and oil, where you bring your own bottle and pay by weight.",
+    "why": "Refillable dispensers and standardised reusable containers are a recurring ask in the \"should exist but nobody will fund it\" threads on Hacker News."
+   },
+   {
+    "text": "A left-luggage wall, so you can keep shopping after the first two bags."
+   },
+   {
+    "text": "A bottle and can return machine that pays out in mall credit instead of cash."
+   },
+   {
+    "text": "One floor given to workshops instead of shops — knife sharpening, shoe resoling, bike servicing, trouser hemming while you wait."
+   },
+   {
+    "text": "Chairs that are not inside a café, in numbers, facing something other than a wall."
+   },
+   {
+    "text": "A library branch with the longest opening hours in the city, on the quietest corridor."
+   },
+   {
+    "text": "A tailor at the entrance of every clothing shop, included in the price, so nothing leaves the building the wrong length."
+   },
+   {
+    "text": "A weekday evening market in the car park, where the stalls are the ones that cannot afford a unit upstairs."
+   },
+   {
+    "text": "A mapped, signposted indoor walking loop with its length on the signs, for the people already doing laps before the shops open."
+   }
+  ]
+ }
+}

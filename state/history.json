@@ -13052,6 +13052,171 @@
         "sciencenews.org",
         "sporked.com"
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "issue": 1,
+      "quote_text": [
+        "I am the impurity that makes the zinc react, I am the grain of salt or mustard."
+      ],
+      "quote_author": [
+        "Primo Levi"
+      ],
+      "idea_text": [
+        "A repair counter beside the phone shop, where somebody fixes the thing you were about to replace, for a posted price.",
+        "A refill bar for shampoo, detergent and oil, where you bring your own bottle and pay by weight.",
+        "A left-luggage wall, so you can keep shopping after the first two bags.",
+        "A bottle and can return machine that pays out in mall credit instead of cash.",
+        "One floor given to workshops instead of shops — knife sharpening, shoe resoling, bike servicing, trouser hemming while you wait.",
+        "Chairs that are not inside a café, in numbers, facing something other than a wall.",
+        "A library branch with the longest opening hours in the city, on the quietest corridor.",
+        "A tailor at the entrance of every clothing shop, included in the price, so nothing leaves the building the wrong length.",
+        "A weekday evening market in the car park, where the stalls are the ones that cannot afford a unit upstairs.",
+        "A mapped, signposted indoor walking loop with its length on the signs, for the people already doing laps before the shops open."
+      ],
+      "idea_prompt": [
+        "Ten things that would make a shopping mall worth visiting again"
+      ],
+      "tip_text": [
+        "Stop asking Claude to print a file you want to look at. In fullscreen outside VS Code, inside a git repository, in a terminal 110 columns or wider, click any file path in a reply or a tool row and the file opens beside the chat at the line named — no tokens spent, no scrollback lost. If nothing happens, widen the window: the column count is the condition people miss."
+      ],
+      "hn_id": [
+        "50810966",
+        "50808749",
+        "50809071",
+        "50810882",
+        "50826306"
+      ],
+      "link": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+        "https://news.ycombinator.com/item?id=50808749",
+        "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+        "https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance",
+        "https://soghoian.net/blog/internet-needs-new-locks/",
+        "https://www.etvbharat.com/en/bharat/union-cabinet-decisions-december-9-press-briefing-by-piyush-goyal-enn26120904446",
+        "https://docs.stripe.com/mcp",
+        "https://phys.org/news/2026-12-gobi-fossils-reveal-multiple-velociraptor.html",
+        "https://www.adsoftheworld.com/campaigns/hank-retired-in-the-wild",
+        "https://creativebrandsmag.com/burger-king-goes-monochrome-to-highlight-natural-ingredients-in-bold-new-brazilian-campaign/",
+        "https://365retail.co.uk/pop-up-crisis-mayfair-2000s-tv-charity-store/",
+        "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+        "https://arxiv.org/abs/2612.12524",
+        "https://www.businesstoday.in/markets/stocks/story/bt-closing-bell-sensex-nifty-rise-it-psu-bank-stocks-lead-market-gains-572176-2026-12-09",
+        "https://www.kotakneo.com/news/market-news/closing-bell-9-december-2026-markets-witness-choppy-session-bse-sensex-and-nifty-50-end-in-green/",
+        "https://www.dtnext.in/news/business/rupee-rises-10-paise-to-close-at-9254-against-us-dollar",
+        "https://tapetide.com/insight/reports/fii-dii-flows/2026-12"
+      ],
+      "subject": [
+        "Union Cabinet cleared Sagarmala 2.0 on 9 December 2026, a ten-year port programme whose grants are awarded by competition and conditional on a reform memorandum with each coastal state",
+        "Stripe MCP will reject full-access secret keys and non-agent restricted API keys from 11 January 2027, requiring an agent API key or OAuth",
+        "A PNAS study splits Velociraptor mongoliensis into four species, naming V. galtuul, V. djadokhtari and the new genus Pterolestes fenex",
+        "Hankook released a film called Tire Song on 9 December 2026, the latest in its Hank Retired In The Wild run, on Instagram and Facebook in 14 markets",
+        "Burger King's Clean Menu campaign in Brazil advertises its food in monochrome to mark the removal of artificial colourings",
+        "Crisis's seventh Pop-Up Crisis festive shop, themed as 2000s TV, ran 7-12 December 2026 at St George Street Gallery in Mayfair",
+        "Anthropic's write-up of Claude locating a previously unknown dwarf planet in archival TESS, ZTF and Pan-STARRS imagery",
+        "An EPFL-led adversarial benchmark and round-trip test find LLMs outperform QUARC at reaction-condition incompatibility, and argue condition predictors memorise reaction centres rather than reason mechanistically",
+        "The Michelin Guide began in 1900 as free tyre marketing, started charging 7 francs in 1922 after the workbench incident, and introduced stars in 1926"
+      ],
+      "brand": [
+        "Hankook",
+        "INNOCEAN Berlin",
+        "Burger King",
+        "AlmapBBDO",
+        "Burger King's Brazilian",
+        "Crisis",
+        "Dalziel & Pow",
+        "Mayfair"
+      ],
+      "brand_mention": [
+        "Hank",
+        "Live",
+        "Tire Song",
+        "Hankook",
+        "Credits",
+        "Lars Heberer",
+        "Creative Lead EU",
+        "Hankook Tire",
+        "Gabriel Mattar",
+        "Chief Creative Officer",
+        "INNOCEAN Berlin",
+        "Steffen Pferr",
+        "Business Director Social Media",
+        "Some",
+        "Food",
+        "Paulo Vainer",
+        "Whopper",
+        "Mega Stacker",
+        "Supreme",
+        "Brazilian",
+        "Avenida Paulista",
+        "Streetwise",
+        "Burger King",
+        "Brazil",
+        "Pedro Barbosa",
+        "Music",
+        "Lifestyle",
+        "I Got Shoes",
+        "Top",
+        "Pop Ups",
+        "Extreme Makeover",
+        "Home Edition",
+        "Ready Steady Coffee",
+        "Mayfair",
+        "Pop Up Crisis Live",
+        "Savile Row",
+        "Molly Goldby",
+        "Dalziel",
+        "Pow",
+        "TV",
+        "Liz Choonara",
+        "Crisis's"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "₹8,872.85 crore for ports over ten years, and the money is not allocated — states and ports have to win it in a contest, after signing a reform agreement"
+        ],
+        [
+          "trends",
+          "From 11 January, Stripe's MCP server stops accepting the key you are probably using — a full-access secret key, or any restricted key not explicitly tagged for agents, gets a 401"
+        ],
+        [
+          "trends",
+          "The most famous dinosaur in cinema was never one animal. Museum drawers labelled Velociraptor mongoliensis hold four species, three of them Velociraptor and one a new genus"
+        ],
+        [
+          "wild",
+          "A tyre brand's mascot is a retired mechanic, and in the film that went live yesterday he has taken up music and written a guitar ballad about the correct way to store tyres"
+        ],
+        [
+          "wild",
+          "Burger King's Brazilian arm is advertising its food in black and white, on the grounds that it took the artificial colouring out and would rather you noticed the absence than the burger"
+        ],
+        [
+          "wild",
+          "A homelessness charity's Mayfair shop has been built as a 2000s TV channel hop, and you buy donated shoes in a zone called Have I Got Shoes For You"
+        ],
+        [
+          "research",
+          "Claude wrote its own shift-and-stack pipeline, searched up to 25,000 motion paths per patch of sky, and pulled a 700-900 km dwarf planet candidate out of telescope archives going back to 2010"
+        ],
+        [
+          "research",
+          "Frontier language models beat a purpose-built chemistry model at spotting which functional group will ruin a reaction — and the authors' conclusion is that neither one is reasoning, both are remembering reaction centres"
+        ],
+        [
+          "learn",
+          "A tyre company invented the restaurant star. The Michelin Guide exists because two brothers wanted French drivers to wear out more tyres, and it only started charging money after André Michelin found a stack of them propping up a workbench"
+        ]
+      ],
+      "editorial_domains": [
+        "365retail.co.uk",
+        "adsoftheworld.com",
+        "creativebrandsmag.com",
+        "docs.stripe.com",
+        "etvbharat.com",
+        "phys.org"
+      ]
     }
   ]
 }
