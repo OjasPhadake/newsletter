@@ -1,0 +1,373 @@
+{
+ "date_line": "Friday, 11 December 2026",
+ "issue": 1,
+ "preheader": "Warhol on wanting as the thing standing in the way; why accept-edits mode now stops at every `mv`, and what that breaks in a scheduled run; a maintainer who found GitHub had been paying him the fee and keeping the donation; Cloudflare switching 1.1.1.1 off for an entire country on 2 January; music publishers' third attempt to make Anthropic's CEO personally liable for torrenting books; a Danish social network that hit 86,000 users in two days against a two-year target of 50,000; an HN thread of 784 replies asking why anyone believes AI executives; Thursday's close, and both FIIs and DIIs buying on a day the index fell 0.8%; three chemical parks still without sites, and semiconductors named as the new demand; GitHub switches off six Copilot models on Monday and one has no replacement named; two unlooted Maya tombs, a tortilla griddle and 100 bodies in a shaft; Google's global flood model losing to a Czech one at one day out; an agent server that cuts context 36% and loses 0.9 points of accuracy; a matrimonial ad placed to announce that the search is over; 20-foot inflatable lungs at a Maruti plant; billboards turned to face away; why toast lands butter-side down and a taller table would fix it; and ten things worth queueing for.",
+ "quote": {
+  "text": "As soon as you stop wanting something, you get it.",
+  "author": "Andy Warhol",
+  "source_url": "https://www.goodreads.com/quotes/tag/irony",
+  "note": "Read as advice it is nonsense, and Warhol was not giving advice — he was reporting a pattern. Wanting something visibly changes your behaviour towards it: you accept worse terms, you ask more often, you make the other side's answer worth more than it was. Stop wanting it and all of that stops too, which is frequently the only thing that was in the way. The uncomfortable corollary is that the thing you have been chasing hardest may be the thing your chasing is holding shut."
+ },
+ "agent_craft": {
+  "items": [
+   {
+    "text": "If you run Claude Code unattended — a cron job, a CI step, a `claude -p` script — add an explicit `Bash(mv *)` allow rule today. Since 2.1.340, accept-edits mode asks before every `mv`, and a headless run has nobody to ask, so the job stalls or fails on a file move it has been doing silently for months.",
+    "source": "Claude Code changelog, v2.1.340 (8 December 2026)",
+    "url": "https://code.claude.com/docs/en/changelog"
+   }
+  ]
+ },
+ "hn": [
+  {
+   "title": "A maintainer serving 219 million visitors a month found that GitHub had been paying him the 6% fee and keeping the donation: a $1,000 one-time sponsorship arrived as $60",
+   "url": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
+   "hn_url": "https://news.ycombinator.com/item?id=50837118",
+   "points": 3024,
+   "comments": 843,
+   "bullets": [
+    "The mechanism is a swap, and the donor receipt is what proves it. On an organisation receipt the fields read Sponsorship Amount $60.00, Sponsorship Fees $1,000.00, Total $1,060.00. The donor was charged $1,060, OpenFreeMap received $60, and GitHub kept $1,000 as its fee. Six per cent is GitHub's real stated fee rate for organisation accounts, so the two numbers have simply changed places.",
+    "Zsolt Ero's transaction export shows the same ratio every time: a $1,000 one-time sponsorship on 7 December 2026 settled at $60.00, a $50 one in December 2025 at $3.00, and two $100 ones in 2025 at $6.00 each. Each payout is exactly 6% of what the donor meant to give.",
+    "Personal one-time donations were worse: they paid out nothing at all. A personal donor's receipt reads Sponsorship Amount $0.00, Sponsorship Fees $200.00, Total $200.00. Ero estimates the project should have received over $4,200 from personal one-time sponsorships and received $0, for about $5,400 collected as fees in total.",
+    "The reason it went unnoticed for two years is structural. The bug has been there since the project's first one-time sponsorship in September 2024, GitHub does not let maintainers message their sponsors, and the Sponsors activity feed announces the amount the donor intended while the transaction export records what actually settled. Nobody on either side sees both numbers.",
+    "OpenFreeMap is not a small account to get this wrong on: about 219 million monthly unique visitors, roughly 2 PB of data a month, and around €1,100 a month in sponsorships. Ero's open question is how much of GitHub Sponsors' advertised \"$40M+ given back to our maintainers\" is affected.",
+    "His three asks, in order of usefulness: anyone with a contact at GitHub should push the open support ticket; every maintainer on Sponsors should diff their activity feed against their transaction export CSV; and supporters should use monthly sponsorships rather than one-time ones until it is fixed. No response from GitHub is reported in the post."
+   ]
+  },
+  {
+   "title": "Cloudflare will stop answering DNS queries from Belgium on 2 January rather than pay €100,000 a day, and says 1.1.1.1 is used there by hospitals, railways, banks and EU institutions",
+   "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+   "hn_url": "https://news.ycombinator.com/item?id=50836021",
+   "points": 1154,
+   "comments": 702,
+   "bullets": [
+    "The order is from the French-speaking Commercial Court of Brussels, in a case brought by the rightsholders DAZN and The 12th Player. It directs Cloudflare, Google and Cisco to block allegedly infringing sites through their public DNS resolvers, on a penalty of €100,000 for every day of non-compliance.",
+    "The procedural detail is the whole story. The order was issued ex parte in March 2025 — Cloudflare was not a party to the hearing — and it was notified in April 2025. Fines begin accruing in January 2027, before its appeal can be heard. So the choice is pay while waiting for a court date, or leave.",
+    "What happens on 2 January 2027: 1.1.1.1 stops answering any client whose IP geolocates to Belgium, and those clients get a DNS error rather than an answer. Zero Trust and WARP are unaffected. Because geolocation is imprecise, people in northern France and the southern Netherlands may lose it too.",
+    "The failure mode is the ugly part. Users will see sites and apps fail with no explanation, and hardware with 1.1.1.1 compiled in — routers, thermostats, sensors — may simply stop working, with replacement the only fix where the manufacturer never ships an update. Cloudflare cannot warn anyone directly, because the resolver is designed not to know who its users are. It has contacted the Centre for Cybersecurity Belgium instead.",
+    "Cloudflare's argument that DNS blocking is both ineffective and disproportionate rests on other courts agreeing: a German court rejected DNS blocking, a Portuguese one dismissed a request on procedural grounds, and a French one found Cloudflare had complied by other means. It also notes Quad9 recently withdrew from France for the same reason, which makes this a pattern rather than an incident.",
+    "If you are in or near Belgium, the check is one page: one.one.one.one/help, looking for \"Connected to 1.1.1.1\". The resolver has to be changed on the router and in DHCP, not just on the laptop."
+   ]
+  },
+  {
+   "title": "Music publishers have filed a third attempt to hold Anthropic's CEO personally liable, quoting discovery in which he approved torrenting LibGen partly to avoid a \"legal/practice/business slog\"",
+   "url": "https://news.ycombinator.com/item?id=50826766",
+   "hn_url": "https://news.ycombinator.com/item?id=50826766",
+   "points": 1134,
+   "comments": 669,
+   "bullets": [
+    "Note on sourcing before anything else: the link submitted to Hacker News is an X trending page, which is login-walled and cannot be read. These bullets come from two reports of the filing — The Next Web and Digital Music News — not from the complaint itself, and every allegation below is the publishers' characterisation. No court has ruled on any of it.",
+    "The document is a third amended complaint in Concord v. Anthropic II, docket 5:26-cv-00880, filed 4 December 2026 in federal court in San Jose. The plaintiffs are Concord, divisions of Universal Music Publishing Group, and ABKCO; the defendants are Anthropic, CEO Dario Amodei and co-founder Benjamin Mann. It runs 112 pages, more than twice the length of the version filed seven months earlier.",
+    "The reason there is a third version is a ruling. Judge Eumi Lee dismissed the direct-infringement claim against Amodei on 4 November and let the publishers try again. Amodei's lawyers had written in August that \"the complaint asserts zero facts of any unlawful copying by Dr. Amodei himself\", and at the hearing Lee said: \"Every CEO for any small startup would be liable under the analysis here.\" The new filing is the answer to that.",
+    "What the publishers now say they have is admissions rather than inference. They quote the complaint: \"Dr. Amodei ultimately personally made the decision to proceed with the torrenting.\" They allege Mann torrented LibGen for Anthropic in June 2021 after discussing it with Amodei, chief science officer Jared Kaplan and other senior staff, that Mann's amended answer to a request for admission states Amodei approved the acquisition, and that torrenting was chosen over buying the books partly to avoid a \"legal/practice/business slog\".",
+    "The thread they are pulling runs back to OpenAI. They allege that on 8 November 2019 Amodei committed a change labelled \"register libgen\" to an OpenAI repository, and cite a Slack message unsealed in the OpenAI litigation in which he asks whether it is \"sketchy\" to name datasets Books1 and Books2 without disclosing their LibGen origin. Anthropic's own Archive Team is said to have called the practice a \"blatant violation of copyright\".",
+    "Two legal details worth keeping. BitTorrent is two-way, so the publishers claim distribution as well as reproduction — downloading is also uploading. And they argue the copies infringe whether or not they were ever trained on, because they sat in Anthropic's central library \"regardless of whether or not it employed them for AI training\".",
+    "Context for the stakes: Anthropic has already agreed to pay $1.5bn to settle the authors' Bartz case over pirated books, and the publishers lean on documents unsealed there. The named books are mostly sheet music — the Harry Styles Songbook, VH1's 100 Greatest Songs of Rock & Roll, Creedence Clearwater Revival: Easy Guitar."
+   ]
+  },
+  {
+   "title": "A new Danish social network built entirely around member-run groups passed 86,000 users in two days, against a two-year target of 50,000",
+   "url": "https://cphpost.dk/2026-12-08/news/round-up/new-danish-social-network-theta-reaches-86000-users-in-two-days/",
+   "hn_url": "https://news.ycombinator.com/item?id=50836606",
+   "points": 940,
+   "comments": 419,
+   "bullets": [
+    "The numbers are the story. Theta reached 86,000 users within two days of launch. Its original target was 50,000 users after two years — it cleared that by 72% in 48 hours. By the morning of 8 December 2026 members had created more than 6,500 groups.",
+    "Groups are not a feature here, they are the architecture. The team behind it, Os & Data, says the design came out of studying why member-run online communities work, including roughly 48,000 Danish Facebook groups that the members themselves administer rather than a brand or a page owner.",
+    "The research the builders cite was not about engagement. It covered hate speech, disinformation, retention and digital community — which is a different set of questions from the ones a growth team usually starts with, and about two years of planning went into it before launch.",
+    "Mikkeline Skjerning Thomsen, a partner at Os & Data, on the first two days: \"It is absolutely incredible.\"",
+    "What the report does not contain, and what would decide whether this is a platform or a spike: no funding or investor information, no description of the actual features, no retention figures, and nothing on moderation mechanics. Two days is also two days."
+   ]
+  },
+  {
+   "title": "\"Why are we taking AI executives seriously?\" — 784 replies, and the most useful one is a test rather than an answer",
+   "url": "https://news.ycombinator.com/item?id=50822944",
+   "hn_url": "https://news.ycombinator.com/item?id=50822944",
+   "points": 843,
+   "comments": 784,
+   "bullets": [
+    "It is a text post with no link, by blackcatsec, and it became the day's biggest thread without supplying any evidence of its own — which makes the comments the entire artefact.",
+    "The top-voted reply does not answer the question, it replaces it. gwd lays out three explanations for executives warning about the danger of the thing they are building — regulatory capture, genuine fear, marketing — and then says the explanation matters less than this: \"If you want to be reasonable, the most important question you can ask is, 'How would I know if I were wrong?'\"",
+    "The sharpest disagreement in the thread is about revealed preference. largbae argues that \"if we were in world B, the frightened executives would stop advancing the tech\", and since they have not, the fear must be of competitors rather than of the technology. Catloafdev's rebuttal is specific rather than rhetorical: companies have been sued for publicly suggesting a slowdown, so \"it's not that simple.\"",
+    "Two other readings got real support and are worth holding at once. jayers: \"They are ideologically motivated to build superintelligence, not economically motivated.\" supern0va, on believing the warnings because of who gave them and when: \"I believe the 20-something grad student who build up the damn thing.\" sheepscreek's version is the mixture, weighted towards sincerity.",
+    "And the thread's quietest point, from StillBored, is that the whole argument may be aimed at the wrong risk: \"The real danger is a techno-capitalist dystopia\" — social rather than technical, and not the thing any of the warnings are about."
+   ]
+  }
+ ],
+ "markets": {
+  "indices": [
+   {
+    "name": "Session",
+    "value": "Thursday 10 December 2026 — the last completed session. Benchmarks snapped a four-session winning run after the US Federal Reserve raised rates and signalled more to come",
+    "direction": "down",
+    "change": "Index levels, breadth, sector and broader-market percentages and India VIX from Upstox's market wrap; the sector context and Friday's early crude quotes from HDFC Sky's 11 December open report; the rupee from PTI copy carried by Daily Excelsior; provisional cash-market flows from Quantsapp's daily table. Nifty Oil & Gas is listed among the losing sectors with its sign omitted in the source, so it is given here as the source has it. The rupee's stated intraday high and low in the PTI copy are the wrong way round, so the range is left out. Individual stock percentage moves beyond the top five each way, and the FII derivatives book, are not reproduced."
+   },
+   {
+    "name": "Sensex",
+    "value": "83,839.77",
+    "direction": "down",
+    "change": "−672.68 points (−0.80%). It fell 1,012 points from the intraday high to a low of 83,792.71, so the close is near the bottom of the day"
+   },
+   {
+    "name": "Nifty 50",
+    "value": "25,719.45",
+    "direction": "down",
+    "change": "−243.90 points (−0.94%) — a wider fall than the Sensex, with a low of 25,704.40. 37 of the 50 constituents closed lower"
+   },
+   {
+    "name": "Sectors · down",
+    "value": "Nifty Media −1.91% · Nifty IT −1.85% · Nifty Metal −1.62% · Nifty Oil & Gas 1.46% (sign omitted in source) · Nifty Private Bank −0.76%",
+    "direction": "down",
+    "change": "Every one of the 16 major sectoral indices closed red, so there is no sector line to put on the other side. The IT number is the one worth reading: it comes after an 8.8% rally over the previous four sessions, which makes this a giveback rather than a verdict"
+   },
+   {
+    "name": "Broader market",
+    "value": "Nifty Midcap 100 62,282.25 (−0.88%) · Nifty Smallcap 100 19,923.70 (−0.88%)",
+    "direction": "down",
+    "change": "Identical falls, and both milder than the Nifty 50's 0.94%. The selling was in the large caps, which is the reverse of the usual shape of a risk-off day"
+   },
+   {
+    "name": "Breadth",
+    "value": "1,306 advancing · 2,297 declining · 106 unchanged, of 3,709 traded on NSE",
+    "direction": "down",
+    "change": "Decliners outnumbered advancers 1.76 to one — broad, but not a rout"
+   },
+   {
+    "name": "Top gainers · Nifty 50",
+    "value": "Bharat Electronics +1.85% · Mahindra & Mahindra +1.19% · Maruti Suzuki +1.18% · Eternal +1.07% · Grasim +1.02%",
+    "direction": "up",
+    "change": "Two carmakers and a defence manufacturer. Nothing here is an exporter, on a day the rupee weakened"
+   },
+   {
+    "name": "Top losers · Nifty 50",
+    "value": "Reliance Industries −3.48% · JSW Steel −3.21% · HCL Technologies −3.00% · Infosys −1.98% · Hindalco −1.92%",
+    "direction": "down",
+    "change": "One index heavyweight, two metals and two IT exporters. Reliance alone, at that weight, accounts for a large share of the Sensex's 672 points"
+   },
+   {
+    "name": "India VIX",
+    "value": "14.57",
+    "direction": "up",
+    "change": "+0.84%. A 0.8% fall in the index with volatility barely moving is the market treating a hawkish Fed as news it had already priced"
+   },
+   {
+    "name": "USD/INR",
+    "value": "92.75 (provisional)",
+    "direction": "down",
+    "change": "The rupee fell 17 paise and snapped a three-day winning run, after opening stronger at 92.52. Traders cited dollar demand and the Fed's outlook. One caveat on the previous close: this PTI copy gives Wednesday at 92.58, while the figure most widely carried for Wednesday was 92.54 — a 4-paise disagreement that changes the size of the fall, not its direction"
+   },
+   {
+    "name": "FII · cash, 10 December",
+    "value": "+₹4,986 cr",
+    "direction": "up",
+    "change": "Gross buy ₹19,896 cr against gross sell ₹14,911 cr. The oddity of the session: domestic institutions were also net buyers, at +₹3,944 cr on ₹18,962 cr bought and ₹15,018 cr sold. Both institutional sides buying nearly ₹9,000 crore between them while the index fell 0.80% means the selling came from somewhere else — retail, proprietary books, or delivery-based unwinding. Provisional and subject to confirmation"
+   },
+   {
+    "name": "Commodities · futures quotes, not settlements",
+    "value": "Brent $90.32 during Thursday's session (+0.69%); $88.74 in Friday's early trade (−1.60%) · WTI $80.43 (−1.81%, Friday early)",
+    "direction": "down",
+    "change": "Brent gave up more than a dollar and a half overnight. That is the one line in here that helps the rupee and the inflation forecast, and it arrived after the session that is being reported"
+   }
+  ],
+  "stories": [
+   {
+    "title": "Market wrap, Dec 10: SENSEX declines 673 pts, NIFTY50 ends at 25,719 as IT, metal stocks drag; RIL dips 3% (Upstox)",
+    "url": "https://upstox.com/news/market-news/stocks/market-wrap-dec-10-sensex-declines-673-pts-nifty-50-ends-at-25-719-as-it-metal-stocks-drag-ril-dips-3/article-204829/"
+   },
+   {
+    "title": "Stock Market Open Report Today, 11 December 2026 (HDFC Sky) — sector context and Friday's early crude quotes",
+    "url": "https://hdfcsky.com/news/bse-nse-sensex-december-11-2026-open-report-sensex-nifty-edge-down-as-fed-caution-offsets-ai-rotation-easing-crude"
+   },
+   {
+    "title": "Rupee falls 17 paise to close at 92.75 against US dollar (Daily Excelsior, PTI copy)",
+    "url": "https://www.dailyexcelsior.com/rupee-falls-17-paise-to-close-at-92-75-against-us-dollar/"
+   },
+   {
+    "title": "FII/DII provisional cash-market activity, daily table (Quantsapp)",
+    "url": "https://www.quantsapp.com/fii-dii"
+   }
+  ]
+ },
+ "trends": [
+  {
+   "tag": "India",
+   "headline": "India approved three chemical parks in July and still has no sites for them. The demand the department now points at is not plastics or pharma — it is the semiconductor fabs",
+   "url": "https://www.millenniumpost.in/business/centre-to-set-up-3-world-class-chemical-parks-to-drive-mfg-improve-global-competitiveness-686432",
+   "subject": "Tejveer Singh told the CHEMCON Innovation Conclave in New Delhi that BHAVYA Rasayan's three chemical parks are still unsited, and named Semicon 2.0 as the coming buyer of speciality chemicals",
+   "subtitle": "Millennium Post, New Delhi, 10 December 2026 · remarks by Tejveer Singh, Secretary, DCPC, at the CHEMCON Innovation Conclave organised with the Indian Chamber of Commerce",
+   "bullets": [
+    "The scheme behind the statement is BHAVYA Rasayan — Bharat Audyogik Vikas Yojana Rasayan — approved by the Union Cabinet on 24 July 2026 with ₹3,030 crore over five years, FY2026-27 to FY2030-31. The split tells you what it actually is: ₹3,000 crore for common infrastructure and utilities inside the parks, ₹30 crore for administration. It funds land servicing, not chemistry.",
+    "The money is structured as a contest, not an allocation. Three parks, each needing at least 8 sq km — 2,000 acres — of contiguous, encumbrance-free land, developed by state governments through a challenge route. The Centre grants up to ₹1,000 crore per park and the state must put in at least ₹500 crore. Nearly five months after approval, the Secretary is still describing the parks as something the department is engaging industry about, and no sites have been named.",
+    "The argument for parks rather than subsidies is feedstock. India's chemical makers pay more for inputs than their competitors, and the department's case is that an integrated zone with shared utilities, common effluent treatment, storage and hazardous-waste handling and plug-and-play plots partly offsets that disadvantage by cutting everything around the reaction instead.",
+    "The genuinely new line is the demand side. Singh named the India Semiconductor Mission as a source of substantial speciality-chemicals business and said the chemical sector's inclusion in Semicon 2.0 opens avenues for domestic manufacturers. A fab consumes high-purity solvents, etchants, photoresists and gases at specifications almost nothing in the Indian chemical industry currently meets — so this is less a market being handed over than a qualification problem being announced.",
+    "Two asks went to the Finance Ministry rather than being answered here, which is the honest read of the event: industry's complaints about GST disadvantages, and a request for GST relief to make plastic recycling economically viable. The department has passed on suggestions on raw materials, technology and financial assistance. Nothing has been granted.",
+    "What the coverage does not contain, and what would make the scheme assessable: no locations, no timelines, no target investment or employment numbers, and no indication of which states have entered the challenge."
+   ]
+  },
+  {
+   "tag": "Platform",
+   "headline": "GitHub turns off six Copilot models on Monday, and one of them has no replacement named — the suggested-alternative column for Kimi K3 says \"To be announced\"",
+   "url": "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+   "subject": "GitHub retires six models from Copilot on 14 December — Claude Fable 5, Claude Haiku 4.5, Gemini 3.8 Flash, Gemini 4 Argon, Grok 4.6 and Kimi K3 — with no successor named for the last of them",
+   "subtitle": "GitHub changelog, posted 13 November 2026 · read 11 December 2026",
+   "bullets": [
+    "Six models go on 14 December 2026, across every Copilot surface: Chat, inline edits, ask and agent modes, and code completions. Claude Fable 5, Claude Haiku 4.5, Gemini 3.8 Flash, Gemini 4 Argon, Grok 4.6, Kimi K3.",
+    "Five have a one-to-one successor in GitHub's own table: Fable 5 to Fable 5.2, Haiku 4.5 to Haiku 5.5, Gemini 3.8 Flash to Gemini 4 Hydrogen, Gemini 4 Argon to Gemini 4 Carbon, Grok 4.6 to Grok 4.7. The sixth row, Kimi K3, reads \"To be announced\" — so if your workflow pins Kimi K3, the migration target does not exist yet.",
+    "The replacement is automatic for Copilot Enterprise and Business, but only through default model enablement. If an administrator has switched the global default off, or disabled a specific model, nothing is enabled in its place and the alternatives have to be turned on by hand through model policies in Copilot settings. The organisations most likely to have locked their model list are the ones that get silently left with fewer models.",
+    "One exception, marked with an asterisk: Claude Haiku 4.5 stays available to individual subscribers on annual plans. The deprecation does not apply to them at all.",
+    "GitHub's own instruction is to update workflows and integrations before the date, and it says no action is needed to remove the models afterwards. No pricing or multiplier change is mentioned in the entry, and no reason is given for picking these six."
+   ]
+  },
+  {
+   "tag": "Wildcard",
+   "headline": "Two Maya tombs nobody had looted, and the most informative object in them is a tortilla griddle — because it is the earliest in the Maya lowlands and suggests the person buried there was not from there",
+   "url": "https://phys.org/news/2026-12-archaeologist-discoveries-guatemala-reshape-maya.html",
+   "subject": "The Holmul Archaeological Project opened two unlooted tombs at La Honradez and a hundred-body shaft at Chochkitam, putting Teotihuacan contact in the Maya lowlands a generation earlier",
+   "subtitle": "Phys.org, 7 December 2026, from a Tulane University release and a National Geographic feature · about 50 researchers from Guatemala, Mexico and the United States",
+   "bullets": [
+    "La Honradez had never been formally excavated. Tomb 1 was found behind a blocked opening beneath a tomb looters had already emptied — they stopped one wall short — and held ceramic vessels, seashells and a jade pendant of the Maya rain god rendered with shark features. Tomb 2 was a small vaulted chamber with 13 ceramic vessels, a bench of offerings, and the griddle. Irene Alvarez Reyes, an undergraduate at the Universidad de San Carlos de Guatemala, was the only person small enough to get into it.",
+    "The comal is the find that carries an argument. A ceramic tortilla griddle is ordinary kitchen equipment, except that this is the earliest known one in the Maya lowlands — which points to someone from outside the region, and dates Teotihuacan contact, in Estrada-Belli's words, \"at least a generation earlier than we previously thought.\"",
+    "The second site is harder to read and more disturbing. A shaft about 30 feet (9 m) deep inside a pyramid at Chochkitam held the remains of roughly 100 men, women and children, with green obsidian traced to Teotihuacan sources, incense burners, and pottery showing Teotihuacan warriors. The skulls had been shaped and the teeth modified in the Teotihuacan manner. Beneath the bodies lay 98 small ceramic plates — a count close enough to the number of individuals to look deliberate.",
+    "The dates matter because of one event. The tombs fall around AD 300-450, as Maya royal dynasties were forming and inscribed stelae began; the Teotihuacan military incursion usually cited is AD 378. Finding the material culture before the incursion is what shifts the question from when to how.",
+    "The open question is stated plainly rather than resolved, which is the mark of a good release. Estrada-Belli reads the evidence as influence imposed by force rather than adopted voluntarily, but the article says it does not settle that, and the test is strontium isotope analysis of the remains to find out whether these people were foreign or local. His quote on the shaft: \"This discovery raises many questions about the nature of the Maya-Teotihuacan interactions.\"",
+    "Why it was dug now rather than later: \"It's like a race against time before a looter goes in there.\" Both sites are being recorded as 3D digital models, on the assumption that the physical record will not survive."
+   ]
+  }
+ ],
+ "research": [
+  {
+   "tag": "Industry · Google Research",
+   "title": "Google spent three years checking its global flood model against four national agencies, and the honest result is in the Czech comparison: the local model with live gauge data beat it at one day out, drew by day six",
+   "url": "https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/",
+   "subject": "Google's global LSTM river forecasts were measured over three years against the operational flood agencies of Czechia, Uruguay, Viet Nam and Nigeria, with the WMO facilitating",
+   "subtitle": "Google Research, 8 December 2026 · Grey Nearing and Stephanie Rees · WMO acting as facilitator, with national agencies remaining the authoritative source of warnings",
+   "bullets": [
+    "The model is a single LSTM trained across roughly 15,000 public watersheds, from 2 km² to over 4 million km², combining global weather data with catchment geography. Because one network learns across many basins, it can forecast river reaches that have no gauge and no historical streamflow at all — which is the only reason Flood Hub can cover 150 countries and about 2 billion people.",
+    "Adding the partners' own records to training moved the numbers a long way: median Kling-Gupta Efficiency from 0.57 to 0.73, median Nash-Sutcliffe Efficiency from 0.51 to 0.64, on 279 river gauges contributed across the four countries. Both metrics top out at 1.0.",
+    "The more useful experiment was withholding data. When some partner locations were held back and the model trained only on nearby gauges in the same river networks, it recovered 72% of the KGE gap and 89% of the NSE gap between gauged and ungauged watersheds. That is a quantified answer to the question the whole approach rests on: how much does a neighbouring gauge buy you.",
+    "The result Google chose to publish anyway is the Czech one. CHMI's own operational model — which assimilates real-time streamflow and planned reservoir releases, neither of which the global model does — outperformed Google's gauged model at lead times of 0-1 days, matched it to day 6, and was comparable at day 7. The global model's advantage is reach, not accuracy where a country already has instruments.",
+    "The partners each stressed a different limit. Viet Nam's gauges sit downstream of major hydropower dams, which tests a model that has no notion of a reservoir release. Nigeria's Niger and Sokoto records are sparse, and the KGE distribution there has a lower tail below −0.95. Nigeria's agency asked for Python and data-science training so whole teams could maintain the tools, and Uruguay asked for more hands-on sessions — the constraint is staffing, not modelling.",
+    "The line most likely to be true of your own project: reconciling file formats, metadata, gauge coordinates and sub-basin boundaries against global hydrography took longer than the modelling. The outputs are a hydrology framework open-sourced under Apache 2.0, a Flood Hub import in Delft-FEWS 2026.02, Czech streamflow contributed to CAMELS-CZ, and a WMO follow-on study now spanning seven modelling centres and 14 agencies.",
+    "What remains undone is listed rather than glossed: real-time assimilation from live local gauges, river-network models that account for dams, flash-flood forecasting, and the data standardisation needed before any of this scales to more countries."
+   ]
+  },
+  {
+   "tag": "Academia · NYU",
+   "title": "The thing that makes an agent server collapse is not too much memory pressure, it is compaction defeating the prefix cache. CARTA only compacts when the plan preserves every reusable cached token — 14-32% more throughput, 36% less context, 0.9 points of accuracy",
+   "url": "https://arxiv.org/abs/2612.14381",
+   "subject": "CARTA coordinates session admission, context compaction and KV-cache eviction for agent serving on vLLM, applying a compaction plan only when it preserves every reusable cached token",
+   "subtitle": "arXiv:2612.14381, submitted 9 December 2026 · Yanhang Shi, Jian Li, Yong Liu · 27 pages, 20 figures · affiliation resolved to NYU",
+   "bullets": [
+    "The failure mode has a name and a mechanism. Batch agent workloads run many concurrent multi-step sessions on one engine; prefix caches cap how many fit in a fixed GPU memory budget; admit too many and you get repeated cache eviction and context recomputation, which the paper calls throughput collapse. Admission control alone does not fix it.",
+    "The trap in the obvious remedy is the interesting part. Context compaction cuts per-session memory, but a compacted context no longer matches the cached prefix — so the saving in memory is paid for in KV recomputation. The two mechanisms everyone deploys separately actively undermine each other.",
+    "CARTA's rule is a constraint rather than a heuristic: a compaction plan is applied at prefix lookup only if it preserves all reusable cached tokens. Around that, it builds a plan per idle session by masking older tool results, weighing future token savings against the cost of recovering what it masked; sets the concurrency cap from the projected post-compaction footprints of idle sessions; and picks eviction victims by comparing memory reclaimed plus sustained compaction savings against expected re-prefill cost.",
+    "Numbers, on memory-constrained SWE-bench replays: 14-32% higher mean request throughput than Concur, an adaptive admission controller for agent serving. In a model-in-the-loop study over 106 continuations from 49 SWE-bench Verified tasks, cumulative context tokens fell 36%.",
+    "The accuracy column is the one to read before believing the rest. Continuation resolution rate was 71.7% with CARTA against 72.6% with no compaction at all — nine tenths of a point for a third of the context. That is a good trade, and it is a small sample: 106 continuations, no significance test reported in the abstract.",
+    "Worth keeping in proportion: this is replay under an imposed memory constraint, not a live deployment, and Concur is the only throughput baseline named. But the finding generalises past the system — if you are compacting an agent's context yourself, the question to ask is whether the compaction keeps your cached prefix intact, because paying for the recompute can cost more than the memory you freed."
+   ]
+  }
+ ],
+ "wild": [
+  {
+   "tag": "Dating · India",
+   "headline": "A set of parents bought space in a newspaper's matrimonial column to announce that they no longer need it: their daughter found him herself, on an app",
+   "url": "https://www.campaignindia.in/article/hinge-and-toaster-insea-turn-matrimonial-ads-into-wedding-announcements/45te74c639vhd23ywjdh2zppxh",
+   "entities": [
+    "Hinge",
+    "Toaster INSEA"
+   ],
+   "subject": "Hingemonials placed a family's announcement in a newspaper's matrimonial column to say their daughter had already found her partner on Hinge",
+   "subtitle": "Campaign India, 11 December 2026 · Hinge with Toaster INSEA · chief creative officer Ira G",
+   "bullets": [
+    "The media buy is the idea. A matrimonial classified exists to start a search. This one, placed by the parents of Prachi Joshi of Chandigarh in a Sunday matrimonial section, exists to close one: it announces that she found her partner, Rishabh Bhatnagar, on Hinge, and that the match was made independently.",
+    "It fits the product's one unusual claim without restating it. Hinge markets itself as \"designed to be deleted\", and an ad whose content is the end of its own category is the same joke in a different medium — the brand's best placement is the page it makes unnecessary.",
+    "Ira G, chief creative officer at Toaster INSEA, on why that page: marriages in India are increasingly self-led, with families \"cheering them on rather than leading the search\", and the matrimonial column is where a family would go to say the search is over. She adds that the announcement travelled on from print \"to family WhatsApp groups\".",
+    "What is missing, and it is the usual gap: the newspaper is not named, no date is given, no impressions or engagement figures are published, and one couple is one couple. The claim that it spread through family WhatsApp groups is the agency's, with nothing attached to it."
+   ]
+  },
+  {
+   "tag": "Healthcare · India",
+   "headline": "A hospital's awareness campaign is a 20-foot inflatable pair of lungs that you walk through, and it is being taken to a Maruti Suzuki plant, an ONGC office and a bank branch",
+   "url": "https://health.medicaldialogues.in/latest-news/medanta-uses-giant-lungs-to-bring-respiratory-health-awareness-to-workplaces-184313",
+   "entities": [
+    "Medanta",
+    "Maruti Suzuki",
+    "ONGC",
+    "Union Bank of India",
+    "Engineers India"
+   ],
+   "subject": "Medanta toured an inflatable walk-through pair of lungs, 20 ft by 20 ft by 12 ft, to Maruti Suzuki Gurugram, ONGC Vasant Kunj and a Union Bank of India branch",
+   "subtitle": "Medical Dialogues, 1 December 2026 · Medanta Gurugram · Dr Randeep Guleria and Dr Bornali Datta quoted",
+   "bullets": [
+    "The object: an inflatable walk-through respiratory system, 20 ft long, 20 ft wide and 12 ft high. You go inside it and follow the path of a single breath through the airways. The itinerary is the part that makes it odd — Maruti Suzuki's Gurugram plant, ONGC at Vasant Kunj, Union Bank of India's Jhandewalan branch, Engineers India, and other PSUs and corporates, with more than 300 people expected at each stop.",
+    "There is an actual argument for the size. Dr Randeep Guleria's line is \"The lungs have a large functional reserve, which is exactly why they stay quiet for so long\" — someone breathing polluted air can lose a lot of capacity and put the mild breathlessness down to age or fitness, which is why COPD and lung cancer are usually caught late. Walking through the surface area is a way of making spirometry feel worth doing.",
+    "Dr Bornali Datta supplies the thresholds, which is what the exhibit is really for: a cough lasting more than three weeks, new breathlessness on stairs, wheezing at night. Her blunt one: \"Coughing up blood or unexplained weight loss needs medical attention without delay.\"",
+    "No schedule or dates are published, and there is no stated way to measure whether anyone who walked through it went on to get tested — which is the only number that would matter."
+   ]
+  },
+  {
+   "tag": "Phones · Thailand",
+   "headline": "A phone's selling point is the screen on its back, so the billboards were built facing away from the road — supports deliberately twisted so you see the rear of the hoarding",
+   "url": "https://campaignbriefasia.com/2026/12/08/xiaomi-turns-billboards-backwards-to-showcase-the-18-pro-series-back-screen-via-flash-bomber/",
+   "entities": [
+    "Xiaomi",
+    "Flash Bomber"
+   ],
+   "subject": "Flash Bomber installed Xiaomi 18 Pro hoardings in Thailand with their supports twisted to face away, and used real handsets as tiny hoardings shot in forced perspective",
+   "subtitle": "Campaign Brief Asia, 8 December 2026 · client Xiaomi Thailand · Flash Bomber, Bangkok",
+   "bullets": [
+    "The brief had one real problem: the Xiaomi 18 Pro's distinguishing feature is a second screen on the back of the phone, and no amount of front-facing advertising makes anyone turn a phone over. So the billboards were installed with their supporting structures twisted and crossed, presenting their backs to the audience.",
+    "The second half is the inversion of the first. The team shrank a full billboard down to phone size and used actual 18 Pro devices as the ad space, placing them across Thailand including directly beside full-size hoardings, then shot them in forced perspective so the phone reads as the billboard. The medium becomes the product and the product becomes the medium.",
+    "Flash Bomber's own framing is that it turned limited budget and limited media space into the idea — which is unusually candid, and also what distinguishes this from a stunt with money behind it. Credits: creative chairman and founder Thanasorn Janekankit, creative director and copywriter Rattasak Mututanondh, creative art director Nittaya Chananukul.",
+    "The honest caveat: the write-up gives no count of billboards or devices, no run dates and no results, and the mini-billboard scale is a photographic effect rather than something a passer-by would experience. There is no independent coverage of it."
+   ]
+  }
+ ],
+ "learn": {
+  "title": "Toast does land butter-side down, and it has nothing to do with the butter. It is the height of your table: a slice pushed off a kitchen worktop has just enough time to turn exactly half way over",
+  "subject": "Robert Matthews showed in 1995 that toast pushed off a table 0.7-1.83 m high completes about half a turn, so it lands butter-side down; over 3 m it would finish the rotation",
+  "tags": [
+   "Science of ordinary things"
+  ],
+  "body": [
+   "Everyone treats this as a joke about luck, and the people who have actually tested it keep finding something stranger: the toast is not unlucky, it is just slow. In 1995 Robert Matthews published \"Tumbling toast, Murphy's Law and the fundamental constants\" in the European Journal of Physics, and the argument is pure kinematics. A slice does not slide off a table flat. It overhangs the edge, tips, and begins to rotate — and from then on there are only two numbers that matter: how fast it is spinning and how long it has before the floor. Toast leaving a table at around 1.6 m/s does not get round in time.",
+   "Run the arithmetic on real furniture and the result is uncomfortably specific. At heights of roughly 0.7 to 1.83 metres — which is every table, worktop and breakfast bar ever built — the slice completes about half a revolution and lands on the side that was facing up. You would need a table over three metres tall for it to finish a full 360° and land butter-side up. Nobody has one. The butter itself is almost irrelevant: Ian Stewart calls its effect on the dynamics and aerodynamics negligible, because its mass is spread thinly across a surface that is already the slice's centre.",
+   "The best evidence for all this is the experiment that failed. In 1991 the BBC programme Q.E.D. tossed slices of toast into the air and got butter-side down about half the time — exactly chance, which was reported as a debunking. It was the opposite. Tossing a slice gives it a random spin and a random height, and destroys the only two things Matthews' explanation depends on. Push it off a table instead, which is how toast is actually lost, and study after study finds the bias returns. Matthews got the 1996 Ig Nobel Prize in Physics for it, which is about right for a result that is both completely frivolous and completely correct — and it comes with a usable prediction: if you want toast to land butter-side up, do not catch it faster, give it further to fall."
+  ]
+ },
+ "ideas": {
+  "prompt": "Ten things worth queueing for",
+  "items": [
+   {
+    "text": "A barber who has cut the same twelve heads for thirty years and will not be rushed on the thirteenth."
+   },
+   {
+    "text": "The first batch of anything fried, at the hour the shop decides is the hour."
+   },
+   {
+    "text": "A passport counter where the queue is long because the person at the front is being helped properly."
+   },
+   {
+    "text": "Tickets sold at the window only, on the day, to whoever turned up — no app, no resale, no tier."
+   },
+   {
+    "text": "A library's one copy of the book everyone in your city is reading this month."
+   },
+   {
+    "text": "The table by the window, when the rest of the restaurant is empty and you are willing to wait anyway."
+   },
+   {
+    "text": "A doctor with a reputation and no appointment system, which is a filter disguised as an inconvenience."
+   },
+   {
+    "text": "The repair stall that fixes the thing instead of selling you the next one.",
+    "why": "The wish for a repair counter instead of a replacement counter is one of the most repeated asks in the \"somebody make this\" corners of the internet."
+   },
+   {
+    "text": "Anything your grandmother queued for, on the day she queued for it, in the same place."
+   },
+   {
+    "text": "The last showing of a film in a single-screen cinema that is closing next month."
+   }
+  ]
+ }
+}

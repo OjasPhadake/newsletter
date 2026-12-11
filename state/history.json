@@ -13217,6 +13217,154 @@
         "etvbharat.com",
         "phys.org"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "issue": 1,
+      "quote_text": [
+        "As soon as you stop wanting something, you get it."
+      ],
+      "quote_author": [
+        "Andy Warhol"
+      ],
+      "idea_text": [
+        "A barber who has cut the same twelve heads for thirty years and will not be rushed on the thirteenth.",
+        "The first batch of anything fried, at the hour the shop decides is the hour.",
+        "A passport counter where the queue is long because the person at the front is being helped properly.",
+        "Tickets sold at the window only, on the day, to whoever turned up — no app, no resale, no tier.",
+        "A library's one copy of the book everyone in your city is reading this month.",
+        "The table by the window, when the rest of the restaurant is empty and you are willing to wait anyway.",
+        "A doctor with a reputation and no appointment system, which is a filter disguised as an inconvenience.",
+        "The repair stall that fixes the thing instead of selling you the next one.",
+        "Anything your grandmother queued for, on the day she queued for it, in the same place.",
+        "The last showing of a film in a single-screen cinema that is closing next month."
+      ],
+      "idea_prompt": [
+        "Ten things worth queueing for"
+      ],
+      "tip_text": [
+        "If you run Claude Code unattended — a cron job, a CI step, a `claude -p` script — add an explicit `Bash(mv *)` allow rule today. Since 2.1.340, accept-edits mode asks before every `mv`, and a headless run has nobody to ask, so the job stalls or fails on a file move it has been doing silently for months."
+      ],
+      "hn_id": [
+        "50837118",
+        "50836021",
+        "50826766",
+        "50836606",
+        "50822944"
+      ],
+      "link": [
+        "https://hyperknot.com/blog/github-sponsors-fee-bug/",
+        "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+        "https://news.ycombinator.com/item?id=50826766",
+        "https://cphpost.dk/2026-12-08/news/round-up/new-danish-social-network-theta-reaches-86000-users-in-two-days/",
+        "https://news.ycombinator.com/item?id=50822944",
+        "https://www.millenniumpost.in/business/centre-to-set-up-3-world-class-chemical-parks-to-drive-mfg-improve-global-competitiveness-686432",
+        "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+        "https://phys.org/news/2026-12-archaeologist-discoveries-guatemala-reshape-maya.html",
+        "https://www.campaignindia.in/article/hinge-and-toaster-insea-turn-matrimonial-ads-into-wedding-announcements/45te74c639vhd23ywjdh2zppxh",
+        "https://health.medicaldialogues.in/latest-news/medanta-uses-giant-lungs-to-bring-respiratory-health-awareness-to-workplaces-184313",
+        "https://campaignbriefasia.com/2026/12/08/xiaomi-turns-billboards-backwards-to-showcase-the-18-pro-series-back-screen-via-flash-bomber/",
+        "https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/",
+        "https://arxiv.org/abs/2612.14381",
+        "https://upstox.com/news/market-news/stocks/market-wrap-dec-10-sensex-declines-673-pts-nifty-50-ends-at-25-719-as-it-metal-stocks-drag-ril-dips-3/article-204829/",
+        "https://hdfcsky.com/news/bse-nse-sensex-december-11-2026-open-report-sensex-nifty-edge-down-as-fed-caution-offsets-ai-rotation-easing-crude",
+        "https://www.dailyexcelsior.com/rupee-falls-17-paise-to-close-at-92-75-against-us-dollar/",
+        "https://www.quantsapp.com/fii-dii"
+      ],
+      "subject": [
+        "Tejveer Singh told the CHEMCON Innovation Conclave in New Delhi that BHAVYA Rasayan's three chemical parks are still unsited, and named Semicon 2.0 as the coming buyer of speciality chemicals",
+        "GitHub retires six models from Copilot on 14 December — Claude Fable 5, Claude Haiku 4.5, Gemini 3.8 Flash, Gemini 4 Argon, Grok 4.6 and Kimi K3 — with no successor named for the last of them",
+        "The Holmul Archaeological Project opened two unlooted tombs at La Honradez and a hundred-body shaft at Chochkitam, putting Teotihuacan contact in the Maya lowlands a generation earlier",
+        "Hingemonials placed a family's announcement in a newspaper's matrimonial column to say their daughter had already found her partner on Hinge",
+        "Medanta toured an inflatable walk-through pair of lungs, 20 ft by 20 ft by 12 ft, to Maruti Suzuki Gurugram, ONGC Vasant Kunj and a Union Bank of India branch",
+        "Flash Bomber installed Xiaomi 18 Pro hoardings in Thailand with their supports twisted to face away, and used real handsets as tiny hoardings shot in forced perspective",
+        "Google's global LSTM river forecasts were measured over three years against the operational flood agencies of Czechia, Uruguay, Viet Nam and Nigeria, with the WMO facilitating",
+        "CARTA coordinates session admission, context compaction and KV-cache eviction for agent serving on vLLM, applying a compaction plan only when it preserves every reusable cached token",
+        "Robert Matthews showed in 1995 that toast pushed off a table 0.7-1.83 m high completes about half a turn, so it lands butter-side down; over 3 m it would finish the rotation"
+      ],
+      "brand": [
+        "Hinge",
+        "Toaster INSEA",
+        "Medanta",
+        "Maruti Suzuki",
+        "ONGC",
+        "Union Bank of India",
+        "Engineers India",
+        "Xiaomi",
+        "Flash Bomber"
+      ],
+      "brand_mention": [
+        "Prachi Joshi",
+        "Chandigarh",
+        "Rishabh Bhatnagar",
+        "Hinge",
+        "Ira G",
+        "Toaster INSEA",
+        "Maruti Suzuki's Gurugram",
+        "ONGC",
+        "Vasant Kunj",
+        "Union Bank",
+        "India's Jhandewalan",
+        "Engineers",
+        "PSUs",
+        "Dr Randeep Guleria's",
+        "COPD",
+        "Dr Bornali Datta",
+        "Coughing",
+        "Xiaomi 18 Pro's",
+        "Pro",
+        "Thailand",
+        "Flash Bomber's",
+        "Thanasorn Janekankit",
+        "Rattasak Mututanondh",
+        "Nittaya Chananukul"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "India approved three chemical parks in July and still has no sites for them. The demand the department now points at is not plastics or pharma — it is the semiconductor fabs"
+        ],
+        [
+          "trends",
+          "GitHub turns off six Copilot models on Monday, and one of them has no replacement named — the suggested-alternative column for Kimi K3 says \"To be announced\""
+        ],
+        [
+          "trends",
+          "Two Maya tombs nobody had looted, and the most informative object in them is a tortilla griddle — because it is the earliest in the Maya lowlands and suggests the person buried there was not from there"
+        ],
+        [
+          "wild",
+          "A set of parents bought space in a newspaper's matrimonial column to announce that they no longer need it: their daughter found him herself, on an app"
+        ],
+        [
+          "wild",
+          "A hospital's awareness campaign is a 20-foot inflatable pair of lungs that you walk through, and it is being taken to a Maruti Suzuki plant, an ONGC office and a bank branch"
+        ],
+        [
+          "wild",
+          "A phone's selling point is the screen on its back, so the billboards were built facing away from the road — supports deliberately twisted so you see the rear of the hoarding"
+        ],
+        [
+          "research",
+          "Google spent three years checking its global flood model against four national agencies, and the honest result is in the Czech comparison: the local model with live gauge data beat it at one day out, drew by day six"
+        ],
+        [
+          "research",
+          "The thing that makes an agent server collapse is not too much memory pressure, it is compaction defeating the prefix cache. CARTA only compacts when the plan preserves every reusable cached token — 14-32% more throughput, 36% less context, 0.9 points of accuracy"
+        ],
+        [
+          "learn",
+          "Toast does land butter-side down, and it has nothing to do with the butter. It is the height of your table: a slice pushed off a kitchen worktop has just enough time to turn exactly half way over"
+        ]
+      ],
+      "editorial_domains": [
+        "blog.github.com",
+        "campaignbriefasia.com",
+        "campaignindia.in",
+        "health.medicaldialogues.in",
+        "millenniumpost.in",
+        "phys.org"
+      ]
     }
   ]
 }
