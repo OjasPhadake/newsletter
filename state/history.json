@@ -13365,6 +13365,160 @@
         "millenniumpost.in",
         "phys.org"
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "issue": 1,
+      "quote_text": [
+        "An expert is someone who knows some of the worst mistakes that can be made in his subject, and how to avoid them."
+      ],
+      "quote_author": [
+        "Werner Heisenberg"
+      ],
+      "idea_text": [
+        "Romeo and Juliet, where the letter arrives on time and the two of them discover, over about eighteen months, that they had nothing to talk about.",
+        "Moby-Dick, in which Ahab finds the whale, looks at it for a long while, and goes home.",
+        "Devdas, where somebody simply says the thing out loud in the first twenty minutes and the remaining three hours are a comedy about relatives.",
+        "The Tortoise and the Hare, where the hare wins easily, because he was faster, and the fable has to be about something else.",
+        "Cinderella, in which the shoe fits three people and the prince has to make an actual decision.",
+        "Hamlet, where he is decisive in Act One and the play becomes a tight ninety-minute thriller about Danish succession law.",
+        "Jurassic Park, where the park works, opens on schedule, and is destroyed eight years later by its insurance premiums.",
+        "The Pied Piper of Hamelin, where the town pays him, and the story's only lesson is that you should pay your contractors.",
+        "Frankenstein, in which the creature is treated kindly from the start and the horror is that he becomes extremely boring.",
+        "The Mahabharata, where the dice game is called off by one sensible uncle, and eighteen days of war are replaced by forty years of litigation."
+      ],
+      "idea_prompt": [
+        "Ten famous stories that deserve a different ending"
+      ],
+      "tip_text": [
+        "Run `/changelog` the next time Claude Code updates itself. Version 2.1.345 renamed `/release-notes` to it and changed what it does: it now shows only what has shipped since the version you were actually on, and it is searchable — so you can type the name of a mode, a setting or a slash command and find out whether it moved under you while you were working."
+      ],
+      "hn_id": [
+        "50852005",
+        "50857431",
+        "50848787",
+        "50842081",
+        "50850418"
+      ],
+      "link": [
+        "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+        "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
+        "https://www.ff.bio/ui/evangelion",
+        "https://openface.co/",
+        "https://www.businesstoday.in/india/story/cabinet-approves-heritage-ppp-policy-targets-rs10000-crore-private-investment-572160-2026-12-09",
+        "https://blog.val.town/winding-down",
+        "https://www.tudelft.nl/en/2026/tu-delft/tu-delft-scientists-demonstrate-elusive-physical-phenomenon-predicted-more-than-80-years-ago",
+        "https://sporked.com/article/daves-hot-chicken-has-a-rick-and-morty-holiday-meal-with-a-brand-new-sauce/",
+        "https://www.mediainfoline.com/advertising/true-balance-gives-indias-most-iconic-road-slogan-a-fresh-twist-with-loan-ok-please",
+        "https://creative.salon/articles/work/plusnet-go-massive-darts-saatchi-saatchi",
+        "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+        "https://arxiv.org/abs/2612.16035",
+        "https://www.etvbharat.com/en/business/stock-market-on-december-11-bse-sensex-nifty-fii-buying-top-stocks-and-laggards-enn26121101246",
+        "https://www.dailyexcelsior.com/rupee-rises-22-paise-to-92-51-against-us-dollar-on-softer-crude-oil-prices/",
+        "https://thelibraryestate.com/india-markets-closing-report-sensex-surges-765-points-to-84605-as-a-crude-slide-fuels-an-auto-and-bank-rebound-dec-11-2026/",
+        "https://hdfcsky.com/news/market-close-report-today-december-11-2026-sensex-nifty-stage-strong-recovery-amid-ai-rotation-oil-slide"
+      ],
+      "subject": [
+        "Heritage PPP policy: India's ticketed monuments go from 144 to 500, let on 15-year concessions",
+        "Val Town announced on 10 November 2026 it is winding down: read-only from 10 December 2026, all other services end 10 January 2027, code open-sourced 1 February 2027",
+        "TU Delft reported the first convincing experimental evidence of a rarefaction shock wave, generated in dense D6 siloxane vapour in a purpose-built shock tube called ASTER and published in Nature",
+        "Dave's Hot Chicken launched a Rick and Morty Rickmas Meal on 8 December 2026, adding fried pickle chips to the menu for the first time and shipping four blind-bagged figurines",
+        "'Horn OK Please', the slogan painted on the back of Indian trucks, was reworked into 'Loan. OK. Please.' and put on roughly 4,000 auto-rickshaws across Delhi, Gurugram, Noida, Ghaziabad and Faridabad by the lender True Balance",
+        "Plusnet trademarks GOING MASSIVE and sponsors it at the Ally Pally darts, launching with Peter Wright's pink mohawk",
+        "Google DeepMind's Energy Grids Team released CANOS-PST and CANOS-Switch, graph neural networks with an embedded differentiable power flow solver, for phase-shifter setpoints and substation topology optimisation",
+        "CreSTAL: a language model edits crystals towards a 1.4 eV band gap, scored by a cheap simulator",
+        "Vermont, New Hampshire and South Dakota required margarine to be dyed bright pink, part of an American anti-colour campaign on behalf of butter that reached 32 states by 1902, taxed coloured margarine at ten cents a pound, and ended with Wisconsin in 1967"
+      ],
+      "brand": [
+        "Dave's Hot Chicken",
+        "Rick and Morty",
+        "Pickle Rick",
+        "True Balance",
+        "Plusnet",
+        "Professional Darts Corporation",
+        "Peter Wright",
+        "GOING MASSIVE"
+      ],
+      "brand_mention": [
+        "Dave's Hot Chicken",
+        "Pickle Rick",
+        "Rickmas Spicy Ranch",
+        "Rickmas",
+        "Rick",
+        "Morty",
+        "Snuffles",
+        "Santa",
+        "Horn OK Please",
+        "Loan OK Please",
+        "Gurugram",
+        "Noida",
+        "Ghaziabad",
+        "Faridabad The Hindi",
+        "Uditya Anain",
+        "Trigun",
+        "Ekta Rai",
+        "Sakshi Sharma",
+        "CMO Ashish Aggarwal's",
+        "Official Partner",
+        "Professional Darts Corporation",
+        "Official Sponsor",
+        "GOING MASSIVE",
+        "Peter Wright",
+        "Massive Darts Challenge",
+        "Impossible Shot",
+        "VIP",
+        "Alexandra Palace",
+        "Ally Pally",
+        "Doorn",
+        "Plusnet"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "India has 3,600-odd centrally protected monuments and sells tickets at 144 of them. The Cabinet's answer is to bundle them into lots and hand the visitor side to private operators for fifteen years at a time"
+        ],
+        [
+          "trends",
+          "Val Town went read-only on Wednesday and switches off on 10 January. Its own advice for getting your code out is to let an LLM do the migration"
+        ],
+        [
+          "trends",
+          "A shock wave in which the pressure suddenly falls instead of rising. Bethe and Zel'dovich predicted it independently over eighty years ago, a Soviet group's attempt corroded the apparatus, and Delft has now measured one in silicone-oil vapour at nearly 400 °C"
+        ],
+        [
+          "wild",
+          "A chain put fried pickles on its menu for the first time in its history, and the reason is that one of the four blind-bag figurines is Pickle Rick"
+        ],
+        [
+          "wild",
+          "A lending app bought the back of 4,000 Delhi autos and rewrote the one phrase painted on every truck in India into a loan pun"
+        ],
+        [
+          "wild",
+          "A broadband company has put a trademark symbol on the phrase \"GOING MASSIVE\" and declared itself the official sponsor of it at the darts — not of the tournament, of the behaviour"
+        ],
+        [
+          "research",
+          "Congestion is usually relieved by paying a generator to turn down. DeepMind's two models relieve it by nudging the transformers and switches already in the substations — 31% fewer line overloads, two to three orders of magnitude faster than the optimiser it matches"
+        ],
+        [
+          "research",
+          "Instead of generating a new crystal from scratch, ask a language model to edit an existing one towards a target band gap and score it. 1,000 held-out materials, a 1.4 eV target, and a 4-billion-parameter open model goes from 111 hits to 148"
+        ],
+        [
+          "learn",
+          "Three American states once required margarine to be dyed bright pink. The point was not to label it — it was to make it legal and unsellable at the same time"
+        ]
+      ],
+      "editorial_domains": [
+        "blog.val.town",
+        "businesstoday.in",
+        "creative.salon",
+        "mediainfoline.com",
+        "sporked.com",
+        "tudelft.nl"
+      ]
     }
   ]
 }

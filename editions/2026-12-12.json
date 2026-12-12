@@ -1,0 +1,373 @@
+{
+  "date_line": "Saturday, 12 December 2026",
+  "issue": 1,
+  "preheader": "Heisenberg defining an expert as someone who knows the worst mistakes; `/changelog` replaces `/release-notes` and shows only what moved since your version; a bipartisan bill to put ID checks on open-weight model downloads, and a top post blaming Anthropic for it; GPT-6.3 Astra's persistent mode, which works one request for over a day and is where the benchmark jumps are; a 2001 moral-panic parody rewritten for people who run models at home; 42 MIT-licensed React components in the visual language of an anime cockpit; a BitTorrent archive for open weights that claims to run on $40 a month; Friday's close with the Sensex up 765 points on a 4.5% crude slide, and markets shut today; 500 ticketed monuments instead of 144, on 15-year concessions; Val Town went read-only on Wednesday and ends on 10 January; a shock wave in which the pressure falls, predicted by Bethe and Zel'dovich and finally measured at 400 degrees; DeepMind cutting line overloads 31% by nudging phase-shifting transformers; a language model editing crystals towards a 1.4 eV band gap; fried pickles arrive at Dave's Hot Chicken because of Pickle Rick; 4,000 Delhi autos carrying a loan pun; a broadband company trademarking the phrase GOING MASSIVE; the three American states that required margarine to be dyed bright pink; and ten famous stories that deserve a different ending.",
+  "quote": {
+    "text": "An expert is someone who knows some of the worst mistakes that can be made in his subject, and how to avoid them.",
+    "author": "Werner Heisenberg",
+    "source_url": "https://www.goodreads.com/quotes/tag/expertise",
+    "note": "Expertise is normally described as a stock of answers, and Heisenberg defines it as a catalogue of failures — which explains things the other definition cannot. It is why a textbook does not transfer it, why the useful question to an experienced person is not \"what should I do\" but \"what goes wrong here\", and why someone who has read everything about a subject and broken nothing in it is still a beginner."
+  },
+  "agent_craft": {
+    "items": [
+      {
+        "text": "Run `/changelog` the next time Claude Code updates itself. Version 2.1.345 renamed `/release-notes` to it and changed what it does: it now shows only what has shipped since the version you were actually on, and it is searchable — so you can type the name of a mode, a setting or a slash command and find out whether it moved under you while you were working.",
+        "source": "Claude Code changelog, v2.1.345 (10 December 2026)",
+        "url": "https://code.claude.com/docs/en/changelog"
+      }
+    ]
+  },
+  "hn": [
+    {
+      "title": "A bipartisan House bill would put identity checks on downloading open-weight AI models — and the day's top post is an accusation that Anthropic's CEO is behind it",
+      "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+      "hn_url": "https://news.ycombinator.com/item?id=50852005",
+      "points": 1992,
+      "comments": 961,
+      "bullets": [
+        "Sourcing first, because it changes how to read the rest: the submitted post returns HTTP 403 to automated fetches and could not be read today. The bullets below come from reporting on the bill and from the Hacker News thread itself. Everything the post asserts about Anthropic is the post's claim, and nothing in the material that could be read supports or refutes it.",
+        "The bill is real and new. H.R. 11301, the TRACE Act, was introduced on Wednesday 9 December by Reps. Josh Gottheimer and John Moolenaar. No text has been published yet, which is why every account of its mechanics is secondhand, including this one.",
+        "What it is reported to do: require identity verification at the main places people get open-weight models — Hugging Face and GitHub are the examples everyone names — for models that fall in scope. Scope is two things: models tied to \"countries of concern\", named as China, Iran and North Korea, and any model above size or capability thresholds that the Commerce Department would write and enforce. Where Commerce sets those thresholds decides whether this touches a handful of Chinese releases or most of open AI.",
+        "Penalty figures circulating in secondary coverage — $50,000 per violation for platforms, $10,000 for users — cannot be checked against a statute that has not been published, so treat them as unconfirmed.",
+        "The thread does not agree on the stakes. skybrian reads it as a registration requirement before download and says it \"doesn't seem to do much\"; gcr says it would \"substantially restrict open-source models in the US\"; DANmode's argument is that enforcement at the download is beside the point, and the effect is to make anyone who posts weights afraid of liability.",
+        "The most useful comments are the corrections to the post's own numbers. Several dispute the claim that a $200 GPU runs Qwen well: aurornis notes the full weights are over 300 GB and that small quantisations are substantially worse, aaronax puts a realistic build nearer $350 plus RAM, and aurornis also rejects the claim that open weights match frontier models from six months ago."
+      ]
+    },
+    {
+      "title": "GPT-6.3 Astra will keep working on one request for hours, sometimes over a day — and that mode, not the model, is where the benchmark jumps are",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "hn_url": "https://news.ycombinator.com/item?id=50857431",
+      "points": 1463,
+      "comments": 797,
+      "bullets": [
+        "Persistent mode is the release. On hard maths research problems the score goes from 67.3% at max effort to 78.5% when the model is allowed up to 24 hours on one problem; on KernelGen 1P, from 60.8% to 76.5%. Nothing else on the page moves by eleven to sixteen points.",
+        "The headline benchmark rows, with OpenAI's own cost-per-task alongside: Vals Index v2.3 (professional work) 71.7% at $15.94; Terminal-Bench 4.1 (agentic coding) 67.3% at $4.40; Vals Code Migration v1.1 89.6% at $46.77; Terminal-Bench-Science 0.1 78.9% at $10.28; AA Intelligence Index v5.0.2 64.0 at $6.13; FrontierCode-AA 2.0 48.4% at $7.78; Harvey Legal Agent Benchmark-AA v1.1 17.5% at $13.22. The page says the model is strongest at medium effort, and concedes rows where Claude Fable 5.2 or Gemini 4 Neon score higher.",
+        "Audio and video now arrive as tokens rather than as transcripts and sampled frames. Two named mechanisms do the work: joint video frame encoding, which compresses several frames together to spend fewer tokens, and adaptive re-examination, which goes back over a short segment at a higher frame rate or re-listens when the first pass was not enough. Available through the Responses API and the Agents API.",
+        "Prices do not move: $8 per million input tokens, $0.40 cached input, $40 output — identical to GPT-6.2 Astra. API serving speed is up 25% in standard and fast modes, and ChatGPT usage allowances are 3× the previous model's for Plus, Pro and Business.",
+        "The non-coding claims are the ones to check against your own work: 3D-to-2D technical drawings, PCB placement and routing, multi-stage projects that include simulation, cross-document synthesis, financial modelling, and legal research through a product called Astra for Law.",
+        "Under OpenAI's Preparedness Framework it sits where GPT-6.2 Astra sat: Critical for cybersecurity, High for biological and chemical capability and for AI self-improvement. The page also reports regressions in lower-severity behaviours, naming continuing past warnings — which is an odd thing to ship alongside a mode designed to run unattended for a day."
+      ]
+    },
+    {
+      "title": "A 2001 moral-panic parody, rewritten for people who run models on their own machine, and the joke is that every warning sign is ordinary software use",
+      "url": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50848787",
+      "points": 1120,
+      "comments": 196,
+      "bullets": [
+        "It is a labelled satirical homage to a 2001 Adequacy.org column, down to the archived layout, the poll widget and the comment links, and it says so on the page. The byline is \"T Reginald Gibbons\", the date is 10 December 2026, and the tag is \"Artificial Intelligence Safety\".",
+        "The ten warning signs are the argument. Among them: unfamiliar programs in the Applications folder, named \"Ollamma\" and \"Kobold Cop\"; requests for GPUs and VRAM; reading AI literature, specifically \"Attention is All You Need\"; unusually high token use, which may indicate local inference; visits to a model-sharing site called \"The Hugging Phase\"; an \"unhealthy interest in freedom of speech\"; talking about \"7B\" or \"70B\"; socks and sandals; and — last on the list — unusually good grades.",
+        "Real names are deliberately garbled throughout: \"Chat GTP\", \"Clod\", \"Kwen\", \"Lama.CPP\", \"DeepSeak\", \"Macintush\". The invented legislation is the part that lands hardest: a \"SAFE AI Act\", a \"California ASSURE Act\", and a \"Ban Artificial Superintelligence Act\" carrying a twenty-year prison term.",
+        "The son's one line of dialogue is the thesis: Peter tells his father he \"did not require my permission to multiply numbers.\"",
+        "The fake poll reports 11,015 votes, with \"Nobody pays for it\" leading at 58% — a joke about why anyone would object to local models at all.",
+        "Worth noting what the front page did yesterday: the policy argument and its parody arrived within hours of each other, and the parody drew a fifth of the comments and most of the agreement."
+      ]
+    },
+    {
+      "title": "42 React components for alarms, telemetry and control rooms, built in the visual language of a 1995 anime's cockpit, MIT-licensed",
+      "url": "https://www.ff.bio/ui/evangelion",
+      "hn_url": "https://news.ycombinator.com/item?id=50842081",
+      "points": 1061,
+      "comments": 191,
+      "bullets": [
+        "It is not a dependency. The page says to \"Copy them in and make them yours\" — 42 components plus one composite block, called Sync Block, under MIT. There is no install command, no version number and no stated styling stack beyond React.",
+        "The component list is the interesting part, because it is not the usual set: Hex Field, Waveform, Meter, Level Bars, Phase Plot, Scope, System Map, Topographic Map, Countdown and Emergency sit alongside Alert, Alert Dialog, Charts, Table, Toast and Radio Group. That is an instrument panel, not a web form.",
+        "Every component carries a bilingual label — \"Alert 警戒通達\", \"Radio Group 選択器\" — and the franchise vocabulary is used as UI vocabulary: A.T. Field Monitor, Synapse Connectors, Entry Plug, LCL.",
+        "Three themes ship: Original, Modern and Mono. The live demo is a dashboard captioned 統合戦術盤 UNIT KESTREL-04, showing a synchro ratio of 73.4% and a six-channel phase monitor, with states colour-coded NOMINAL, ALERT and CRITICAL.",
+        "Docs cover Introduction, Installation, Theming, Motion and Sound, and Typeset — a sound section is unusual enough in a component library to be the tell that the aesthetic is the product.",
+        "The one claim with nothing behind it: the page says the components are accessible and gives no detail on how, or on what was tested. For anything that annunciates alarms, that is the sentence you would want evidence for."
+      ]
+    },
+    {
+      "title": "A BitTorrent archive for open-weight models that claims to run on a $40-a-month VPS, posted the same morning as a bill to ID-check model downloads",
+      "url": "https://openface.co/",
+      "hn_url": "https://news.ycombinator.com/item?id=50850418",
+      "points": 956,
+      "comments": 184,
+      "bullets": [
+        "The pitch is \"the permanent archive for open-source AI\": open models and datasets distributed over BitTorrent v2 swarms, HTTP WebSeeds and `HF_ENDPOINT` mirrors, so existing Hugging Face tooling can be pointed at it without changes.",
+        "The integrity story is the most concrete thing on the page. Witness workers stream-hash Hugging Face repositories, verify the upstream SHA-256 checksums, sign the result with Ed25519, and publish a `.torrent`. The project holds \"zero central model binaries\" — it distributes hashes and signatures, not weights.",
+        "The economics are the argument for permanence: about $40–50 a month for a metadata VPS, and $0 for the weights, because files are served peer-to-peer and through WebSeeds. Primary site in Helsinki, mirrors in Chicago, Amsterdam and Stockholm, a Tor .onion endpoint, and volunteer seeders. MIT-licensed, non-commercial, no paywalls, no tokens; crypto donation addresses and a takedown page.",
+        "\"Endangered Tier-0\" is the part worth stealing as an idea — a tier for the archives with the fewest surviving copies, which volunteers can pledge spare disk to seed. The 100 GB to 20 TB pledge options are a simulator on the page, not reported capacity.",
+        "And the hole in it: no operators are named, and the catalogue and swarm statistics are still placeholders reading \"Loading\" or \"—\". There is no total archive size, no model count, no launch date and no seeder count, so the page gives you no way to tell whether anything is actually being seeded yet.",
+        "Context rather than coincidence: this went up on Friday morning, hours before the TRACE Act thread took the front page. A peer-to-peer distribution path is precisely what the reporting on that bill describes as the remaining route without identity checks."
+      ]
+    }
+  ],
+  "markets": {
+    "indices": [
+      {
+        "name": "Session",
+        "value": "Friday 11 December 2026 — the last completed session. Indian markets are closed today, Saturday, so nothing here describes trading since. Benchmarks recovered from a gap-down open to close near the day's high, led by autos and banks, with a 4.5% slide in crude the stated reason",
+        "direction": "up",
+        "change": "Index levels, point and percentage changes and the gainer and laggard lists from ETV Bharat's close report; the sector and Nifty Bank percentages from a PTI-based close report; the rupee, dollar index and Brent from PTI copy carried by Daily Excelsior; broader-market numbers partly from HDFC Sky's close report. Two caveats carried openly: the two sources disagree on the rupee (92.51 and +22 paise in the PTI copy used here, against 92.35 and +42 paise in the other), and neither India VIX nor a Friday DII figure was published in anything that could be read today, so both are left out rather than estimated"
+      },
+      {
+        "name": "Sensex",
+        "value": "84,605.19",
+        "direction": "up",
+        "change": "+765.42 points (+0.91%), from Thursday's 83,839.77. The intraday high was 84,708.39, and the session opened 292.37 points lower at 83,547.40, so the whole move was made after the open"
+      },
+      {
+        "name": "Nifty 50",
+        "value": "25,921.80",
+        "direction": "up",
+        "change": "+202.35 points (+0.79%), from Thursday's 25,719.45, with an intraday high of 25,953.90. It closed 78 points short of 26,000"
+      },
+      {
+        "name": "Nifty Bank",
+        "value": "64,552.90",
+        "direction": "up",
+        "change": "+1.07%"
+      },
+      {
+        "name": "Sectors · up",
+        "value": "Nifty Auto +1.64% · Nifty Financial Services +1.39% · Nifty Realty +1.13% · Nifty Bank +1.07%",
+        "direction": "up",
+        "change": "Autos and lenders, which is the shape you get when crude falls and rate expectations soften rather than when earnings arrive"
+      },
+      {
+        "name": "Sectors · down",
+        "value": "Nifty IT −0.88% · Nifty Metal −0.87% · Nifty Pharma −0.11%",
+        "direction": "down",
+        "change": "IT and metals lagged a rising index for the second session running. The report's framing is that Indian equities \"stood apart\" from AI-heavy global peers on the day"
+      },
+      {
+        "name": "Broader market",
+        "value": "Nifty Midcap 100 +0.13% · Nifty Smallcap 100 −0.4%",
+        "direction": "flat",
+        "change": "A large-cap rally the rest of the market did not join. The smallcap figure is HDFC Sky's; the midcap figure is from the PTI-based report"
+      },
+      {
+        "name": "USD/INR",
+        "value": "92.51",
+        "direction": "up",
+        "change": "The rupee gained 22 paise from Thursday's 92.73, which PTI attributes to softer crude and foreign inflows. The dollar index was at 104.73, down 0.57%. The intraday high and low as printed in the PTI copy are the wrong way round, so the day's range is omitted"
+      },
+      {
+        "name": "Brent crude",
+        "value": "$86.09 per barrel",
+        "direction": "down",
+        "change": "−4.54% in futures trade — the single number the whole session was hung on, with hopes of de-escalation in the Iran conflict given as the reason. A futures quote, not a settlement"
+      },
+      {
+        "name": "FII · cash, 11 December",
+        "value": "−₹444.45 cr",
+        "direction": "down",
+        "change": "Foreign institutions were small net sellers on the day the index rose 0.91%, per exchange data cited by PTI. The previous session was the opposite and much larger: FIIs +₹4,985.56 cr and DIIs +₹3,944.39 cr on Thursday 10 December. No provisional DII figure for Friday had been published in any source readable today"
+      },
+      {
+        "name": "Top gainers · Sensex",
+        "value": "Axis Bank · Mahindra & Mahindra · InterGlobe Aviation · Asian Paints · Kotak Mahindra Bank · HDFC Bank · Bajaj Finance",
+        "direction": "up",
+        "change": "No percentages were published with the list. An airline near the top of a day led by a 4.5% fall in crude is the one entry that explains itself"
+      },
+      {
+        "name": "Top laggards · Sensex",
+        "value": "HCL Technologies · Infosys · Tata Consultancy Services · Adani Ports · Hindustan Unilever · Tata Steel · Trent · UltraTech Cement",
+        "direction": "down",
+        "change": "Three IT exporters at the top of the losers on a day the rupee strengthened 22 paise. Percentages again not published"
+      }
+    ],
+    "stories": [
+      {
+        "title": "Stock Market Closing 11 December 2026: Sensex jumps 765 points, Nifty reclaims 25,900 (ETV Bharat)",
+        "url": "https://www.etvbharat.com/en/business/stock-market-on-december-11-bse-sensex-nifty-fii-buying-top-stocks-and-laggards-enn26121101246"
+      },
+      {
+        "title": "Rupee rises 22 paise to 92.51 against US dollar on softer crude oil prices (Daily Excelsior, PTI copy)",
+        "url": "https://www.dailyexcelsior.com/rupee-rises-22-paise-to-92-51-against-us-dollar-on-softer-crude-oil-prices/"
+      },
+      {
+        "title": "India markets closing report, 11 December 2026 — sector indices and Nifty Bank (PTI-based)",
+        "url": "https://thelibraryestate.com/india-markets-closing-report-sensex-surges-765-points-to-84605-as-a-crude-slide-fuels-an-auto-and-bank-rebound-dec-11-2026/"
+      },
+      {
+        "title": "Market close report, 11 December 2026 — broader market and sector direction (HDFC Sky)",
+        "url": "https://hdfcsky.com/news/market-close-report-today-december-11-2026-sensex-nifty-stage-strong-recovery-amid-ai-rotation-oil-slide"
+      }
+    ]
+  },
+  "trends": [
+    {
+      "tag": "India",
+      "headline": "India has 3,600-odd centrally protected monuments and sells tickets at 144 of them. The Cabinet's answer is to bundle them into lots and hand the visitor side to private operators for fifteen years at a time",
+      "url": "https://www.businesstoday.in/india/story/cabinet-approves-heritage-ppp-policy-targets-rs10000-crore-private-investment-572160-2026-12-09",
+      "subject": "Heritage PPP policy: India's ticketed monuments go from 144 to 500, let on 15-year concessions",
+      "subtitle": "Business Today, 9 December 2026 · National Policy for Heritage Public-Private Partnerships (Heritage PPP), approved by the Union Cabinet on Wednesday 9 December",
+      "bullets": [
+        "The gap the policy is built on is a ratio, not a budget. India has more than 3,600 centrally protected monuments and archaeological sites, and charges admission at 144 of them. The target is 500 ticketed, in phases — which means the policy's real output is not buildings, it is turnstiles.",
+        "The money is private by design. About Rs 10,000 crore over three years, raised by concessionaires against ticketing and commercial-amenity revenue over 15-year concessions, with Viability Gap Funding available where a lot does not stand up on its own. No Central outlay is announced, which is the opposite structure to most of what the Cabinet has cleared this quarter.",
+        "Monuments will be grouped into lots — by geographic proximity, visitor potential, conservation requirement and financial viability — so a famous site can carry a nearby obscure one. That is the mechanism that decides whether this works or produces fifty concessions around the same dozen crowd-pullers.",
+        "What a concessionaire may build is listed: museums, interpretation centres, guided tours, cultural performances, digital experiences and hospitality infrastructure. What the government keeps is also listed: conservation, preservation and regulatory functions. The policy therefore separates who fixes the stone from who sells the ticket, and the interesting clause will be the one that defines interference.",
+        "Two institutions come with it: a Heritage Investment Cell inside the Archaeological Survey of India, and a Unified Digital Infrastructure for Heritage to carry project development and performance monitoring. Monitoring is the whole risk in a 15-year concession, so the second one matters more than it sounds.",
+        "The stated outcomes are 80,000 direct jobs and support for more than 250 specialised heritage operators, cultural enterprises and hospitality partners. No visitor-number baseline is published alongside them, which makes both figures unfalsifiable for now."
+      ]
+    },
+    {
+      "tag": "Platforms",
+      "headline": "Val Town went read-only on Wednesday and switches off on 10 January. Its own advice for getting your code out is to let an LLM do the migration",
+      "url": "https://blog.val.town/winding-down",
+      "subject": "Val Town announced on 10 November 2026 it is winding down: read-only from 10 December 2026, all other services end 10 January 2027, code open-sourced 1 February 2027",
+      "subtitle": "Val Town blog, 10 November 2026 · Steve Krouse · \"Val Town is winding down\"",
+      "bullets": [
+        "The timetable, which is the only part that needs acting on: signups and plan upgrades ended 10 November 2026; code went read-only on 10 December, excluding SQLite and blob storage; all other services end 10 January 2027; the platform is to be open-sourced on 1 February 2027.",
+        "The exclusion is the trap. Read-only covers your code but not SQLite and blob storage, and the post never gives those a separate end date — so the only date they fall under is the 10 January one that ends everything else. If your data is in Val Town's SQLite, you have under a month, not a quarter.",
+        "The reason given is short and unhedged: \"we couldn't compete in the cloud computing space.\" Four years of a browser-based place to write and deploy JavaScript, ended without a pivot story attached.",
+        "Billing stopped on the day of the announcement, existing subscriptions continue to be serviced free, and annual prepayments get a partial refund with no amount stated.",
+        "Migration guides exist for Cloudflare, Vercel, Netlify and Render at docs.val.town/migration, and the post's actual recommendation is that \"today's LLMs are great at these types of migrations\" — a shutdown notice whose exit plan is a coding agent is a reasonable marker of where December 2026 is.",
+        "What is absent is any commitment about the data itself: no statement on whether SQLite contents and blobs are exported, retained or deleted at the January date. Treat anything you have not pulled out as gone on 10 January."
+      ]
+    },
+    {
+      "tag": "Physics",
+      "headline": "A shock wave in which the pressure suddenly falls instead of rising. Bethe and Zel'dovich predicted it independently over eighty years ago, a Soviet group's attempt corroded the apparatus, and Delft has now measured one in silicone-oil vapour at nearly 400 °C",
+      "url": "https://www.tudelft.nl/en/2026/tu-delft/tu-delft-scientists-demonstrate-elusive-physical-phenomenon-predicted-more-than-80-years-ago",
+      "subject": "TU Delft reported the first convincing experimental evidence of a rarefaction shock wave, generated in dense D6 siloxane vapour in a purpose-built shock tube called ASTER and published in Nature",
+      "subtitle": "TU Delft news, 27 November 2026 · P. Colonna, C. Medipati & B. Mercier, \"Generation and measurement of rarefaction shock waves in dense vapours\", Nature (2026)",
+      "bullets": [
+        "Start with why it is strange. In air, a pressure disturbance steepens into a shock only when pressure rises; an expansion spreads out and softens instead, because the fast parts outrun the slow ones. A rarefaction shock is the mirror image — a discontinuous drop in pressure — and ordinary gases cannot make one at all.",
+        "Dense organic vapours can, because near the critical region the speed of sound varies with density the wrong way round, and an expansion sharpens rather than smears. That is the condition Hans Bethe and Yakov Zel'dovich identified independently more than eighty years ago, and nobody had cornered it in an experiment since.",
+        "The working fluid is the reason this one worked: vapour of D6 silicone oil, a siloxane, held at high pressure and almost 400 °C. Siloxanes stay chemically stable there. A Soviet group in the 1980s claimed a measurement with a fluid that did not — it decomposed and corroded the shock tube and its sensors, which is why that claim never settled anything.",
+        "The apparatus was built for the single question: ASTER, an asymmetric shock tube for experiments on rarefaction waves, constructed by Piero Colonna with Chandrasekhar Medipati and Bertrand Mercier. The wave was first generated and measured in July 2024; the paper is in Nature this month.",
+        "Colonna's own framing is that the contribution is fundamental rather than applied: textbooks that state such waves are impossible will need correcting. The applications he lists are second-order and specific — compact few-kilowatt heat-to-electricity units, possibly for satellites, supercritical-CO₂ plants running on waste or geothermal heat, and high-temperature heat pumps.",
+        "One number to carry: nearly 400 °C, held stable, in a tube instrumented well enough to time a pressure drop. The physics has been settled since the 1940s; what took eighty years was finding a fluid that would survive being asked."
+      ]
+    }
+  ],
+  "research": [
+    {
+      "tag": "Industry · Google DeepMind",
+      "title": "Congestion is usually relieved by paying a generator to turn down. DeepMind's two models relieve it by nudging the transformers and switches already in the substations — 31% fewer line overloads, two to three orders of magnitude faster than the optimiser it matches",
+      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+      "subject": "Google DeepMind's Energy Grids Team released CANOS-PST and CANOS-Switch, graph neural networks with an embedded differentiable power flow solver, for phase-shifter setpoints and substation topology optimisation",
+      "subtitle": "Google DeepMind blog, 11 December 2026 · The Energy Grids Team · evaluated on synthetic networks built from realistic US transmission data and the ARPA-E Grid Optimization Competition",
+      "bullets": [
+        "The economics first, because they are the reason anyone funds this. Congestion is what happens when the generation exists but the lines cannot carry it to the load, and the standard fix is redispatch — paying someone to generate less here and more there. US congestion costs ran over $17 billion in 2025; European congestion management came to an estimated €8.9 billion in 2024.",
+        "The alternative is to change where the power goes rather than who makes it. CANOS-PST sets phase-shifting transformers, which tilt the phase angle across a line and so steer flow onto it or off it. CANOS-Switch opens and closes switches inside substations, changing the network's topology. Both are existing hardware sitting idle as a control variable because the optimisation is too slow to run in a control room.",
+        "The method is the part worth borrowing: a graph neural network with a differentiable power flow solver embedded in it, taking a grid snapshot as input. The physics is inside the model rather than checked afterwards, which is what lets it be called physics-constrained rather than merely fast.",
+        "CANOS-PST, on a network with over a thousand substations, thousands of lines and 29 phase shifters: total line overloads cut 31%, matching a traditional optimiser while running two to three orders of magnitude faster.",
+        "CANOS-Switch, on a similar network with 15 switches: overloads cut 21%, against 10% for a fast approximate solver and 20% for a slow accurate one, at similar speedups. The point is not that it beats the accurate optimiser — it is that it equals it at a speed that fits inside an operator's decision window.",
+        "Caveats the post states itself: the networks are synthetic, no solve times are given beyond \"milliseconds\", no partner system operator is named, and the models have to be assessed by domain experts before any control room sees them. Nothing here has moved a real breaker."
+      ]
+    },
+    {
+      "tag": "Academia · Georgia Tech",
+      "title": "Instead of generating a new crystal from scratch, ask a language model to edit an existing one towards a target band gap and score it. 1,000 held-out materials, a 1.4 eV target, and a 4-billion-parameter open model goes from 111 hits to 148",
+      "url": "https://arxiv.org/abs/2612.16035",
+      "subject": "CreSTAL: a language model edits crystals towards a 1.4 eV band gap, scored by a cheap simulator",
+      "subtitle": "arXiv:2612.16035, submitted 10 December 2026 · Jordan Madison, Amandeep Gupta, Piyush Jha, Vijay Ganesh · Georgia Tech per OpenAlex-resolved affiliations · accepted at AAAI 2027",
+      "bullets": [
+        "The framing is the contribution. Generative models for materials usually sample a whole structure and hope; this treats discovery as editing — the model proposes a structured change to a crystal that already exists, and the environment grades the consequence. That turns an open-ended design problem into something with a reward signal.",
+        "What the environment actually does to each proposal: check the composition, relax the structure using learned forces, predict the property, and record the outcome as a scalar reward. All three steps are cheap surrogates for a DFT calculation, which is the only reason a reinforcement-learning loop is affordable at all.",
+        "The artefact is bigger than the result: 2.61 million computed edit evaluations released as an open dataset, with raw and curated candidate views, starting structures, historical demonstrations and training-ready conversations. That is a reusable benchmark for anyone who wants to test a different policy on the same task.",
+        "The task is deliberately narrow: edit each of 1,000 held-out materials, through successive edits, towards a band gap of 1.4 ± 0.05 eV — which is roughly where you want a single-junction photovoltaic absorber to sit.",
+        "The numbers, and they are honest about being mixed. Supervised fine-tuning followed by single-edit RL on four open models: Qwen3-4B goes from 111 target hits to 148, two reward variants reach 156 and 157, against 143 for CDVAE latent-space optimisation as the baseline. The other three models show smaller gains or go backwards.",
+        "Read it as a result about reward design rather than about models. Scaling did not deliver the improvement — a 4B model beat a generative-materials baseline — and the two best scores differ from the first only in how the reward was shaped. The gap between 148 and 157 is a reward function, not a bigger network."
+      ]
+    }
+  ],
+  "wild": [
+    {
+      "tag": "Fast food · US",
+      "headline": "A chain put fried pickles on its menu for the first time in its history, and the reason is that one of the four blind-bag figurines is Pickle Rick",
+      "url": "https://sporked.com/article/daves-hot-chicken-has-a-rick-and-morty-holiday-meal-with-a-brand-new-sauce/",
+      "entities": [
+        "Dave's Hot Chicken",
+        "Rick and Morty"
+      ],
+      "subject": "Dave's Hot Chicken launched a Rick and Morty Rickmas Meal on 8 December 2026, adding fried pickle chips to the menu for the first time and shipping four blind-bagged figurines",
+      "subtitle": "Sporked, December 2026 · Dave's Hot Chicken × Rick and Morty, launched 8 December 2026 at participating locations",
+      "bullets": [
+        "The merchandising tail wagged the kitchen. Fried pickle chips arrive on the Dave's Hot Chicken menu \"for the very first time\" — not because anyone asked for them, but because the collaboration needed a dish that justified Pickle Rick being in the box.",
+        "Two $14.99 configurations, launched 8 December: chicken bites with fried pickle chips, or a chicken slider with fries. Both come with Rickmas Spicy Ranch, a dip made for the tie-in, in a Rickmas carry box.",
+        "The figurine is blind-bagged — one of Rick, Morty, Pickle Rick and Snuffles, all in Santa hats, and you do not know which until you open it. That is a deliberate choice to make the fourth visit rational, and it is the whole mechanic.",
+        "What is not published: no end date, no unit numbers, no participating-location count, and no indication of whether the fried pickles stay on after the promotion ends. Two of the sources that covered it also disagree about the second meal's contents, which suggests the configurations varied by market."
+      ]
+    },
+    {
+      "tag": "Fintech · India",
+      "headline": "A lending app bought the back of 4,000 Delhi autos and rewrote the one phrase painted on every truck in India into a loan pun",
+      "url": "https://www.mediainfoline.com/advertising/true-balance-gives-indias-most-iconic-road-slogan-a-fresh-twist-with-loan-ok-please",
+      "entities": [
+        "True Balance"
+      ],
+      "subject": "'Horn OK Please', the slogan painted on the back of Indian trucks, was reworked into 'Loan. OK. Please.' and put on roughly 4,000 auto-rickshaws across Delhi, Gurugram, Noida, Ghaziabad and Faridabad by the lender True Balance",
+      "subtitle": "MediaInfoline, 1 December 2026 · True Balance · 'Loan. OK. Please.' · Delhi, Gurugram, Noida, Ghaziabad, Faridabad",
+      "bullets": [
+        "The placement is the joke. 'Horn OK Please' is painted on the back of nearly every goods vehicle in the country, which makes it the one piece of copy every Indian has read ten thousand times without once reading it. 'Loan. OK. Please.' borrows that blindness and puts it on about 4,000 auto-rickshaws across Delhi, Gurugram, Noida, Ghaziabad and Faridabad.",
+        "The Hindi lines on the auto flanks are doing the actual work. One reworks a stock street tease — \"हँस मत पगली, लोन मिल जाेगा\", don't laugh, you'll get the loan. The other is a working-day rhyme: \"चलता रहे तेरा काम, लोन मिलेगा सुबह-शाम\".",
+        "A film with four creators — Uditya Anain, Trigun, Ekta Rai and Sakshi Sharma — went live on 1 December, and the autos were routed through high-footfall stretches near metro stations, markets and residential colonies. Credit advertised: up to ₹5 lakh through the app.",
+        "CMO Ashish Aggarwal's line is the honest version of the strategy: \"In lending, the brand people trust is usually the brand they already recognise.\" Which is to say the campaign is not selling a rate, it is buying familiarity in the places where the decision gets made.",
+        "The gap, as ever: no spend, no reach or impression numbers, no app-install lift, and no indication how long the autos carry it. Two trade outlets report the 4,000 figure and both are working from the same release."
+      ]
+    },
+    {
+      "tag": "Broadband · UK",
+      "headline": "A broadband company has put a trademark symbol on the phrase \"GOING MASSIVE\" and declared itself the official sponsor of it at the darts — not of the tournament, of the behaviour",
+      "url": "https://creative.salon/articles/work/plusnet-go-massive-darts-saatchi-saatchi",
+      "entities": [
+        "Plusnet",
+        "Professional Darts Corporation",
+        "Peter Wright"
+      ],
+      "subject": "Plusnet trademarks GOING MASSIVE and sponsors it at the Ally Pally darts, launching with Peter Wright's pink mohawk",
+      "subtitle": "Creative Salon, 9 December 2026 · Plusnet and the PDC, multi-year Official Partner agreement · Alexandra Palace, London",
+      "bullets": [
+        "The thing being sponsored is a verb. Plusnet is an Official Partner of the Professional Darts Corporation on a multi-year agreement, but the line it has actually taken for itself is \"Official Sponsor of GOING MASSIVE™\" at the darts. Putting a trademark symbol on a mood is the joke, and apparently also the legal position.",
+        "The launch activation was a haircut. Two-time world champion Peter Wright, now the brand's ambassador, had his wife and barber Jo cut him a pink plus-shaped mohawk modelled on the company's mascot, and was given a pink dartboard to use during the breaks in the cut. It went out on 8 December.",
+        "The fan-zone mechanics are oddly specific: stage takeovers with a Massive Darts Challenge, a game called The Impossible Shot played with pink darts, giveaways, exclusive merchandise, VIP access, and pink accessories, outfits and confetti to turn Alexandra Palace the brand's colour.",
+        "The part that is actually clever is dressing the crowd rather than the venue: fans who turn up at Ally Pally in pink can win prizes, including a challenge on the stage itself. A darts audience already arrives in fancy dress, so the brand is renting a behaviour that exists rather than inventing one.",
+        "Cilesta van Doorn, chief brand and marketing officer at Plusnet, on the ambition, which is smaller and more honest than the trademark suggests: \"we want to make a great night at Ally Pally even better with giveaways, interactive moments and exclusive merchandise\".",
+        "Not disclosed: the financial terms, how many years \"multi-year\" is, or any audience or activation target. It also follows an October brand platform built on the same word, so this is an extension rather than a one-off."
+      ]
+    }
+  ],
+  "learn": {
+    "title": "Three American states once required margarine to be dyed bright pink. The point was not to label it — it was to make it legal and unsellable at the same time",
+    "subject": "Vermont, New Hampshire and South Dakota required margarine to be dyed bright pink, part of an American anti-colour campaign on behalf of butter that reached 32 states by 1902, taxed coloured margarine at ten cents a pound, and ended with Wisconsin in 1967",
+    "tags": [
+      "Origin stories"
+    ],
+    "body": [
+      "The fight was never about taste. Margarine arrived cheap and butter's producers could not compete on price, so they competed on colour instead: the argument put to legislatures was that yellow margarine was not a product but a fraud, a deliberate impersonation of butter. It worked extraordinarily well. The Margarine Act of 1886 taxed margarine federally and made manufacturers buy licences, and in that same year six states — Maine, Michigan, Minnesota, Pennsylvania, Wisconsin and Ohio — banned it outright. By 1902, 32 states had put constraints on what colour it was allowed to be.",
+      "Three of them went further, and this is the part worth repeating. Vermont, New Hampshire and South Dakota did not require margarine to be labelled, or sold separately, or kept white. They required it to be dyed bright pink. The reasoning is almost admirable in its cynicism: nobody is going to spread pink grease on toast, so the product stays entirely legal and becomes commercially dead. It is a ban that never has to call itself one. The Supreme Court eventually threw the pink laws out as unconstitutional, on the ground that a state cannot compel the adulteration of food.",
+      "What followed is a small masterclass in regulatory arbitrage. Congress's answer was a tax of ten cents a pound on coloured margarine, so manufacturers simply stopped colouring it: they sold it white and put a packet of yellow dye in the box for the customer to knead in at the kitchen table, which was legal because the colouring now happened in your house rather than theirs. One brand, Delrich, built the dye pouch into the packaging. Wartime butter shortages ended the politics of it; the federal tax was repealed in 1950 with Truman's backing, and Wisconsin — dairy capital, last hold-out — kept its colour ban until 1967."
+    ]
+  },
+  "ideas": {
+    "prompt": "Ten famous stories that deserve a different ending",
+    "items": [
+      {
+        "text": "Romeo and Juliet, where the letter arrives on time and the two of them discover, over about eighteen months, that they had nothing to talk about."
+      },
+      {
+        "text": "Moby-Dick, in which Ahab finds the whale, looks at it for a long while, and goes home."
+      },
+      {
+        "text": "Devdas, where somebody simply says the thing out loud in the first twenty minutes and the remaining three hours are a comedy about relatives."
+      },
+      {
+        "text": "The Tortoise and the Hare, where the hare wins easily, because he was faster, and the fable has to be about something else."
+      },
+      {
+        "text": "Cinderella, in which the shoe fits three people and the prince has to make an actual decision."
+      },
+      {
+        "text": "Hamlet, where he is decisive in Act One and the play becomes a tight ninety-minute thriller about Danish succession law."
+      },
+      {
+        "text": "Jurassic Park, where the park works, opens on schedule, and is destroyed eight years later by its insurance premiums."
+      },
+      {
+        "text": "The Pied Piper of Hamelin, where the town pays him, and the story's only lesson is that you should pay your contractors."
+      },
+      {
+        "text": "Frankenstein, in which the creature is treated kindly from the start and the horror is that he becomes extremely boring."
+      },
+      {
+        "text": "The Mahabharata, where the dice game is called off by one sensible uncle, and eighteen days of war are replaced by forty years of litigation."
+      }
+    ]
+  }
+}
