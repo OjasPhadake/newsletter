@@ -13519,6 +13519,153 @@
         "sporked.com",
         "tudelft.nl"
       ]
+    },
+    {
+      "date": "2026-12-13",
+      "issue": 1,
+      "quote_text": [
+        "There are two ways to be fooled. One is to believe what isn't true; the other is to refuse to believe what is true."
+      ],
+      "quote_author": [
+        "Søren Kierkegaard"
+      ],
+      "idea_text": [
+        "A driving school for adults who have held a licence for twenty years and have been quietly terrified of the highway the entire time.",
+        "Four Dishes: a cooking course that teaches exactly four meals to people who have just started living alone, and then stops.",
+        "A paperwork desk for families after a death — one person who knows which office stamps what, and in what order.",
+        "A second-opinion stall at the weekly market: bring any quotation — plumber, carpenter, garage — and someone who spent thirty years in that trade tells you what it should cost.",
+        "A repair shop that fixes one thing only — sewing machines, or pressure cookers, or office chairs — and becomes the place for it.",
+        "The three o'clock run: a school pickup service staffed entirely by grandparents, for parents who cannot leave work at three.",
+        "Renting your garage out by the hour as a hobby room, with the tools already on the wall.",
+        "A seed and cutting library on your veranda. Borrow a cutting, bring one back next season.",
+        "A walking tour of your own neighbourhood, for the people who have lived in it for thirty years and have never been told what any of it is.",
+        "Looking after other people's plants and pets in the two weeks of the year when everybody travels at once."
+      ],
+      "idea_prompt": [
+        "Ten businesses worth starting the year you retire"
+      ],
+      "tip_text": [
+        "Stop letting auto-compaction choose where a long session gets cut, and pick the point yourself: open `/rewind`, select the message where the useful work actually began and use **Summarize from here**. Worth re-trying today if you had given up on it — version 2.1.346 fixed it losing part of the conversation when the message you pick sits before an earlier summary, which is exactly the case you hit on the second use in one session."
+      ],
+      "hn_id": [
+        "50854703",
+        "50861500",
+        "50863065",
+        "50856761",
+        "50859578"
+      ],
+      "link": [
+        "https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/",
+        "https://asteriskmag.com/issues/15/how-diplomats-see-the-world",
+        "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+        "https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process/",
+        "https://portablemarkdown.com",
+        "https://www.digit.in/news/general/whatsapp-telegram-and-signal-to-mandate-sim-binding-for-new-accounts-from-jan-1-here-is-what-users-should-know.html",
+        "https://www.helpnetsecurity.com/2026/12/10/hashicorp-hcp-terraform-breach-service-suspended/",
+        "https://www.mpg.de/27119558/pigeons-warn-each-other-of-danger-with-a-glance",
+        "https://www.prnewswire.com/news-releases/nescafe-introduces-its-first-ever-beauty-collaboration-with-grace--stella-the-limited-edition-gold-getter-collection-302962221.html",
+        "https://www.thecomet.net/news/national/uk-today/26775217.m-s-offers-chocolate-orange-sandwich-stores/",
+        "https://www.thetravel.com/american-airlines-offers-one-off-48-perk-to-sit-through-dystopian-credit-card-test/",
+        "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+        "https://arxiv.org/abs/2612.16421",
+        "https://freepressjournal.in/business/sensex-settles-765-points-higher-nifty-closes-above-25900-as-banking-stocks-fuel-market-recovery",
+        "https://www.planfuture.in/smart-money/fii-dii",
+        "https://hdfcsky.com/news/india-vix-rises-2-2percent-to-14-84-as-global-uncertainty-overshadows-sharp-domestic-market-recovery-dec-11-2026",
+        "https://m.dailyhunt.in/news/india/english/upstox-epaper-upstox/weekly+wrap+sensex+gains+1+nifty50+ends+at+25921+this+week+largecap+stocks+outperform+check+top+movers-newsid-n736557974"
+      ],
+      "subject": [
+        "SIM binding for messaging apps: platforms must confirm the registered SIM sits in the handset, compulsory for accounts created from 1 January 2027, with pre-existing accounts migrated by an automatic in-app check and phased restrictions",
+        "HashiCorp CI compromise, advisory HCSEC-2026-64: bot accounts pushed secret-stealing commits into twelve repositories, signing and API credentials taken from six of them, and the managed HCP Terraform service suspended with no restoration date given",
+        "Max Planck Institute of Animal Behavior and University of Konstanz showed pigeons transmit predator location by gaze-following, published in PLOS Biology as “Pigeons rapidly transmit information about predator location through gaze-following”",
+        "Gold Getter Collection: two jars of instant espresso bundled with a 24-pack of under-eye masks for $30, one per customer, sold only through a social-commerce storefront",
+        "ASK Italian's Christmas 2026 menu includes Aperol Sproutz — roasted Brussels sprouts in a homemade Aperol and hot honey glaze, served party-style in a cocktail coupe glass with a dried orange slice and a pipette of extra glaze",
+        "American Airlines recruited an Admirals Club guest at Dallas-Fort Worth for an eye-tracking study on the placement of co-branded Citi credit card ads in its booking flow, paying 2,500 AAdvantage miles",
+        "AlphaFold Kinome ranks which kinase phosphorylates a given site — true kinase typically inside the top 12 of 372 human serine/threonine kinases, median rank 4 in fission yeast with zero yeast training examples, 150 million predictions published",
+        "Execution-tested kernel primitives plus a 17-question hardware quiz lift correct-and-fast GEMM kernels on a RISC-V research accelerator from 5% to 55%, and cut token cost per passing kernel by up to 12.1x",
+        "The Ringelmann effect: the famous 93/85/49 percentages come from an unlabelled summary table in Ringelmann's 1913 paper, not his rope-pulling experiment, which found 85.3 kg alone against 65.0 kg per person in sevens; Ingham et al. 1974 and Latané et al. 1979 established the motivational account"
+      ],
+      "brand": [
+        "NESCAFÉ",
+        "grace & stella",
+        "ASK Italian",
+        "Aperol",
+        "Italian",
+        "American Airlines",
+        "Citi"
+      ],
+      "brand_mention": [
+        "NESCAFÉ Gold Espresso Vanilla",
+        "Espresso Intense",
+        "Energizing Eye Masks",
+        "NESCAFÉ TikTok Shop",
+        "Kelly Farley",
+        "Rich",
+        "CMO Caroline Finn",
+        "Nestlé",
+        "Shop",
+        "Brussels",
+        "Aperol",
+        "Turkey Festivo",
+        "Festive Fondue Feast",
+        "Pandoro Christmas",
+        "Chocolate Mallow Martini",
+        "Christmas",
+        "Airlines",
+        "Admirals Club",
+        "Dallas-Fort Worth",
+        "AAdvantage",
+        "NerdWallet's November 2026",
+        "Citi",
+        "Gary Leff",
+        "American's",
+        "Continue"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "From 1 January a messaging app has to check that the SIM for your number is physically in the phone you are using it on. The Department of Telecommunications confirmed it yesterday, and the hard part is not the new accounts — it is the existing ones"
+        ],
+        [
+          "trends",
+          "Somebody pushed secret-stealing code into twelve HashiCorp repositories using the company's own bot accounts, and HCP Terraform is still suspended. If you run Terraform, the move this weekend is to pin everything and turn off automatic upgrades"
+        ],
+        [
+          "trends",
+          "A pigeon finds the hawk two to five times faster when it can see a neighbour looking at it. Thirty-two motion-capture cameras in a barn near Konstanz have just turned “many eyes” from a hundred-year-old assumption into a measurement"
+        ],
+        [
+          "wild",
+          "An instant coffee brand's first beauty product is a box containing two jars of espresso and twenty-four under-eye masks, sold only through its own social-commerce storefront, one per customer"
+        ],
+        [
+          "wild",
+          "A high-street Italian chain's festive side dish is Brussels sprouts glazed with Aperol and hot honey, served in a cocktail coupe with a dried orange slice and a pipette of extra glaze"
+        ],
+        [
+          "wild",
+          "An airline pulled a passenger out of its own lounge, paid him 2,500 miles, and had him wear calibrated eye-tracking glasses while booking a fake flight — to work out where on the page its credit card advert should go"
+        ],
+        [
+          "research",
+          "Nobody knows which enzyme stamps more than 95% of the phosphate tags on proteins. AlphaFold Kinome ranks the right kinase inside the top 12 out of 372, where a wet-lab peptide screen gets you the top 33"
+        ],
+        [
+          "research",
+          "A coding agent went from 5% to 55% on an unfamiliar RISC-V accelerator, and the fix was not a bigger model or a fine-tune. It was writing down the runtime rules the vendor manual leaves out"
+        ],
+        [
+          "learn",
+          "Everybody quotes the same three numbers for why teams underperform — 93%, 85%, 49% — and they do not come from the rope-pulling experiment they are always attributed to. The real numbers are milder, and the better experiment came sixty years later"
+        ]
+      ],
+      "editorial_domains": [
+        "digit.in",
+        "helpnetsecurity.com",
+        "mpg.de",
+        "prnewswire.com",
+        "thecomet.net",
+        "thetravel.com"
+      ]
     }
   ]
 }

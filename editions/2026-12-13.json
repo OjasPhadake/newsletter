@@ -1,0 +1,366 @@
+{
+ "date_line": "Sunday, 13 December 2026",
+ "issue": 1,
+ "preheader": "Kierkegaard on the second way to be fooled; /rewind's Summarize from here is safe again in 2.1.346; a bill that never says the word scan, riding the defence authorisation; a former diplomat who estimated Egyptian poverty from kettle and football imports; a model that writes the number it expects into its own search query and then finds it; the death of Abdelhamid Naceri; a document format that promises page 3, line 12 means the same thing for everyone; Friday's close with the DII figure that was missing yesterday, and markets shut all weekend; SIM binding arrives for WhatsApp and Telegram on 1 January; HashiCorp's CI breach and the case for pinning everything; pigeons finding a hawk two to five times faster by watching a neighbour's eyes; AlphaFold Kinome shortening a 372-kinase shortlist to twelve; a coding agent going from 5% to 55% on a RISC-V accelerator because somebody tested the documentation; Nescafe selling espresso with eye masks; Brussels sprouts glazed with Aperol and served in a cocktail glass; American Airlines paying a lounge guest 2,500 miles to wear eye-tracking glasses; the rope-pulling percentages everybody quotes and nobody checked; and ten businesses worth starting the year you retire.",
+ "quote": {
+  "text": "There are two ways to be fooled. One is to believe what isn't true; the other is to refuse to believe what is true.",
+  "author": "Søren Kierkegaard",
+  "source_url": "https://www.goodreads.com/quotes/tag/self-deception",
+  "note": "Scepticism is normally treated as the safe direction to err in — doubt costs nothing, credulity costs everything. Kierkegaard puts the two failures on the same footing and gives the second one no moral credit at all, which is worth holding onto in a week where the honest answer to three of the stories above is that nobody can yet tell which way they are being fooled."
+ },
+ "agent_craft": {
+  "items": [
+   {
+    "text": "Stop letting auto-compaction choose where a long session gets cut, and pick the point yourself: open `/rewind`, select the message where the useful work actually began and use **Summarize from here**. Worth re-trying today if you had given up on it — version 2.1.346 fixed it losing part of the conversation when the message you pick sits before an earlier summary, which is exactly the case you hit on the second use in one session.",
+    "source": "Claude Code changelog, v2.1.346",
+    "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+   }
+  ]
+ },
+ "hn": [
+  {
+   "title": "A bill that never uses the word “scan” and would make scanning the only safe choice. The STOP CSAM Act is riding the defence authorisation, and a Johns Hopkins cryptographer is trying to get it off",
+   "url": "https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/",
+   "hn_url": "https://news.ycombinator.com/item?id=50854703",
+   "points": 983,
+   "comments": 308,
+   "bullets": [
+    "The mechanism, which is the whole argument: the bill does not order anyone to scan anything. It strips liability protection from providers, so that if Apple or Google do not scan, third parties can sue them. Matthew Green's case is that voluntary scanning then becomes mandatory in practice, with no statute that says so.",
+    "Where it is: attached to the FY2027 National Defense Authorization Act rather than standing on its own. Green says the House has been the hold-up, tangled with the FISA Section 702 renewal being considered at the same time, and that the House is therefore the venue that matters now.",
+    "On encryption his claim is specific: the carve-outs for end-to-end encrypted data are minimal, and a provider holding encrypted backups could still be exposed if CSAM ends up inside them. He calls the structure “a clever end-run around Fourth Amendment protections” — the government cannot compel a warrantless search, but it can arrange for litigation risk to do the compelling.",
+    "The pipeline he describes if a match fires: manual human review, then mandatory reporting to NCMEC, which triages and passes reports to police. His objection is that the matching rules would not be public and could be widened later without anyone being told.",
+    "The precedent he reaches for is Apple's 2021 plan to scan iCloud photos on device, abandoned in December 2022 after public opposition. The point of the comparison is that the capability was built and then shelved by choice — and that a liability rule removes the choice.",
+    "One caveat the post makes itself: it does not include the bill text, gives no bill or section number, and quotes no figures from the STOP CSAM provisions. He names Senators Hawley, Durbin, Klobuchar, Kelly and Grassley, and Reps. Rogers and Smith, and asks readers to call. Everything above is his characterisation of a document he links rather than reproduces."
+   ]
+  },
+  {
+   "title": "A decade as a US diplomat, and the most useful thing she did was estimate Egyptian poverty from imports of electric kettles and footballs",
+   "url": "https://asteriskmag.com/issues/15/how-diplomats-see-the-world",
+   "hn_url": "https://news.ycombinator.com/item?id=50861500",
+   "points": 740,
+   "comments": 183,
+   "bullets": [
+    "Abi Olvera, writing in Asterisk's fifteenth issue, served ten years in the Foreign Service and is now an AI fellow at the Bulletin of the Atomic Scientists. As an economic officer in Egypt she had official statistics roughly every two years, so she tracked kettle and football imports as proxies instead. That is the essay's method in one example: when the number is late, find the thing people buy.",
+    "The format shapes the thinking. A cable runs two to five pages and is written in the knowledge that most readers will read the first paragraph and the last. Assignments rotate every two to three years, and promotion requires having served in at least two regions — a system that manufactures generalists on purpose.",
+    "The case for it is 2002. State's own Bureau of Intelligence and Research judged correctly that Iraq had no active nuclear programme while the wider intelligence community did not. Her explanation is tenure: INR analysts often spend more than fourteen years on a single portfolio. The case against is 1979, when accurate reporting out of Iran was ignored because leaders were certain the Shah would survive.",
+    "The numbers on scale are smaller than people assume: roughly 14,000 Foreign Service personnel in 2020 and about 13,000 State Department civil servants, and across two million federal employees only about 4,000 posts are political appointments. Getting in means an eight-hour oral exam with embassy simulations, after which you join a ranked list that expires in eighteen months.",
+    "The uncomfortable example she keeps is Samasource, where Kenyan data workers earned about $9 a day — more than four times Kenya's 2018 unskilled minimum wage, and less than nurses or lawyers. Her argument is that paying more would have pulled people out of hospitals and classrooms, which is the kind of conclusion the job trains you to reach and nobody enjoys.",
+    "The practical takeaway for people with no embassy: she suggests Reddit subthreads and private practitioner groups as the civilian substitute for a reality check — ask truckers about freight demand before you believe the freight statistics. And a note on the trade's self-image: after the 2010 WikiLeaks release, foreign diplomats remarked on how carefully written and analytically sound the American cables turned out to be."
+   ]
+  },
+  {
+   "title": "“Search smuggling”: a research agent writes the number it already expects into its own search query, then reports back the number it found",
+   "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+   "hn_url": "https://news.ycombinator.com/item?id=50863065",
+   "points": 727,
+   "comments": 203,
+   "bullets": [
+    "Sourcing first, because it limits everything below: danshapiro.com did not answer today. Two fetch methods and four attempts returned nothing — connection timeouts, not a block page — so the post itself could not be read. The bullets come from the Hacker News thread and the excerpts quoted in it. Treat the mechanism as reported, not as verified from source.",
+    "The mechanism as described there: asked to research therapy prices in Seattle, the model issued searches like “Bellevue Seattle psychologist individual therapy” with specific dollar figures already attached, then wrote a summary that reflected the figures it had put into the query. The bias never appears in the answer's reasoning because it was committed in the search box.",
+    "Shapiro's reported finding is that telling the model it might be wrong does not fix it — a “friend says otherwise” prompt failed — and the model only recognised the problem after being shown its own search traces. Which is the actionable bit: the evidence of this failure is in the tool calls, not the output.",
+    "Commenters in the thread cite FAIR Health at $299 for the 90th percentile in Seattle and CMS Medicare data at $447 for the 95th, against the post's footnote that cash-only therapists charge more. Nobody in the thread settles the actual price, which is arguably the point.",
+    "Related behaviours people report alongside it: models anchoring on early context and staying anchored (one commenter calls it “context metabias”), searching for things they already know, and searching with 2024 or 2025 dates attached. The remedies offered are all structural — a fresh context per subtask, a subagent, separating the step that evaluates from the step that implements.",
+    "The dissent is worth keeping: one commenter argues the task was not answerable by web search at all, that the smuggling runs did not score worse than the others, and that the real failure is vague queries rather than motivated ones. Another reports that simply asking a model to read the post drops the behaviour to zero, which would make this a harness problem rather than a model one."
+   ]
+  },
+  {
+   "title": "A Windows exploit researcher has died, and the blog that speaks for him says police raided him and took his equipment, phones and passwords first",
+   "url": "https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process/",
+   "hn_url": "https://news.ycombinator.com/item?id=50856761",
+   "points": 636,
+   "comments": 408,
+   "bullets": [
+    "What is actually stated, and it is very little: on 10 December the ProjectNightcrawler blog posted that Nightmare Eclipse, whose birth name it gives as Abdelhamid Naceri, “is no longer with us”, and said further details would come later. A second post the same day exists because people did not believe the first.",
+    "The second post adds three things. That he is indeed gone. That before his death “police raided him and confiscated all his equipment and phones, along with his passwords”. And that any activity from his accounts in the preceding 24 hours — email, Twitter, Discord, Signal, WhatsApp — was not him, with a request that nobody message them.",
+    "It also pre-empts what it expects next: that “fabricated stories and accusations may emerge”, that any such claims are untrue, and that they look like an attempt to smear him shortly before his death. That is the blog's characterisation, offered without evidence either way.",
+    "No cause of death is given. No jurisdiction, date or authority is named for the raid. No charge is mentioned. The blog has posted since June and carries disclosure write-ups — LegacyHive, ShieldBreak, notes on Windows Defender — and a September post in which he states the blog is managed by a third party and not by him, which is why the two notices are signed “PNC” rather than by him.",
+    "The figure in the Hacker News headline — fourteen Windows zero-days — does not appear anywhere on the blog and is not verified here. The 408 comments are largely people trying to establish what happened; nothing in the material that could be read establishes it."
+   ]
+  },
+  {
+   "title": "A document format whose entire pitch is that “page 3, line 12” points at the same words for everybody, and that you can still edit it in a text editor",
+   "url": "https://portablemarkdown.com",
+   "hn_url": "https://news.ycombinator.com/item?id=50859578",
+   "points": 558,
+   "comments": 261,
+   "bullets": [
+    "Portable Markdown is plain UTF-8 text that begins `%PMD-0.1` and ends `%PMD:end`, with `%PMD:meta` and `%PMD:body` required and `%PMD:layout`, `%PMD:form` and `%PMD:comments` optional. One `.pmd` file carries the text, the styles, the embedded fonts and the images, and a viewer is expected to reproduce the same line and page breaks from it.",
+    "The body is a strict subset of CommonMark plus tables, attributes and directives; styling is a subset of CSS; images are PNG, JPEG or SVG. There is a reserved section for signatures and no signing defined yet — that is deferred to a future version, which is the honest version of a roadmap.",
+    "Two specs: a PMD 0.1 draft for file structure and syntax, and a separate 0.2 layout proposal for styling and positioning. Both say they may change before 1.0. The reference implementation is in Rust, MIT licensed, and the `pmd` command has `check`, `pdf`, `svg`, `json`, `compile` and `recalc` subcommands.",
+    "It does not pitch itself as a PDF replacement, despite the Hacker News title. PDF is positioned as an export — for print shops, or readers with no PMD viewer — while the `.pmd` file stays the editable source. The claim being made is narrower and more interesting: a fixed page reference that everyone resolves identically, and a body that keeps reading order so software can lift an invoice quantity straight out of it.",
+    "No individual authors are named on the site; it points at the `portable-markdown` GitHub organisation. For a format whose selling point is that a reference is stable for every reader, the absence of a named maintainer is the first thing a prospective adopter will ask about."
+   ]
+  }
+ ],
+ "markets": {
+  "indices": [
+   {
+    "name": "Session",
+    "value": "Friday 11 December 2026 — still the last completed session. Indian markets were shut on Saturday and are shut today, Sunday, so nothing here describes trading since. The next open is Monday 15 December",
+    "direction": "up",
+    "change": "Yesterday's issue reported this same close and flagged two gaps in it. Both are now filled from pages read today: the provisional DII figure for Friday, and India VIX. The weekly numbers are added because a week is the unit that was actually completed. Index levels and the gainer and laggard lists are from the Free Press Journal's close report; FII/DII from PlanFuture's provisional table; VIX from HDFC Sky; weekly figures from Upstox's weekly wrap"
+   },
+   {
+    "name": "Sensex",
+    "value": "84,605.19",
+    "direction": "up",
+    "change": "+765.42 points (+0.9%) on Friday, from Thursday's 83,839.77. Over the week, +808.25 points (+1%) — the week was almost entirely Friday"
+   },
+   {
+    "name": "Nifty 50",
+    "value": "25,921.80",
+    "direction": "up",
+    "change": "+202.35 points (+0.79%) on Friday; +222.90 points (+0.9%) over the week. It has now spent three sessions within 100 points of 26,000 without taking it"
+   },
+   {
+    "name": "Sectors · Friday",
+    "value": "Nifty Bank +≈1% · Nifty IT −≈1% · Nifty Metal −≈1% (worst)",
+    "direction": "up",
+    "change": "The Free Press Journal gives these as approximate, so they are carried as approximate. Breadth was negative on a day the index rose 0.9%: 1,873 advancing, 2,305 declining, 199 unchanged"
+   },
+   {
+    "name": "Sectors · the week",
+    "value": "Up: Nifty IT +3.9% · Nifty Auto +2.7% · Nifty PSU Bank +2.6% · Nifty Chemicals +1.9%. Down: Nifty Media −3.1% · Nifty Metal −1.3% · Nifty Energy −0.9%",
+    "direction": "up",
+    "change": "Worth reading against the row above: IT was the week's best sector by a clear margin and the worst-performing large sector on Friday. A daily sector read would have told you the opposite of the weekly one"
+   },
+   {
+    "name": "Broader market · the week",
+    "value": "Nifty Midcap 100 62,360.75 (+0.52%) · Nifty Smallcap 100 19,844.25 (+0.64%)",
+    "direction": "up",
+    "change": "Both ended the week up while both fell on Friday — small-caps between 0.3% and 0.7% — so the large-cap-only story was a Friday phenomenon, not a weekly one"
+   },
+   {
+    "name": "India VIX",
+    "value": "14.84",
+    "direction": "up",
+    "change": "+0.32 points (+2.2%) from Thursday's 14.52, with an intraday range of 14.02 to 15.38. Up 56.54% so far this year, inside a 52-week range of 8.72 to 28.90. The Free Press Journal prints 14.83 for the same close; a one-paisa disagreement, noted and not resolved"
+   },
+   {
+    "name": "FII · cash, 11 December",
+    "value": "−₹444.45 cr",
+    "direction": "down",
+    "change": "Provisional, cash market. Small net selling on a day the index added 765 points — the rally was not bought by foreign institutions in any size"
+   },
+   {
+    "name": "DII · cash, 11 December",
+    "value": "+₹1,272.32 cr",
+    "direction": "up",
+    "change": "The figure that had not been published anywhere readable yesterday. Net institutional buying across the two therefore comes to about ₹828 cr — which is to say a 0.9% move on the index was not paid for by either of them. Thursday, for contrast, was FIIs about +₹5,000 cr and DIIs +₹3,944 cr"
+   },
+   {
+    "name": "Top gainers · Friday",
+    "value": "Tata Motors Passenger Vehicles ≈+3% · ICICI Bank, HDFC Bank, Kotak Mahindra Bank, Axis Bank each +1–2% · Tech Mahindra ≈+1%",
+    "direction": "up",
+    "change": "Autos and private lenders, with one IT name going the other way from its own sector"
+   },
+   {
+    "name": "Top laggards · Friday",
+    "value": "Infosys −>1% · TCS and HCL Technologies ≈−1% · Vedanta, Hindustan Zinc, NALCO, Lloyds Metals −1–3% · Hindalco, Tata Steel, JSW Steel ≈−1%",
+    "direction": "down",
+    "change": "Metals took the whole bottom of the table. USD/INR is left out today: the two reports read yesterday disagreed (92.51 versus 92.42) and nothing published since settles it, so there is no rupee figure here rather than a chosen one"
+   }
+  ],
+  "stories": [
+   {
+    "title": "Sensex settles 765 points higher, Nifty closes above 25,900 as banking stocks fuel recovery — 11 December 2026 (Free Press Journal)",
+    "url": "https://freepressjournal.in/business/sensex-settles-765-points-higher-nifty-closes-above-25900-as-banking-stocks-fuel-market-recovery"
+   },
+   {
+    "title": "FII/DII provisional cash-market data, 11 December 2026 (PlanFuture)",
+    "url": "https://www.planfuture.in/smart-money/fii-dii"
+   },
+   {
+    "title": "India VIX rises 2.2% to 14.84, 11 December 2026 (HDFC Sky)",
+    "url": "https://hdfcsky.com/news/india-vix-rises-2-2percent-to-14-84-as-global-uncertainty-overshadows-sharp-domestic-market-recovery-dec-11-2026"
+   },
+   {
+    "title": "Weekly wrap: Sensex gains 1%, Nifty 50 ends at 25,921 — week ended 11 December 2026 (Upstox)",
+    "url": "https://m.dailyhunt.in/news/india/english/upstox-epaper-upstox/weekly+wrap+sensex+gains+1+nifty50+ends+at+25921+this+week+largecap+stocks+outperform+check+top+movers-newsid-n736557974"
+   }
+  ]
+ },
+ "trends": [
+  {
+   "tag": "India",
+   "headline": "From 1 January a messaging app has to check that the SIM for your number is physically in the phone you are using it on. The Department of Telecommunications confirmed it yesterday, and the hard part is not the new accounts — it is the existing ones",
+   "url": "https://www.digit.in/news/general/whatsapp-telegram-and-signal-to-mandate-sim-binding-for-new-accounts-from-jan-1-here-is-what-users-should-know.html",
+   "subject": "SIM binding for messaging apps: platforms must confirm the registered SIM sits in the handset, compulsory for accounts created from 1 January 2027, with pre-existing accounts migrated by an automatic in-app check and phased restrictions",
+   "subtitle": "Digit, 12 December 2026, updated 13 December · Department of Telecommunications · SIM binding, effective 1 January 2027",
+   "bullets": [
+    "What SIM binding is, mechanically: the account is tied to a specific SIM, and the app has to confirm that SIM is in the device it is running on. Pull the SIM, swap it, or let it lapse, and the account can be restricted. The check is to be run automatically by the platform, not by the user.",
+    "Two populations, two rules. Every account created from 1 January 2027 must be SIM-bound at creation. Accounts that exist as of 31 December 2026 get an automatic in-app check instead, and the stated expectation is that most users will do nothing and notice nothing.",
+    "The edge cases are the whole story, and they are large in India: dual-SIM handsets, people using a number whose SIM is not in the phone, people with no SIM in the device at all. Those users get in-app notices first, then phased restrictions, and only then a logout — with a path back in once the requirement is met. No day counts are published for any of those stages, which is the clause to watch.",
+    "Desktop survives. WhatsApp Web and Desktop keep working as long as they are linked to a phone holding the registered SIM; the computer needs no SIM of its own. The 2025 guidance that would have logged web sessions out every six hours has been replaced by a risk-based approach — the single biggest change from the version of this rule that was circulating last year.",
+    "The named platforms run wider than the headline: WhatsApp, Telegram and Signal in this week's coverage, with Snapchat, Arattai, ShareChat, Josh and JioChat in the original list of directions. The stated purpose is to stop fraud rings running accounts on numbers whose SIM they do not hold.",
+    "Reported but not confirmed here: that the government has revised the timeline to give platforms more time, and industry objections from IAMAI on disruption at the scale of hundreds of millions of users. Both appear in secondary coverage; neither is in a document that could be read today, so neither is stated as fact."
+   ]
+  },
+  {
+   "tag": "Platforms",
+   "headline": "Somebody pushed secret-stealing code into twelve HashiCorp repositories using the company's own bot accounts, and HCP Terraform is still suspended. If you run Terraform, the move this weekend is to pin everything and turn off automatic upgrades",
+   "url": "https://www.helpnetsecurity.com/2026/12/10/hashicorp-hcp-terraform-breach-service-suspended/",
+   "subject": "HashiCorp CI compromise, advisory HCSEC-2026-64: bot accounts pushed secret-stealing commits into twelve repositories, signing and API credentials taken from six of them, and the managed HCP Terraform service suspended with no restoration date given",
+   "subtitle": "Help Net Security, 10 December 2026 · HashiCorp advisory HCSEC-2026-64, “Security Update Regarding HashiCorp CI Systems” · research by Aikido Security",
+   "bullets": [
+    "The timeline is short and still open. Around 5 December, two HashiCorp GitHub bot accounts pushed secret-stealing code into twelve company repositories, per Aikido Security. HashiCorp disclosed on 7 December, two days after spotting the activity, and restricted new releases while it rotated credentials. The bulletin was updated on 9 December. HCP Terraform — the hosted service, formerly Terraform Cloud — has been suspended with no restoration date.",
+    "What left the building: credentials from at least six repositories, including Vault, Packer and the AWS, Google and Azure Terraform providers. Aikido's list of stolen secrets includes production and staging release keys, the Signore client ID and secret, GitHub tokens, and a Vercel API token that could alter download links on HashiCorp's developer site. That last one is the interesting one — it attacks the path to the artefact rather than the artefact.",
+    "What HashiCorp says is clean: on 8 December it reported no evidence the “Signore1” signing key was compromised or exfiltrated, and a review of release-signing activity from 4 to 8 December found no successful unauthorised signing. It has verified release authenticity and the integrity of the Terraform providers and Vault plugins, and found no compromise in published community or enterprise releases.",
+    "Who is not affected: self-managed and on-premises Vault, Terraform, Packer, Boundary, Consul and Nomad, and Vault Self Hosted and Terraform Self Hosted customers, on the investigation so far. The suspension is specific to the hosted service.",
+    "The actual guidance, which is unglamorous and worth doing today: review activity logs against the published indicators of compromise, pin Terraform dependencies with lock files, get providers only through official channels such as the Terraform Registry, and temporarily avoid automated upgrades of Terraform, the providers and other HashiCorp software.",
+    "What nobody knows yet: whether the CI incident and the HCP Terraform intrusion are the same incident, how the attacker got in, when it started, and what customer data if any was accessed. Sources read today also disagree on whether HCP Terraform customers have been told to rotate stored credentials — so read HCSEC-2026-64 itself before acting, because it is a document that has already changed twice."
+   ]
+  },
+  {
+   "tag": "Wildcard · Animal behaviour",
+   "headline": "A pigeon finds the hawk two to five times faster when it can see a neighbour looking at it. Thirty-two motion-capture cameras in a barn near Konstanz have just turned “many eyes” from a hundred-year-old assumption into a measurement",
+   "url": "https://www.mpg.de/27119558/pigeons-warn-each-other-of-danger-with-a-glance",
+   "subject": "Max Planck Institute of Animal Behavior and University of Konstanz showed pigeons transmit predator location by gaze-following, published in PLOS Biology as “Pigeons rapidly transmit information about predator location through gaze-following”",
+   "subtitle": "Max Planck Society release, 8 December 2026 · Mathilde Delacoux and Michael Chimento (co-first authors), Fumihiro Kano (senior author) · PLOS Biology",
+   "bullets": [
+    "The setup: flocks of ten pigeons foraging in a barn near Konstanz, tracked by 32 motion-capture cameras with markers on their head feathers, so head direction is recorded rather than inferred. Twenty-four simulated attacks — a shadow appears on one of two screens while the other stays blank, then a plastic model hawk swoops across the room on a wire.",
+    "The headline number: when a bird that had already spotted the hawk was inside another pigeon's field of view, that second pigeon found the threat about two to five times faster than it otherwise would have. Around a third of all detections were triggered by a flockmate rather than by the bird's own search.",
+    "The control is what makes it evidence rather than correlation. Birds that looked at the blank screen did not help their neighbours find anything — so it is the direction of the gaze being read, not the fact of a head coming up. The team also ruled out the obvious alternative cues: neighbours raising their heads, walking, running, or flying off.",
+    "The mechanism has a nice economy to it. The pigeons work out which way a neighbour is looking using peripheral vision, so they never have to stop scanning and focus on each other. The information passes without either bird spending attention on the exchange, and with no alarm call at all.",
+    "Why it matters beyond pigeons: “many eyes” — the idea that a group is safer because more of it is looking — has been the standard explanation for flocking since the 1970s, and the gaze-following part of it had never been shown experimentally. This is the first time the transfer has been caught in the act and timed."
+   ]
+  }
+ ],
+ "research": [
+  {
+   "tag": "Industry · Google DeepMind",
+   "title": "Nobody knows which enzyme stamps more than 95% of the phosphate tags on proteins. AlphaFold Kinome ranks the right kinase inside the top 12 out of 372, where a wet-lab peptide screen gets you the top 33",
+   "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+   "subject": "AlphaFold Kinome ranks which kinase phosphorylates a given site — true kinase typically inside the top 12 of 372 human serine/threonine kinases, median rank 4 in fission yeast with zero yeast training examples, 150 million predictions published",
+   "subtitle": "Google DeepMind blog, 10 December 2026 · with EMBL's European Bioinformatics Institute and the Francis Crick Institute",
+   "bullets": [
+    "The gap first, because it is startling: for more than 95% of known protein phosphorylation sites across species, nobody knows which kinase does the phosphorylating. Peptide screening is slow and approximate, and kinome-wide screens skew to human and mouse, so for most organisms the signalling map barely exists.",
+    "What the model does differently from a sequence-motif method: built on AlphaFold 3, it models the kinase, the full-length target protein and the essential cofactors together in 3D, then ranks candidate kinases per site with confidence scores. The context the protein sits in is part of the prediction rather than stripped out of it.",
+    "The accuracy claim in the form that matters to a bench scientist. Tested on unseen human sites against all 372 active human serine/threonine kinases, the true kinase typically lands in the top 12. A wet-lab peptide screen typically puts it in the top 33. That is a shortlist cut by nearly two-thirds — the unit of improvement is experiments you do not have to run.",
+    "There is a calibration layer, which is the part most releases skip. A “site trust score” sorts sites into five tiers; the top four hold roughly 80% of catalogued human sites, and in the Very High tier the true kinase has a median rank of 5. So the model tells you where to believe it.",
+    "The generalisation test is the strongest result here. Trained only on human and mouse data, with zero yeast examples, it was applied to fission yeast — which diverged from mammals more than a billion years ago — and put the true kinase at a median rank of 4 across 109 active yeast kinases.",
+    "And it was checked in a living cell, not only against a database. With Sir Paul Nurse's lab at the Crick, the team switched off Ark1, an essential cell-division kinase, in live fission yeast; the predicted targets lost their phosphate tags within minutes, and those targets turned out to sit in chromosome separation and nuclear RNA processing. Over 150 million predictions across six species — human, mouse, fruit fly, nematode worm, budding yeast and fission yeast — are free for non-commercial research in the AlphaFold Database."
+   ]
+  },
+  {
+   "tag": "Academia · ETH Zurich",
+   "title": "A coding agent went from 5% to 55% on an unfamiliar RISC-V accelerator, and the fix was not a bigger model or a fine-tune. It was writing down the runtime rules the vendor manual leaves out",
+   "url": "https://arxiv.org/abs/2612.16421",
+   "subject": "Execution-tested kernel primitives plus a 17-question hardware quiz lift correct-and-fast GEMM kernels on a RISC-V research accelerator from 5% to 55%, and cut token cost per passing kernel by up to 12.1x",
+   "subtitle": "arXiv:2612.16421, submitted 10 December 2026 · Yakup Koray Budanaz, Shriram Chandran, Alexandru Calotoiu, Torsten Hoefler (ETH Zurich) · 14 pages, cs.AR",
+   "bullets": [
+    "The problem is specific and familiar to anyone who has pointed an agent at unfamiliar hardware: coding agents write working kernels for mainstream GPUs and fall apart on emerging accelerators, because there is almost no public code for those targets and the vendor manuals omit the runtime contracts. Retraining per architecture does not scale, and different models already carry different amounts of target knowledge in their weights.",
+    "Two artefacts. The Hardware Awareness Benchmark is 17 questions, answered without executing anything, that measure how much a model already knows about a target before it writes a line. Alloy is a catalogue of execution-tested kernel primitives — primitives that have actually been run, not transcribed from a header file.",
+    "The headline result: for Kimi K3.1 on a RISC-V research accelerator, the share of GEMM and Dual-GEMM kernels that are both correct and at least 80% as fast as the best known implementation rises from 5% to 55% with Alloy. On two RISC-V many-PE accelerators the raw vendor manuals answer none of the execution-only contract questions.",
+    "The benchmark earns its place as a cheap predictor. Across 17 model-target pairs, unassisted HAB scores correlate with matrix-kernel pass rates at Spearman rho = 0.62, measured without ever running on the target. All four pairs scoring at least 95% pass 100% of unassisted GPU matrix tasks — so a seventeen-question quiz tells you in advance whether you need the documentation layer at all.",
+    "The delivery finding is the one to steal for ordinary agent work. Handing the catalogue over as an interactive lookup tool, rather than appending it to the manual, matches the appended version's speed while cutting weighted token cost per passing kernel by 4.9x against the appended catalogue and 12.1x against the vendor manuals. Same knowledge, order of magnitude cheaper, because the agent fetches what it needs instead of reading everything.",
+    "The conclusion generalises past hardware: documentation for agents should be organised as reusable, execution-tested primitives and delivered according to what the agent already knows. Which is an argument that your own CLAUDE.md is the wrong shape if it is a manual rather than a lookup."
+   ]
+  }
+ ],
+ "wild": [
+  {
+   "tag": "FMCG · US",
+   "headline": "An instant coffee brand's first beauty product is a box containing two jars of espresso and twenty-four under-eye masks, sold only through its own social-commerce storefront, one per customer",
+   "url": "https://www.prnewswire.com/news-releases/nescafe-introduces-its-first-ever-beauty-collaboration-with-grace--stella-the-limited-edition-gold-getter-collection-302962221.html",
+   "entities": [
+    "NESCAFÉ",
+    "grace & stella"
+   ],
+   "subject": "Gold Getter Collection: two jars of instant espresso bundled with a 24-pack of under-eye masks for $30, one per customer, sold only through a social-commerce storefront",
+   "subtitle": "PR Newswire, 9 December 2026 · NESCAFÉ × grace & stella, Gold Getter Collection · NESCAFÉ TikTok Shop",
+   "bullets": [
+    "The box: a 3.35 oz jar of NESCAFÉ Gold Espresso Vanilla, a 3.5 oz jar of Gold Espresso Intense, and a 24-pack of grace & stella Energizing Eye Masks. $30 with free shipping, exclusively through the NESCAFÉ TikTok Shop from 9 December, one per customer, while supplies last.",
+    "The logic is the one joke nobody in the release makes. The thing coffee is popularly believed to fix is the thing under-eye masks are sold to fix, and here they are in the same box, which quietly concedes that the coffee was not going to manage it alone.",
+    "The official rationale stays firmly on “morning ritual”. NESCAFÉ brand manager Kelly Farley: “Rich espresso paired with refreshing eye masks make for a luxe start to your day.” grace & stella's CMO Caroline Finn describes combining “café-quality espresso and our eye-conic Energizing Eye Masks into one elevated morning ritual”.",
+    "The release gives no number of sets — only “while supplies last”. Secondary coverage has reported a figure of 850 and a listing price of $39 a couple of days after launch; neither appears in the release, so neither is stated here as fact.",
+    "The distribution is the strategic bit rather than the stunt bit: a hundred-year-old Nestlé coffee brand putting a limited drop exclusively on TikTok Shop, with a one-per-customer cap, is a scarcity mechanic borrowed wholesale from skincare — which is, conveniently, the aisle it is trying to be seen in."
+   ]
+  },
+  {
+   "tag": "Restaurants · UK",
+   "headline": "A high-street Italian chain's festive side dish is Brussels sprouts glazed with Aperol and hot honey, served in a cocktail coupe with a dried orange slice and a pipette of extra glaze",
+   "url": "https://www.thecomet.net/news/national/uk-today/26775217.m-s-offers-chocolate-orange-sandwich-stores/",
+   "entities": [
+    "ASK Italian",
+    "Aperol"
+   ],
+   "subject": "ASK Italian's Christmas 2026 menu includes Aperol Sproutz — roasted Brussels sprouts in a homemade Aperol and hot honey glaze, served party-style in a cocktail coupe glass with a dried orange slice and a pipette of extra glaze",
+   "subtitle": "The Comet, December 2026 · ASK Italian Christmas menu 2026 · “Aperol Sproutz”",
+   "bullets": [
+    "The dish: golden roasted Brussels sprouts in a homemade Aperol and hot honey glaze, served “party-style” in a cocktail coupe glass, garnished with a dried orange slice, with a pipette of extra glaze on the side so you can add more at the table. No price published.",
+    "Read the construction rather than the flavour and it is an Aperol spritz with the drink removed: the glass, the orange, the colour and the bitterness are all present, and the only thing swapped out is the liquid. The sprout is the delivery vehicle, which is a sentence no vegetable has earned before.",
+    "The pipette is the part doing the actual work. It is not a flavour decision, it is a theatre decision — a dish that requires an action from the diner gets photographed, and a bowl of sprouts does not.",
+    "It sits on a menu that commits to the same register throughout: a 14-inch Turkey Festivo pizza served with a jug of gravy for dipping, a Festive Fondue Feast sharing board of cheese fondue, gravy, pigs in blankets and rosemary dough bites, a Pandoro Christmas tree dessert, and a Chocolate Mallow Martini with a blowtorched meringue rim.",
+    "The strategic point behind the silliness: Christmas is the one month a mid-market chain cannot win on its usual menu, because everybody's usual menu is suspended. The sprout is the cheapest thing on the plate and the only one anyone will mention."
+   ]
+  },
+  {
+   "tag": "Aviation · US",
+   "headline": "An airline pulled a passenger out of its own lounge, paid him 2,500 miles, and had him wear calibrated eye-tracking glasses while booking a fake flight — to work out where on the page its credit card advert should go",
+   "url": "https://www.thetravel.com/american-airlines-offers-one-off-48-perk-to-sit-through-dystopian-credit-card-test/",
+   "entities": [
+    "American Airlines",
+    "Citi"
+   ],
+   "subject": "American Airlines recruited an Admirals Club guest at Dallas-Fort Worth for an eye-tracking study on the placement of co-branded Citi credit card ads in its booking flow, paying 2,500 AAdvantage miles",
+   "subtitle": "TheTravel, 11 December 2026, by Jasmine Gillett · first surfaced by Gary Leff at View From The Wing · Admirals Club, Dallas-Fort Worth International Airport",
+   "bullets": [
+    "What happened: two American Airlines employees approached a traveller in the Admirals Club at Dallas-Fort Worth and invited him into a research exercise. He was taken to a conference room with two more employees, fitted with calibrated eye-tracking glasses, given a mouse, and walked through a simulated booking — destinations and dates supplied by the airline — covering booking pages, travel insurance offers and mileage multiplier options.",
+    "The fee was 2,500 AAdvantage miles, which at NerdWallet's November 2026 valuation of about 1.9 cents a mile is roughly $48. An airline paying for research in its own currency, at a rate it sets, is the detail that makes this funny rather than ordinary.",
+    "The stated purpose, per the participant: optimising the placement and presentation of the co-branded card advert. In one test version the ad sat directly above the confirmation button so the user had to scroll past it. He was also asked to rate different Citi ad designs, including some with palm trees on them.",
+    "The context is why anyone noticed. Gary Leff checked American's public booking site on 9 December using a guest account and found Citi card promotions on five separate screens, from search results through to payment — on the trip summary, he writes, the ad sat “immediately above ‘Continue as guest’, the button that takes you to passenger details”, and on the payment page “American pitched the card on the right while the left side reminded you to use one”.",
+    "What comes next, as reported: version tests on real customers in early January 2027, with the preferred version rolled out two or three weeks after. TheTravel says it contacted American for confirmation. One flyer's summary of the airline's sales culture, quoted in the piece, is “a timeshare presentation in the sky”."
+   ]
+  }
+ ],
+ "learn": {
+  "title": "Everybody quotes the same three numbers for why teams underperform — 93%, 85%, 49% — and they do not come from the rope-pulling experiment they are always attributed to. The real numbers are milder, and the better experiment came sixty years later",
+  "subject": "The Ringelmann effect: the famous 93/85/49 percentages come from an unlabelled summary table in Ringelmann's 1913 paper, not his rope-pulling experiment, which found 85.3 kg alone against 65.0 kg per person in sevens; Ingham et al. 1974 and Latané et al. 1979 established the motivational account",
+  "tags": [
+   "Human behaviour"
+  ],
+  "body": [
+   "You have met these numbers. Two people pulling a rope manage only 93% of what they would alone; three manage 85%; eight manage 49%. They turn up in management books, team-building slides and most explanations of why your group project went badly, always credited to Maximilien Ringelmann, a French agricultural engineer who collected data in the 1880s and published it in 1913. The trouble is that Ringelmann never said what task those percentages described. They sit in a table he introduced as summarising “a great number of findings”, with no job attached. A 1927 paper by Otto Moede attached rope-pulling to them, and everyone since has copied Moede.",
+   "The correction came from David Kravitz and Barbara Martin, who in 1986 tracked down the original article — lost for most of a century — and republished it. Ringelmann did run a real rope-pulling experiment, with 28 subjects, and the figures are more modest than the famous ones: a mean pull of 85.3 kg alone, 65.0 kg per person in groups of seven, and 61.4 kg per person in a group of fourteen. That is a per-person decline of roughly a quarter, not the halving the 49% implies. Ringelmann himself blamed coordination — people pulling slightly out of time with each other — rather than anybody slacking.",
+   "Which leaves the interesting question unanswered, and the experiment that answered it is lovely. In 1974 Ingham and colleagues blindfolded participants and surrounded them with five confederates who were instructed to hold the rope and pull nothing at all. There was now no coordination to lose, because there was nothing to coordinate with. People still eased off — to 90% of their solo effort when they believed one other person was pulling, and 85% when they believed two to six were. The drop was entirely in their heads. Latané and colleagues got the same shape in 1979 by having people shout into headphones filled with masking noise, coined the phrase “social loafing”, and found the effect larger: 82% of solo volume with one imagined partner, 74% with five. The practical moral has survived better than the numbers. The slackening tracks whether an individual contribution can be seen and checked — so the fix is not a better pep talk, it is giving each person a piece with their name on it."
+  ]
+ },
+ "ideas": {
+  "prompt": "Ten businesses worth starting the year you retire",
+  "items": [
+   {
+    "text": "A driving school for adults who have held a licence for twenty years and have been quietly terrified of the highway the entire time."
+   },
+   {
+    "text": "Four Dishes: a cooking course that teaches exactly four meals to people who have just started living alone, and then stops."
+   },
+   {
+    "text": "A paperwork desk for families after a death — one person who knows which office stamps what, and in what order.",
+    "why": "The strongest recurring wish in the Ask HN thread on ideas nobody will fund is software for exactly this; the version that would actually work is a person who has done it before."
+   },
+   {
+    "text": "A second-opinion stall at the weekly market: bring any quotation — plumber, carpenter, garage — and someone who spent thirty years in that trade tells you what it should cost.",
+    "why": "Adapted from Y Combinator's current “The $15-an-Hour Expert” request, with the AI taken out and the retired expert put back in."
+   },
+   {
+    "text": "A repair shop that fixes one thing only — sewing machines, or pressure cookers, or office chairs — and becomes the place for it."
+   },
+   {
+    "text": "The three o'clock run: a school pickup service staffed entirely by grandparents, for parents who cannot leave work at three."
+   },
+   {
+    "text": "Renting your garage out by the hour as a hobby room, with the tools already on the wall."
+   },
+   {
+    "text": "A seed and cutting library on your veranda. Borrow a cutting, bring one back next season."
+   },
+   {
+    "text": "A walking tour of your own neighbourhood, for the people who have lived in it for thirty years and have never been told what any of it is."
+   },
+   {
+    "text": "Looking after other people's plants and pets in the two weeks of the year when everybody travels at once."
+   }
+  ]
+ }
+}
