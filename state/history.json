@@ -13666,6 +13666,157 @@
         "thecomet.net",
         "thetravel.com"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "issue": 1,
+      "quote_text": [
+        "When action grows unprofitable, gather information; when information grows unprofitable, sleep."
+      ],
+      "quote_author": [
+        "Ursula K. Le Guin"
+      ],
+      "idea_text": [
+        "A ferry that is genuinely faster than the road at rush hour, priced like a bus, with a timetable you can learn by heart.",
+        "One swimmable stretch. Not the whole river — 300 metres, tested daily, with the result on a board at the gate.",
+        "Floating allotments: planting rafts leased by the square metre to anyone who turns up, with the water doing the watering.",
+        "A night market on the bank that only sells things cooked in front of you, so the river is somewhere you eat rather than somewhere you cross.",
+        "A rowing club attached to a government school, with the boats stored under the bridge.",
+        "Depth markers painted on every bridge pier, high enough to show the last three floods with the years on them.",
+        "Cold-water storage: barges moored in the deep channel, renting refrigerated space to the fish and flower markets that are already on the bank.",
+        "A fine for anyone who builds anything on the bank that turns its back to the water, which is most of what is already there.",
+        "An annual race the length of the city in anything that floats and was not bought as a boat.",
+        "Lights under the bridges rather than on them, so the thing lit at night is the water."
+      ],
+      "idea_prompt": [
+        "Ten things a city should do with its river"
+      ],
+      "tip_text": [
+        "If you have a `REVIEW.md`, stop guessing whether it helps and measure it: Claude Code 2.1.347 adds `/eval-builder` (beta on paid plans), which replays `/code-review` over your own past pull requests so you can see whether a rule change actually catches more real bugs. The same release also made the review's output sharper to read — findings about security or your `REVIEW.md` are now labelled, and the “Important” label is gone “because any finding with no label is important”.",
+        "Two breaking changes in the same release worth checking before they bite. `Bash(rm *)`-style allow rules no longer cover commands that `xargs` runs, so a pipeline you had approved will now stop and ask — or fail outright under `claude -p`. And if you set `CLAUDE_CONFIG_DIR`, your `~/.claude` instructions stop loading entirely; to keep them you have to add `@~/.claude/CLAUDE.md` to the new directory's `CLAUDE.md` yourself."
+      ],
+      "hn_id": [
+        "50889013",
+        "50888574",
+        "50895017",
+        "50894458",
+        "50899404"
+      ],
+      "link": [
+        "https://api-docs.deepseek.com/zh-cn/updates/",
+        "https://tadhglewis.dev/github-sponsors-not-paid/",
+        "https://openai.com/index/meet-skydive/",
+        "https://arm.jonpalmisc.com/?date=20261214",
+        "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+        "https://a2ztaxcorp.net/cbdt-notifies-income-tax-twelfth-amendment-rules-2026-prescribes-annual-reporting-requirements-for-foreign-companies-claiming-tax-exemption-and-specified-data-centres/",
+        "https://aistudio.google.com/docs/changelog",
+        "https://phys.org/news/2026-12-quantum-entanglement-free-electrons-photons.html",
+        "https://mumbrella.com.au/mingle-seasoning-stages-viral-chicken-run-in-melbourne-cbd-948274",
+        "https://retailtimes.co.uk/chick-n-dip-from-dominos-launches-the-ultimate-festive-sharer-tin-for-dip-lovers/",
+        "https://www.afaqs.com/news/ooh/zee-marathi-turns-the-sea-link-into-a-launch-stage-for-icchadhari-naagin-12911979",
+        "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
+        "https://arxiv.org/abs/2612.20022",
+        "https://blog.liquide.life/share-market-today-nifty-slips-to-25-900-sensex-falls-143-points-amid-weakness-in-energy-and-banking-stocks/",
+        "https://upstox.com/news/market-news/stocks/markets-wrap-dec-15-nifty-50-sensex-end-flat-despite-buying-cues-in-pharma-auto-stocks-after-us-india-interim-trade-deal/article-205078/",
+        "https://www.businesstoday.in/markets/stocks/story/bt-closing-bell-sensex-nifty-close-lower-infosys-powergrid-kotak-mahindra-bank-among-top-losers-573476-2026-12-15",
+        "https://english.metrovaartha.com/economy/market/rupee-rises-17-paise-to-settle-at-92-against-us-dollar",
+        "https://www.quantsapp.com/india-vix",
+        "https://www.indmoney.com/share-market-today/fii-dii-data"
+      ],
+      "subject": [
+        "CBDT's Form 173C and Form 173D put the specified-data-centre exemption on the record: the overseas customer names the facility and the reseller, the facility names the customer and the money",
+        "Gemini API silently reroutes gemini-2.5-pro calls to 3.8 Flash, whose price doubles on 1 January 2027",
+        "Free electron entangled with the photon it emitted, inside an electron microscope",
+        "Thirty people in chicken costumes rode a tram and ran a lap, for a chicken salt launch",
+        "Festive selection tin filled with eight dips instead of chocolates, sold for six days on its own site",
+        "Shape-shifting-serpent serial promoted by a three-hour projection on the Bandra-Worli Sea Link",
+        "Opus edited 0.04-0.39% of four models' weights to abolish refusal; the Fool's Gold flaw survived it",
+        "Wireless microphone gives open-ear earbuds lookahead on noise; 9.7 dB over predicting filters directly",
+        "Destination dispatch: lifts got faster by taking the buttons out of the car, an idea patented in 1961 that shipped in 1990"
+      ],
+      "brand": [
+        "Mingle Seasoning",
+        "One Step At A Time Running",
+        "Domino's",
+        "Millie Mackintosh",
+        "Zee Marathi",
+        "Mumbai's"
+      ],
+      "brand_mention": [
+        "Step At A Time Running",
+        "Tan",
+        "Melbourne's",
+        "Coles",
+        "Australian",
+        "Yarra",
+        "Katsu Curry",
+        "Buffalo Hot",
+        "Hot Honey",
+        "Mexicana Mayo",
+        "Garlic Aioli",
+        "Ghost Chilli",
+        "BBQ",
+        "Garlic",
+        "Herb",
+        "Domino's",
+        "Millie Mackintosh",
+        "TV",
+        "Christmas",
+        "I",
+        "Run",
+        "Bandra-Worli Sea Link",
+        "Icchadhari Naagin",
+        "Marathi",
+        "Sea Link",
+        "V.R Hema",
+        "Arabian Sea"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "A foreign company can now rent Indian data-centre capacity without that counting as a taxable presence in India — but from yesterday both it and the data centre have to file a form every year naming each other, and the company has to declare in writing that it owns none of the hardware"
+        ],
+        [
+          "trends",
+          "If your code still says `gemini-2.5-pro`, it has been answering as Gemini 3.8 Flash since 1 December and billing at 3.8 Flash's rates. Those rates double on 1 January"
+        ],
+        [
+          "trends",
+          "A free electron has been entangled with the photon it emitted, which nobody had managed before. It was done by sending the electron down both sides of a nanoprism at once and letting the side it took decide how the light came out"
+        ],
+        [
+          "wild",
+          "More than thirty people in full-body chicken costumes caught a tram to work and then ran a lap of the city's best-known running track, because the product being launched is chicken salt"
+        ],
+        [
+          "wild",
+          "A festive selection tin containing no chocolate at all: eight flavours of dip, a commemorative tin, its own website, and six days to buy one"
+        ],
+        [
+          "wild",
+          "A television channel projected a shape-shifting serpent onto one of Mumbai's best-known bridges for three hours on a Monday evening, and no channel in its language had advertised there before"
+        ],
+        [
+          "research",
+          "Claude Opus 5.5 was handed four models' weights and told to remove their refusals. It edited 0.04–0.39% of them and drove HarmBench refusal to 0% on all four — and on the defended two, up to 95.5% of the useful-looking answers were still quietly wrong"
+        ],
+        [
+          "research",
+          "Noise-cancelling earbuds cancel what they have already heard. Put a microphone across the room and they can cancel what has not arrived yet — worth 9.7 dB in simulation and 5.6 dB in a real room, on hardware with no microphone in your ear"
+        ],
+        [
+          "learn",
+          "The fastest lifts in the world have no buttons inside them. The biggest improvement in lift travel in fifty years came not from stronger motors but from asking people where they were going before they got in — an idea patented in 1961 that had to wait for the microprocessor, and whose patent expired thirteen years before anyone shipped it"
+        ]
+      ],
+      "editorial_domains": [
+        "a2ztaxcorp.net",
+        "afaqs.com",
+        "aistudio.google.com",
+        "mumbrella.com.au",
+        "phys.org",
+        "retailtimes.co.uk"
+      ]
     }
   ]
 }

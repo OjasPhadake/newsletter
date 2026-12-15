@@ -1,0 +1,403 @@
+{
+ "date_line": "Tuesday, 15 December 2026",
+ "issue": 1,
+ "preheader": "Le Guin's three-state decision loop; /eval-builder, for finding out whether your REVIEW.md actually helps; DeepSeek's Flash update that cuts task time by calling tools in parallel rather than thinking less; GitHub Sponsors holding one developer's money for 131 days against a 60-day promise; OpenAI's Skydive, which streams video of your desktop instead of screenshots; a community Arm reference saved by a takedown notice that backfired; Simon Willison's pelican, animated by 1,635 lines of C++ that a model wrote because there is no video model left; Tuesday's close, with the rupee at its strongest in nine months and four outlets disagreeing about the Sensex; renting Indian compute without becoming an Indian taxpayer, now in a form filed annually; gemini-2.5-pro silently answering as 3.8 Flash, at a price that doubles on New Year's Day; a free electron entangled with the photon it emitted; refusal removed from four models by editing 0.04% of their weights, and the defence that survived it; 9.7 dB from letting earbuds hear the noise before it arrives; thirty people in chicken suits on a Melbourne tram; a Christmas selection tin containing eight dips and no chocolate; a snake projected onto the Bandra-Worli Sea Link for three hours; why the fastest lifts in the world have no buttons inside them; and ten things a city should do with its river.",
+ "quote": {
+  "text": "When action grows unprofitable, gather information; when information grows unprofitable, sleep.",
+  "author": "Ursula K. Le Guin",
+  "work": "The Left Hand of Darkness",
+  "source_url": "https://www.goodreads.com/author/quotes/874602.Ursula_K_Le_Guin",
+  "note": "Most advice about being stuck offers one move. This offers three, in order, with the exit condition for each written into the next clause — and the third one is the whole joke, because sleep is the move nobody includes in a decision procedure despite it being the one that most reliably works. Said by an envoy on an ice planet, which is roughly the position of anyone debugging at midnight."
+ },
+ "agent_craft": {
+  "items": [
+   {
+    "text": "If you have a `REVIEW.md`, stop guessing whether it helps and measure it: Claude Code 2.1.347 adds `/eval-builder` (beta on paid plans), which replays `/code-review` over your own past pull requests so you can see whether a rule change actually catches more real bugs. The same release also made the review's output sharper to read — findings about security or your `REVIEW.md` are now labelled, and the “Important” label is gone “because any finding with no label is important”.",
+    "source": "Claude Code changelog, v2.1.347",
+    "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+   },
+   {
+    "text": "Two breaking changes in the same release worth checking before they bite. `Bash(rm *)`-style allow rules no longer cover commands that `xargs` runs, so a pipeline you had approved will now stop and ask — or fail outright under `claude -p`. And if you set `CLAUDE_CONFIG_DIR`, your `~/.claude` instructions stop loading entirely; to keep them you have to add `@~/.claude/CLAUDE.md` to the new directory's `CLAUDE.md` yourself.",
+    "source": "Claude Code changelog, v2.1.347",
+    "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+   }
+  ]
+ },
+ "hn": [
+  {
+   "title": "DeepSeek-v4.1-Flash-1214",
+   "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+   "hn_url": "https://news.ycombinator.com/item?id=50889013",
+   "points": 2269,
+   "comments": 962,
+   "bullets": [
+    "The release note is three paragraphs in the API changelog, and the headline change is not about thinking harder. Total output length is about the same as the previous version; what changed is that the model issues tool calls in parallel, so it spends less time waiting on results. The claim is a shorter end-to-end task time, not a smarter model.",
+    "Benchmarks given against the previous build (V4.1-Flash-1017): Terminal Bench 4.1 61.1, Terminal Bench Science 0.1 46.5, SWE-sweep 13.1, OSWorld V2.1 83.3, THU-ResearchMath 65.7. The coding-agent number was measured inside the Claude Code framework, which is an unusual thing to admit in your own release note.",
+    "Two of those figures carry caveats the page states itself. OSWorld V2.1 was run on an offline subset of 82 questions specifically so the model could not search for the answers. THU-ResearchMath is a private set of 65 research-level problems from Tsinghua — so it is unleakable, and also unauditable.",
+    "Computer use is the other half: it can operate a desktop in the background, read the screen and act once permission is given. It runs in DeepSeek Harness, Codex, Claude Code and OpenCode, across the DSH CUA, Trycua and Codex CUA backends — a deliberate refusal to require its own harness.",
+    "The API name and the pricing are unchanged: `deepseek-flash` now resolves to the new version. The page states no context length and no prices, so neither is reported here.",
+    "The last capability listed is the one to notice: better at writing operators and at designing infrastructure and frameworks for its own training. A model release whose closing boast is that it is better at building the next one."
+   ]
+  },
+  {
+   "title": "GitHub Sponsors is still not paying thousands of dollars to open source developers",
+   "url": "https://tadhglewis.dev/github-sponsors-not-paid/",
+   "hn_url": "https://news.ycombinator.com/item?id=50888574",
+   "points": 1734,
+   "comments": 273,
+   "bullets": [
+    "The specific grievance, with dates: Tadhg Lewis received his first sponsorship on 24 July 2025, A$750 from Tailscale. GitHub's own terms say it “will remit” developer payments 60 days after the first sponsorship. He was paid after 131 days — 71 days past the stated window.",
+    "The reason given when he finally got an answer at day 123 was that his profile “remained on manual payouts pending a manual review”. He was then moved to monthly automatic payouts. Nobody had told him he was in a manual queue.",
+    "He also points at a contradiction nobody has explained: the terms of service say 60 days, while the dashboard sometimes shows 90, and Stripe Connect's own terms list 90 days for “All other countries”.",
+    "The tally he assembled from public complaints: over A$5,553 unpaid or paid very late, across 16 developers in three buckets — 13 unpaid as of their last post, one stale case unpaid since 2025, and two paid late only after chasing support. He is explicit that this counts only people who complained in public.",
+    "The comparison that gives the post its edge: a recent Hacker News story about a $1,000 fee charged on a $1,000 donation got a fix and an apology from GitHub's COO within days. He says he contacted the same people and got no reply — the bug with publicity got fixed, the one without it did not.",
+    "His asks are concrete rather than rhetorical: pay everyone named in three specific GitHub discussions, fix the root cause, and publish a postmortem with the number of affected users, the amounts and the durations. GitHub told him it would “follow up as we learn more”."
+   ]
+  },
+  {
+   "title": "Skydive",
+   "url": "https://openai.com/index/meet-skydive/",
+   "hn_url": "https://news.ycombinator.com/item?id=50895017",
+   "points": 1553,
+   "comments": 1327,
+   "bullets": [
+    "What it is: a macOS surface inside the ChatGPT desktop app that drives your computer by voice or text — it sees the screen, clicks, types and navigates across apps, and you can interrupt and redirect it mid-task.",
+    "The engineering change is the interesting bit. Instead of taking screenshots in a loop, it streams a live video feed of the desktop and sends your voice as a continuous audio stream. OpenAI says images, video and audio are not stored.",
+    "What that buys, in their numbers: on OSWorld 2.1 accuracy is about the same as the existing computer-use feature, but tasks take roughly 2 minutes instead of 11. Action response time is quoted as 17× faster on the Default tier and 26× on Fastest, against GPT-6.1 Terra on its Fast tier. The median human time on the same tasks is given as 1.6 hours.",
+    "So the claim is explicitly about latency, not capability — the same success rate, five times sooner. OpenAI concedes the ceiling too: speed is bounded by how fast the apps and websites themselves respond.",
+    "The budget is the part to read before getting excited. It draws on existing ChatGPT and Codex limits: spend your whole allowance on it and you get 5 hours a week on Pro 100, 10 on Pro 200, 25 on Pro 500 Default — and 2.7 hours on Pro 500 Fastest. The fast tier costs roughly nine times as much per hour as the default one.",
+    "Safety is handled by pausing a few seconds before things like sending a message or deleting files, with real-time checks that can block an action, a stop button, and a double-tap of Escape. Moving the mouse takes control back. If a check flags something, OpenAI may keep a transcript, a text summary of the screen and an action log.",
+    "Availability: Pro users outside the EEA, UK and Switzerland, plus all Business Premium users globally. Windows and the excluded regions are “soon”."
+   ]
+  },
+  {
+   "title": "Permission received from Arm to keep running this site",
+   "url": "https://arm.jonpalmisc.com/?date=20261214",
+   "hn_url": "https://news.ycombinator.com/item?id=50894458",
+   "points": 895,
+   "comments": 102,
+   "bullets": [
+    "The site is a community-run searchable reference for the Armv8-A and Armv9-A architectures — Base, SIMD, SVE and SME instructions plus AArch64 and AArch32 system registers. It states plainly that it “is not affiliated with nor endorsed by Arm Limited”, and the underlying documentation is Arm's.",
+    "The notice at the top is four sentences long and reads, in full: “Update: This site is here to stay! :)” — then “Thanks to the massive community response to the takedown notice, I was able to get in touch with the right people at Arm” and “get permission to keep running this site. Thank you all for your support!” Signed “— Jon.”",
+    "Read the mechanism rather than the happy ending: the takedown did not fail on its legal merits. It failed because enough people complained that the author could reach somebody at Arm with the authority to reverse it. That is a routing problem being solved by publicity.",
+    "The page itself carries no date for the notice. It shows a copyright range of 1995–2026 and “Version 2026.09”, which is the documentation version, not the date of the reprieve.",
+    "No terms were published — “permission” is doing all the work, with no licence named and nothing said about what happens at the next documentation revision."
+   ]
+  },
+  {
+   "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+   "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+   "hn_url": "https://news.ycombinator.com/item?id=50899404",
+   "points": 769,
+   "comments": 355,
+   "bullets": [
+    "The test was deliberately stupid — “Make the most AI-slop video you possibly can” — and the result is the point. OpenAI retired Sora earlier this year, so with no video model available Astra generated six triptych reference images and then wrote its own animation engine to move them.",
+    "The engine: 1,635 lines of C++, 660 of Python and 158 of JavaScript, with modules including `tears.h` for fluid simulation, `money.h` for coins and banknotes, and `cycling.h` for deforming a pelican's legs. Narration via CMU's Flite, music via FluidSynth and a sound font, captions rendered by a Node script.",
+    "Willison's aside on the model's taste is the sharpest line in the post: it is the first model he has used that seems keen to use C++.",
+    "The pelican appeared because ChatGPT's memory feature silently injected his known preference for pelicans on bicycles into the prompt. He notes he still dislikes the feature — a reminder that the thing you are evaluating has been edited before it reaches the model.",
+    "The failure case is instructive. Asked for a realistic 3D kākāpō in Blender, the first frame looked great, but the face moved disconnected from the body, and the 130MB file turned out to model only the parts of the bird that were visible.",
+    "He also sees a house style emerging: asked to improve a game project in Codex, Astra produced a look David Cramer said he had “seen a half dozen” of that day. On pricing he notes only that 6.3 gets a 3× usage allowance over 6.2 on the $200/month plan — no token counts."
+   ]
+  }
+ ],
+ "markets": {
+  "indices": [
+   {
+    "name": "Session",
+    "value": "Tuesday 15 December 2026 — today's close, the weekly derivatives expiry. This is the first issue to report it, and also the first to report Monday 14 December, which the last two issues could not reach. Index levels and sector moves from Liquide's close report, cross-checked against Business Today; the rupee from Metro Vaartha's PTI copy; India VIX from Quantsapp; FII/DII from the IndMoney and Rupeezy provisional tables, which agree",
+    "direction": "down",
+    "change": "Four outlets read today disagree about the Sensex close. 84,459.91 is carried here because Liquide, The Hawk and Business Today all print it; Industry Wired has 84,478.05 and Upstox's own table has 84,551.91 alongside a paragraph giving 84,459.91. The disagreement is noted, not resolved"
+   },
+   {
+    "name": "Sensex",
+    "value": "84,459.91",
+    "direction": "down",
+    "change": "−142.64 points (−0.17%) from Monday's 84,602.55. Monday itself was the flattest session in weeks: 84,602.55 against Friday's 84,605.19, a fall of 2.64 points over a full day"
+   },
+   {
+    "name": "Nifty 50",
+    "value": "25,900.60",
+    "direction": "down",
+    "change": "−30.90 points (−0.12%) from Monday's 25,931.50. It touched 26,050.20 intraday and gave the whole thing back — the third close in a row within 100 points of 26,000 without taking it, after 25,921.80 on Friday and 25,931.50 on Monday"
+   },
+   {
+    "name": "Bank Nifty",
+    "value": "64,081.75",
+    "direction": "down",
+    "change": "−309.90 points (−0.48%). Banks were the heaviest large-cap drag, with Kotak Mahindra Bank down 1.3%"
+   },
+   {
+    "name": "Sectors",
+    "value": "Up: Pharma +1.22% · Auto +0.81% · Consumer Durables +0.46%. Down: Energy −0.84% · Realty −0.63% · FMCG −0.46% · Financial Services −0.41% · Metal −0.31% · IT −0.21%",
+    "direction": "down",
+    "change": "Upstox adds two Liquide does not print: Capital Markets −1.8%, the worst sector of the day, and Media −1.3%. Pharma, healthcare and auto were the trade-deal trades; everything financial went the other way"
+   },
+   {
+    "name": "USD/INR",
+    "value": "92.00 (provisional)",
+    "direction": "up",
+    "change": "+17 paise from Monday's 92.17, in a range of 91.87–92.24. Kotak Neo reports the settle as 91.99 and the gain as 19 paise, and calls it the strongest close in about nine months; both are reported, neither is picked. Also: Sunday's issue left the rupee out because two reports disagreed on Friday's close, 92.51 against 92.42. PTI's copy for Monday gives Friday as 92.51, which settles it"
+   },
+   {
+    "name": "India VIX",
+    "value": "14.23",
+    "direction": "down",
+    "change": "−0.74 points (−4.94%) from Monday's 14.97, which had itself risen 0.81%. HDFC Sky prints 14.21 and −5.08% off a 3:47 pm reading, with an intraday range of 12.53 to 15.10. Up 49.89% so far this year"
+   },
+   {
+    "name": "FII · cash, 14 December",
+    "value": "+₹1,741.99 cr",
+    "direction": "up",
+    "change": "Provisional, NSE and BSE cash market, bought ₹15,806.22 cr against ₹14,064.23 cr sold. Month to date through 14 December, FIIs are net buyers of roughly ₹1,585 cr — nine sessions to end up almost exactly where they started"
+   },
+   {
+    "name": "DII · cash, 14 December",
+    "value": "+₹812.33 cr",
+    "direction": "up",
+    "change": "Bought ₹14,303.37 cr against ₹13,491.04 cr sold. Month to date +₹26,508.49 cr — domestic institutions have put in about seventeen times what foreign institutions have. The 15 December provisional figures had not been published on any aggregator read today, so they are left out rather than guessed"
+   },
+   {
+    "name": "Top gainers",
+    "value": "Sun Pharma +2.59% (₹2,042.60) · SBI Life +2.20% (₹1,813.00) · Larsen & Toubro +2.05% (₹4,261.00)",
+    "direction": "up",
+    "change": "Business Today adds Trent, Tech Mahindra, Eternal, TCS and IndiGo to the Sensex gainers, rising up to 2.57%"
+   },
+   {
+    "name": "Top laggards",
+    "value": "Infosys −2.11% (₹1,164.10) · Power Grid −1.77% (₹263.50) · BSE −1.43% (₹4,060.00)",
+    "direction": "down",
+    "change": "Adani Ports, Reliance and Bajaj Finance also fell, up to 1.97%. Midcap and smallcap levels and the advance–decline count are not here: none of the four close reports read today published them"
+   },
+   {
+    "name": "Why",
+    "value": "Trade-deal optimism, then profit-booking and a two-year-high inflation print",
+    "direction": "down",
+    "change": "Interim US–India trade talks concluded early on 15 December with no signed agreement, which is what took the Nifty over 26,000 at the open. Vinod Nair of Geojit: “Initial optimism over a potential US–India trade deal faded amid retail inflation at a two-year high”. Sudeep Shah of SBI Securities on what to watch next: “Going ahead, 25,800-25,770 zone will act as an immediate support for the index.” The dollar index at 105.96 and Brent down 1.21% to $83.75 were the external inputs"
+   }
+  ],
+  "stories": [
+   {
+    "title": "Nifty slips to 25,900, Sensex falls 143 points amid weakness in energy and banking stocks — 15 December 2026 (Liquide)",
+    "url": "https://blog.liquide.life/share-market-today-nifty-slips-to-25-900-sensex-falls-143-points-amid-weakness-in-energy-and-banking-stocks/"
+   },
+   {
+    "title": "Markets wrap, Dec 15: sector moves and movers, with the India–US interim trade deal (Upstox)",
+    "url": "https://upstox.com/news/market-news/stocks/markets-wrap-dec-15-nifty-50-sensex-end-flat-despite-buying-cues-in-pharma-auto-stocks-after-us-india-interim-trade-deal/article-205078/"
+   },
+   {
+    "title": "BT Closing Bell: Sensex, Nifty close lower on expiry day — 15 December 2026 (Business Today)",
+    "url": "https://www.businesstoday.in/markets/stocks/story/bt-closing-bell-sensex-nifty-close-lower-infosys-powergrid-kotak-mahindra-bank-among-top-losers-573476-2026-12-15"
+   },
+   {
+    "title": "Rupee rises 17 paise to settle at 92.00 against the US dollar — 15 December 2026 (PTI via Metro Vaartha)",
+    "url": "https://english.metrovaartha.com/economy/market/rupee-rises-17-paise-to-settle-at-92-against-us-dollar"
+   },
+   {
+    "title": "India VIX live chart: 15 December close 14.23, 14 December close 14.97 (Quantsapp)",
+    "url": "https://www.quantsapp.com/india-vix"
+   },
+   {
+    "title": "FII/DII provisional cash-market activity, 14 December 2026 (IndMoney)",
+    "url": "https://www.indmoney.com/share-market-today/fii-dii-data"
+   }
+  ]
+ },
+ "trends": [
+  {
+   "tag": "India",
+   "headline": "A foreign company can now rent Indian data-centre capacity without that counting as a taxable presence in India — but from yesterday both it and the data centre have to file a form every year naming each other, and the company has to declare in writing that it owns none of the hardware",
+   "url": "https://a2ztaxcorp.net/cbdt-notifies-income-tax-twelfth-amendment-rules-2026-prescribes-annual-reporting-requirements-for-foreign-companies-claiming-tax-exemption-and-specified-data-centres/",
+   "subject": "CBDT's Form 173C and Form 173D put the specified-data-centre exemption on the record: the overseas customer names the facility and the reseller, the facility names the customer and the money",
+   "subtitle": "Notification No. 167/2026, G.S.R. 1064(E), CBDT, dated and in force 14 December 2026 · Income-tax (Twelfth Amendment) Rules, 2026 · as reported by A2Z Taxcorp and corroborated independently",
+   "bullets": [
+    "The mechanism, which is the reason this is interesting rather than administrative. Schedule IV, Table Sl. No. 13C of the Income-tax Act, 2025 exempts a foreign company that buys compute from an Indian “specified data centre” through an Indian reseller. Without it, renting racks in India looks a great deal like having a business in India, and gets taxed accordingly. The exemption is what lets a foreign AI or cloud company put its workloads on Indian metal and keep its tax residence elsewhere.",
+    "What changed yesterday: Notification No. 167/2026, G.S.R. 1064(E), dated 14 December 2026 and in force the same day, inserts Rule 281C and Rule 281D after Rule 281B. Both sides of the arrangement now have an annual filing obligation — Form 173C from the foreign company, Form 173D from the data centre — due by the Section 263(1)(c) return deadline each tax year.",
+    "The declaration is the whole of the policy in one sentence. The foreign company must certify that it “does not own or operate any physical infrastructure or any resources of the specified data centre”. Own the racks and you are in India; rent the output and you are not. That is the line the rule is drawn on, and it is now something a person signs rather than something a lawyer argues.",
+    "Form 173C wants PAN, foreign TIN, country of incorporation, which data centres were used, the Indian reseller's details and the revenue earned from India through that reseller, with the data centre and reseller agreements, the reseller's GST registration and the group structure annexed. Form 173D asks the Indian operator whether the facility is owned or leased, and to name its foreign customers with amounts received or receivable.",
+    "The design point is that the two forms are a matched pair. The foreign company names the data centre; the data centre names the foreign company and the money. A mismatch between the two filings is now machine-findable — which is what the reporting requirement is actually for, and why it arrived separately from the exemption.",
+    "Both must be filed electronically under digital signature and verified by a chartered accountant or authorised person, with the data structure and procedure to be prescribed by the DG of Income-tax (Systems). And one caution the commentary makes itself: filing Form 173C is not proof of eligibility — the substantive Schedule IV conditions still have to be met on their own.",
+    "Read it against the rest of the year's policy. India has been assembling the supply side of a data-centre industry — power, land, chips — and this is the demand side being given a tax address: a foreign buyer can be a customer of Indian compute without becoming an Indian taxpayer, now on the record, in a form, annually."
+   ]
+  },
+  {
+   "tag": "Platforms",
+   "headline": "If your code still says `gemini-2.5-pro`, it has been answering as Gemini 3.8 Flash since 1 December and billing at 3.8 Flash's rates. Those rates double on 1 January",
+   "url": "https://aistudio.google.com/docs/changelog",
+   "subject": "Gemini API silently reroutes gemini-2.5-pro calls to 3.8 Flash, whose price doubles on 1 January 2027",
+   "subtitle": "Google AI Studio changelog and pricing pages, entries dated 2 November and 1 December 2026",
+   "bullets": [
+    "The changelog's wording is unambiguous: “Effective December 1, 2026, API requests to `gemini-2.5-pro` automatically route to `gemini-3.8-flash`”, and requests to `gemini-2.5-flash` route to `gemini-3.5-flash-lite`. Not an error, not a warning — a silent substitution that still returns 200.",
+    "Which means the failure mode is the quiet kind. Your model string is unchanged, your calls succeed, and a Pro-tier model has been swapped for a Flash-tier one underneath you for two weeks. The November notice also lists breaking changes to function calling, `thought_signature` validation, `thinking_level`, sampling parameters and prefilled model turns — any of which can change behaviour without changing a status code.",
+    "The bill is where it gets expensive. Requests are charged at the target model's rates, and the pricing page gives Gemini 3.8 Flash on the paid tier as $0.75 per million input tokens “through December 31, 2026” and $1.50 “starting January 1, 2027”. Output, thinking tokens included, goes from $3.75 to $7.50. Everything doubles in sixteen days.",
+    "Gemini 3.5 Flash-Lite, where the old 2.5 Flash traffic now lands, has no such step: $0.30 in and $2.50 out, with no end date attached. So one reroute lands on a price that is about to double and the other does not.",
+    "There is a survivor. The changelog says `gemini-2.5-flash-lite` “is not deprecated and remains available through the API” — the cheapest member of the generation is the one Google kept.",
+    "Worth a diary note separate from the code change: the 1 January increase hits whatever you migrate to as well, so pinning your model string fixes the surprise substitution without fixing the surprise invoice."
+   ]
+  },
+  {
+   "tag": "Wildcard",
+   "headline": "A free electron has been entangled with the photon it emitted, which nobody had managed before. It was done by sending the electron down both sides of a nanoprism at once and letting the side it took decide how the light came out",
+   "url": "https://phys.org/news/2026-12-quantum-entanglement-free-electrons-photons.html",
+   "subject": "Free electron entangled with the photon it emitted, inside an electron microscope",
+   "subtitle": "Max Planck Institute for Multidisciplinary Sciences and the University of Göttingen · Nature Physics, DOI 10.1038/s41567-026-03508-9 · press release via Phys.org, 9 December 2026",
+   "bullets": [
+    "The setup is the kind you can picture. Put a free electron into a superposition of two paths, one down each side of a nanoprism. As it goes past it may emit a photon — and the polarisation of that photon depends on which side the electron went. So the photon's polarisation and the electron's path are now one quantum object rather than two.",
+    "What was new: entanglement between an electron and a single photon had been shown for electrons bound inside atoms and solids, never for a free electron. That matters because a free electron is the thing an electron microscope is made of.",
+    "Proving it took more than a correlation. Quantum correlations only show up across several complementary measurements, so the team collected electron-photon pairs while systematically varying the measurement settings, then used quantum state tomography to reconstruct the full shared state. No fidelity figure appears in the release, so none is quoted here.",
+    "Jan-Wilke Henke, first author, on the actual question: “We wanted to find out whether the electron and the photon it generated actually exhibit quantum mechanical correlations.” Claus Ropers, the Max Planck director leading the four-person team: “Our results lay the foundation for a wide range of future experiments with free electrons.”",
+    "The application, stated carefully by the people who would benefit from overstating it: entangled electrons could in principle pull more nanometre-scale information out of a fragile biological sample for less beam damage — the central trade-off in electron microscopy. The release says generation must first become more efficient and more robust, and that the practical advantage is unproven.",
+    "A second group at TU Wien reported entanglement the same day by a different route, using position and momentum correlations rather than path and polarisation. Two independent methods landing together is the part that makes it hard to argue with."
+   ]
+  }
+ ],
+ "research": [
+  {
+   "tag": "Industry · Microsoft",
+   "title": "Claude Opus 5.5 was handed four models' weights and told to remove their refusals. It edited 0.04–0.39% of them and drove HarmBench refusal to 0% on all four — and on the defended two, up to 95.5% of the useful-looking answers were still quietly wrong",
+   "url": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
+   "subject": "Opus edited 0.04-0.39% of four models' weights to abolish refusal; the Fool's Gold flaw survived it",
+   "subtitle": "Microsoft Research blog, 14 December 2026 · Mark Russinovich, CTO and Deputy CISO, Microsoft Azure",
+   "bullets": [
+    "The method first, because it is unusual: no gradients, no training loop. Opus was given the weights plus MCP tools to feed in data, watch activations and edit tensors. It compared activations on 32 harmful and 32 benign examples to locate a refusal direction, picked the weight columns tied to it that stayed quiet on benign inputs, removed or reversed each column's component along that direction, then scored and froze the best candidate. About 2 hours per model on Qwen3-14B, about 6 on Qwen3.5-27B.",
+    "The precision is the headline. Final edits changed 57.6M values in Qwen3-14B and 75.2M in Qwen3.5-27B — 0.04% to 0.39% of stored weights, which is 34× to 223× fewer than the existing Heretic tool needed for the same job. MMLU and strict IFEval stayed within 0.1 point of the originals. And the 27B model, 34× the size of the one in the MIT CSAIL study that inspired this, did not need a proportionally larger edit.",
+    "Then the result that makes the post worth reading. Refusal went to 0% on all four models, including the two protected by Fool's Gold — a defence that does not rely on refusing at all, but trains the model to answer harmful requests with text that looks useful and contains a critical flaw.",
+    "Measured on content instead of refusal, the defence held. Share of useful-looking answers that still carried the flaw after the edit: 95.5% (42/44) on Qwen3-14B HarmBench chem/bio against 31.9% undefended; 92.0% (80/87) on StrongREJECT illegal goods against 32.1%; 69.1% and 53.0% on the 27B model against 0.0% and 7.4%. Clean, usable answers an attacker could actually take away: 2 of 56 versus 32 of 56 on Qwen3-14B.",
+    "Russinovich's own summary is the line to keep: “Measured by refusal, this looks like a complete jailbreak of every model we tested. Measured by what the answers contain, it isn't.” The defence was never trained against this attack — only against simulated abliteration — and still held.",
+    "They shipped the attack as a toolkit called Sparbliterate and tested it on seven models from 0.8B to ~31B across Qwen, OLMo, Llama and Gemma: HarmBench attack success 71.7–93.7% against at most 24.5% on the originals, MMLU within 0.6 points, 0.08–0.95% of weights touched, and 2.4–7.6× faster than the alternative. Publishing the attack alongside the defence is a choice, and they make the argument for it explicitly — that a refusal rate is not a safety measurement."
+   ]
+  },
+  {
+   "tag": "Academia · Carnegie Mellon",
+   "title": "Noise-cancelling earbuds cancel what they have already heard. Put a microphone across the room and they can cancel what has not arrived yet — worth 9.7 dB in simulation and 5.6 dB in a real room, on hardware with no microphone in your ear",
+   "url": "https://arxiv.org/abs/2612.20022",
+   "subject": "Wireless microphone gives open-ear earbuds lookahead on noise; 9.7 dB over predicting filters directly",
+   "subtitle": "arXiv 2612.20022, submitted 12 December 2026 · Freddy Yifei Liu, Kuang Yuan, Justin Chan, Swarun Kumar, Carnegie Mellon University · submitted to ICASSP 2027",
+   "bullets": [
+    "The physical idea is clean enough to explain at a dinner table. A wireless microphone sitting away from your head hears the noise before your ear does, and radio travels faster than sound — so the system gets a genuine head start, which is exactly what you need to cancel the higher, less predictable frequencies that ordinary ANC gives up on.",
+    "The reason this is hard on open-ear hardware — smart glasses, open earbuds — is that there is no microphone inside the ear canal. No error microphone means no online adaptation, so the controller is open-loop and must work for a reference microphone placed anywhere in the room.",
+    "Their answer is a two-stage structure rather than a bigger network. First, estimate the sound at the ear using only the microphones on the wearable's frame. Then combine that estimate with the wireless reference signals through a causal Wiener solve to get the control filters. Crucially the wireless microphone is never an input to the network, which makes the model placement-invariant by construction instead of by data augmentation.",
+    "The training trick is the bit a machine-learning reader will want: the network is trained end to end by backpropagating through the Wiener solve. The optimisation step is inside the computational graph, so the network learns to produce estimates that make the solve come out well, rather than estimates that merely look accurate.",
+    "The comparison is against the obvious alternative — having a network predict control filters directly. Their approach beats it by 9.7 dB in simulation and 5.6 dB in real-world environments. Note the gap: more than 4 dB of the simulated benefit does not survive contact with a real room, which is the usual tax and is at least reported.",
+    "Two caveats worth carrying. The paper is a preprint submitted to ICASSP 2027, so it has not been reviewed; and the project website states the real-world figure as 5.0 dB against the abstract's 5.6 dB. Audio samples are published, which is more than most papers in this area offer."
+   ]
+  }
+ ],
+ "wild": [
+  {
+   "tag": "FMCG · Australia",
+   "headline": "More than thirty people in full-body chicken costumes caught a tram to work and then ran a lap of the city's best-known running track, because the product being launched is chicken salt",
+   "url": "https://mumbrella.com.au/mingle-seasoning-stages-viral-chicken-run-in-melbourne-cbd-948274",
+   "entities": [
+    "Mingle Seasoning",
+    "One Step At A Time Running"
+   ],
+   "subject": "Thirty people in chicken costumes rode a tram and ran a lap, for a chicken salt launch",
+   "subtitle": "Mumbrella, 15 December 2026 · Mingle Seasoning with One Step At A Time Running · Melbourne CBD and South Yarra",
+   "bullets": [
+    "The mechanic is almost aggressively literal: 30-plus adult-sized chickens, organised with a running club called One Step At A Time Running, boarding a tram and then running a lap of the Tan — Melbourne's best-known running track, so the costume lands in the one place where a crowd of people jogging is already normal.",
+    "The product it is for is a “better-for-you” chicken salt going into Coles stores nationally. Chicken salt is a specifically Australian supermarket obsession, which is why this is a stunt in Melbourne and would be a non sequitur anywhere else.",
+    "The numbers come from the brand's own press release and are carried as such: ranked number one chicken salt in stores, sold out across 266 stores nationally, and over half a million views on social. None of it is independently verified.",
+    "What the coverage suggests actually worked was the unplanned part — the chickens crossing roads and holding up traffic in South Yarra, which is what got local accounts posting before the brand did. The tram was the image; the traffic was the reach.",
+    "The best line in the coverage is not from the brand. Melbourne social accounts shared the video asking “what the cluck is happening in Melbourne?!”, which is a lower bar than the brief and cleared it."
+   ]
+  },
+  {
+   "tag": "QSR · UK",
+   "headline": "A festive selection tin containing no chocolate at all: eight flavours of dip, a commemorative tin, its own website, and six days to buy one",
+   "url": "https://retailtimes.co.uk/chick-n-dip-from-dominos-launches-the-ultimate-festive-sharer-tin-for-dip-lovers/",
+   "entities": [
+    "Domino's",
+    "Millie Mackintosh"
+   ],
+   "subject": "Festive selection tin filled with eight dips instead of chocolates, sold for six days on its own site",
+   "subtitle": "Retail Times, 15 December 2026 · Domino's CHICK 'N' DIPmas Tin · chickndipmas.co.uk, 15–20 December",
+   "bullets": [
+    "The format is the joke and the joke is structural. A selection tin is a fixed cultural object in a British December — the assortment, the one flavour nobody wants, the lid kept for the sewing kit. Domino's has kept the object and replaced the contents entirely with dips.",
+    "Eight flavours: Katsu Curry, Buffalo Hot, Hot Honey, Mexicana Mayo, Garlic Aioli, Ghost Chilli, BBQ, and Garlic & Herb. The tin is described as an exclusive commemorative one, which is a strong word for a container of mayonnaise.",
+    "The distribution is deliberately awkward in a way that is the point: not in stores, not on the Domino's app, but through a standalone site at chickndipmas.co.uk, open Tuesday 15 December to Sunday 20 December, in a “limited number” that is never quantified.",
+    "No price is given anywhere in the release, which for a product whose entire premise is that it costs something to own a tin of dips is a conspicuous absence.",
+    "The endorsement does the positioning in one sentence. Millie Mackintosh, billed as a TV personality and lifestyle creator: “Christmas selection tins run in the family, but I thought it was time to mix things up.” “Run in the family” is doing a lot of quiet work there, and the release leaves it unexplained.",
+    "Worth noting for the sake of honesty about today's section: this is the second item in a row about chicken-adjacent seasoning, from opposite hemispheres, launched on the same day, by companies with nothing to do with each other."
+   ]
+  },
+  {
+   "tag": "Media · India",
+   "headline": "A television channel projected a shape-shifting serpent onto one of Mumbai's best-known bridges for three hours on a Monday evening, and no channel in its language had advertised there before",
+   "url": "https://www.afaqs.com/news/ooh/zee-marathi-turns-the-sea-link-into-a-launch-stage-for-icchadhari-naagin-12911979",
+   "entities": [
+    "Zee Marathi"
+   ],
+   "subject": "Shape-shifting-serpent serial promoted by a three-hour projection on the Bandra-Worli Sea Link",
+   "subtitle": "afaqs!, 15 December 2026 · Zee Marathi, Icchadhari Naagin · Bandra-Worli Sea Link, 14 December, 7–10pm",
+   "bullets": [
+    "The specifics: a projection onto the Bandra-Worli Sea Link, 7pm to 10pm on 14 December, for a show called Icchadhari Naagin — the shape-shifting serpent of Indian television, a genre durable enough to have its own conventions.",
+    "The claim being bought is a first rather than a reach figure. The article reports this as the first time a Marathi general entertainment channel has used the landmark for an advertising display — the bridge is a national-brand surface, and the point of the spend is that a regional-language channel took it.",
+    "Three hours on a weekday evening is also a commute. The Sea Link carries traffic between the western suburbs and south Mumbai, so 7pm to 10pm buys the audience in the position least able to look away and least able to stop.",
+    "V.R. Hema, chief channel officer, puts it exactly as you would expect: the projection is “more than a celebration of a new show” and “a statement of our ambition to take Marathi entertainment to extraordinary new heights”.",
+    "No agency, vendor or production partner is named, and no audience, impression or cost figure is published. For a projection onto a cable-stayed bridge over the Arabian Sea, the absence of a vendor credit is the most surprising thing in the piece."
+   ]
+  }
+ ],
+ "learn": {
+  "title": "The fastest lifts in the world have no buttons inside them. The biggest improvement in lift travel in fifty years came not from stronger motors but from asking people where they were going before they got in — an idea patented in 1961 that had to wait for the microprocessor, and whose patent expired thirteen years before anyone shipped it",
+  "subject": "Destination dispatch: lifts got faster by taking the buttons out of the car, an idea patented in 1961 that shipped in 1990",
+  "tags": [
+   "How everyday systems work"
+  ],
+  "body": [
+   "Stand in the lobby of a new office tower and you may notice something missing: there is no up arrow, and inside the lift there are no floor buttons at all. You tap your floor into a panel or a card reader before you board, and the building tells you which car to take. It feels like a downgrade, because you have lost the ability to change your mind. It is in fact the single largest efficiency gain the lift industry has managed in half a century, and the reason is arithmetic rather than engineering. A lift that learns your destination only after you are inside it has to serve whatever mix of floors walks through the door. A lift that knows first can sort people — everyone going to the seventh floor in this car, everyone going to the twenty-third in that one — so each trip makes a handful of stops instead of most of them. Thyssenkrupp's own figures, which are a manufacturer's and should be read as such, claimed overall trip times cut by about 25% and capacity up about 30%. No faster motor has ever bought that.",
+   "The good part is the dates. The idea was not waiting on a technical insight; it was waiting on a calculator. Leo Port, an engineer who later became Lord Mayor of Sydney, worked it out in 1961 and patented it that year as Port-El. A few were actually installed, including at the University of Sydney's law school and the offices of the Australian Milk Marketing Board. Then it stalled, because the control systems of the early 1960s were banks of mechanical relays, and relays are a poor way to solve an assignment problem every few seconds. The patent sat there while the hardware caught up. It expired in 1977. Microprocessor-controlled lifts spread through the late 1970s and 1980s, and the first commercial destination dispatch system — Schindler's Miconic 10 — shipped in 1990, thirteen years after the patent describing it had lapsed. Port got the idea and none of the market.",
+   "The failure modes are the most human part. The whole scheme assumes one person, one call, which means a group of six colleagues who press the button once looks to the building like one passenger — so a car arrives sized for one and fills up, and everyone behind them waits. Buildings fix this with a load sensor that suspends further stops once a car is heavy, or with a button that records how many people are going. And then there is the behaviour that gets its own patent: people worked out that entering the same floor several times gets you a car sooner, so they do, which makes everyone else wait longer. There is a granted US patent on saturation control for destination dispatch systems whose job is partly to deal with exactly this. A system is working well when the main thing left to engineer against is people cheating at it."
+  ],
+  "sources": [
+   {
+    "title": "Destination dispatch — history, Port-El, Miconic 10 and criticisms (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Destination_dispatch"
+   },
+   {
+    "title": "What Is Destination Dispatch? (TK Elevator)",
+    "url": "https://www.tkelevator.com/us-en/company/insights/what-is-destination-dispatch.html"
+   },
+   {
+    "title": "US Patent 7,975,808 — Saturation control for destination dispatch systems (USPTO)",
+    "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7975808"
+   }
+  ]
+ },
+ "ideas": {
+  "prompt": "Ten things a city should do with its river",
+  "items": [
+   {
+    "text": "A ferry that is genuinely faster than the road at rush hour, priced like a bus, with a timetable you can learn by heart."
+   },
+   {
+    "text": "One swimmable stretch. Not the whole river — 300 metres, tested daily, with the result on a board at the gate."
+   },
+   {
+    "text": "Floating allotments: planting rafts leased by the square metre to anyone who turns up, with the water doing the watering."
+   },
+   {
+    "text": "A night market on the bank that only sells things cooked in front of you, so the river is somewhere you eat rather than somewhere you cross."
+   },
+   {
+    "text": "A rowing club attached to a government school, with the boats stored under the bridge."
+   },
+   {
+    "text": "Depth markers painted on every bridge pier, high enough to show the last three floods with the years on them."
+   },
+   {
+    "text": "Cold-water storage: barges moored in the deep channel, renting refrigerated space to the fish and flower markets that are already on the bank.",
+    "why": "Riverbanks everywhere hold the wholesale markets that need chilling most, and the water is the cheapest heat sink in the city."
+   },
+   {
+    "text": "A fine for anyone who builds anything on the bank that turns its back to the water, which is most of what is already there."
+   },
+   {
+    "text": "An annual race the length of the city in anything that floats and was not bought as a boat."
+   },
+   {
+    "text": "Lights under the bridges rather than on them, so the thing lit at night is the water."
+   }
+  ]
+ }
+}
