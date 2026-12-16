@@ -1,0 +1,335 @@
+{
+ "date_line": "Wednesday, 16 December 2026",
+ "issue": 1,
+ "preheader": "Calvino on where a lie actually lives; an audit prompt for the interfaces your agent designs; an iOS sandbox escape published after a five-month silence; openpilot 1.0, ten years and 420 million miles in; a petition against identity checks for downloading model weights; an Ask HN thread about AI anxiety that argues with itself; TV firmware that recognised a reviewer's test pattern by name; Tuesday's close, with the rupee's final print settled at 91.99; the day India abolished the almost-branch; npm expiring every bypass-2FA publishing token on 28 February; tardigrades that keep four-fifths of their protein factories switched off on purpose; what happens when you give agents rules, quotas and money, and which one works; why a confusion matrix cannot tell you whether a judge will be gamed; a jumbotron gift hint delivered to the recipient by the shop; a candle that smells of a stick of butter; hot chocolate under whipped cream piped as spaghetti; why a swimming pool only smells of chlorine when something is wrong with it; and ten things that should be repairable but aren't.",
+ "quote": {
+  "text": "Falsehood is never in words; it is in things.",
+  "author": "Italo Calvino",
+  "work": "Invisible Cities",
+  "source_url": "https://www.goodreads.com/author/quotes/155517.Italo_Calvino",
+  "note": "The usual assumption is that the lie happens at the point of description — someone chose the wrong word. Calvino puts it one step earlier: the thing itself was already arranged to be misread, and the honest sentence describing it carries the lie along intact. Anyone who has written a technically accurate line about a metric that was gamed before it reached them knows the feeling."
+ },
+ "agent_craft": {
+  "items": [
+   {
+    "text": "Keep a list of the tells your model leaves in a user interface, and make the model audit its own output against it. Taylor Finley collected the recurring ones — all-caps eyebrow subheadings, unnecessary “files are processed locally” privacy reassurances, decorative cards with coloured curved top borders, copy that makes every screen read like a startup landing page — in a Gist designed to be pasted into an agent so it runs an audit pass over the UI it just wrote. Simon Willison tried it on one of his own projects and it caught a pattern he had missed.",
+    "source": "Taylor Finley's Gist, via Simon Willison's weblog, 7 December 2026",
+    "url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/"
+   }
+  ]
+ },
+ "hn": [
+  {
+   "title": "Researcher releases iOS zero-day after no response from Apple",
+   "url": "https://github.com/lostfnm/hotd0g",
+   "hn_url": "https://news.ycombinator.com/item?id=50906571",
+   "points": 2164,
+   "comments": 1077,
+   "bullets": [
+    "“Hotd0g” is a sandbox escape for iOS 15.0 through 27.3 (RC), published as a write-up plus a proof-of-concept directory under GPL-3.0. The researcher says they reported it on 24/07/2026 and that the report sat for roughly five months, with a “Fall 2026” fix estimate removed from it along the way.",
+    "The primary bug is a missing authorisation check in siriactionsd, the Siri Shortcuts daemon — it runs as mobile, holds sandbox exceptions, and exposes com.apple.siri.VoiceShortcuts.xpc. One XPC method that resolves file bookmarks lacks the access check a near-identical gated method applies, and on that path the bookmark's integrity blob is not verified either.",
+    "That is chained with a path traversal in PhotosFileProvider, which escapes its own directory tree, and with LocalStorage's ability to resolve files by inode. The result is read and write access to /private/var/mobile/Containers, /private/var/mobile/Media and /private/var/mobile/Library and anything mobile-owned beneath them. Keychain, TCC and live Health data are explicitly out of reach.",
+    "No CVE is listed and no patched version is named. The researcher says they have not shared the exploit but believes at least two other people have it, and gives their reason for publishing plainly: a fear of losing bounty eligibility and credit to whoever reported it second."
+   ]
+  },
+  {
+   "title": "OpenPilot 1.0",
+   "url": "https://blog.comma.ai/openpilot1.0/",
+   "hn_url": "https://news.ycombinator.com/item?id=50909348",
+   "points": 853,
+   "comments": 308,
+   "bullets": [
+    "Ten years after the 0.1 alpha, comma.ai has shipped a 1.0 in which a single end-to-end model controls steering, throttle and brakes together for the first time. Steering went end-to-end in 2021 and acceleration followed in beta in 2022; 1.0 is the release where both arrive in one model.",
+    "The model was trained on roughly 10 million minutes of human driving, and the company's claim is that stopping at red lights and slowing into curves were not programmed — they fell out of the data. It reports state-of-the-art results on Nvidia's driving benchmark against open-source models including Nvidia's Alpamayo and Qwen-Drive.",
+    "The numbers it puts on the project: 335 supported cars across 26 brands including Toyota, Hyundai, Ford and Rivian, 420 million-plus miles driven, 102 releases, 972 contributors, 64,000 GitHub stars, and a comma four that it says installs in about five minutes.",
+    "Driver monitoring is the part that got stricter rather than looser: sleep detection now runs permanently, including when openpilot is not engaged. The framing is “Hands off. Eyes on.” The post discusses no regulatory approval or safety certification at all."
+   ]
+  },
+  {
+   "title": "We call upon Congress to protect open source and open-weight A.I.",
+   "url": "https://openintelligence.foundation/protect-open-models/",
+   "hn_url": "https://news.ycombinator.com/item?id=50913048",
+   "points": 781,
+   "comments": 269,
+   "bullets": [
+    "An open letter from the Open Intelligence Foundation, a San Francisco 501(c)(3), aimed squarely at the TRACE Act (H.R. 11301), which would require online platforms to collect identifying information from anyone who uploads or downloads designated foreign-origin AI models — and their derivatives.",
+    "The central legal claim is a First Amendment one about the receiving end rather than the publishing end: that making people identify themselves in order to download weights is a restriction on the right to receive information, and that running a model is computational expression.",
+    "Five asks: reject the TRACE Act in its current form and drop mandatory identity registration; protect computational expression, intellectual privacy and anonymous research; preserve the right to study, modify, distribute and run lawfully obtained models; prevent regulatory capture favouring large incumbents; and legislate proportionately against demonstrated risks.",
+    "It also names the Ban Artificial Superintelligence Act, the SAFE AI Act, the MONITOR Act, the RSI Safety Act, the Remote Access Security Act, semiconductor export restrictions and recent Commerce Department rules. The page carries a signatories section but publishes neither names nor a count."
+   ]
+  },
+  {
+   "title": "Ask HN: How do you deal with AI anxiety?",
+   "url": "https://news.ycombinator.com/item?id=50890747",
+   "hn_url": "https://news.ycombinator.com/item?id=50890747",
+   "points": 670,
+   "comments": 754,
+   "bullets": [
+    "The poster describes being stuck between two beliefs at once — that much of the hype is manufactured, and that large job losses are coming anyway — and says the combination has cost them their motivation: “an empty husk going to work” while seeing “the writing on the wall.”",
+    "The reassuring half of the thread runs on three arguments: societies have absorbed technological shifts before, most people do not actually want to build or maintain their own software any more than they want to fix their own plumbing, and a generated demo is a long way from a shipped product that earns money.",
+    "The sceptical half answers that this ignores distribution. Automation can remove paid work faster than new work appears, and the people absorbing that have no leverage; more than one commenter reaches for the turkey who has excellent historical evidence that the farmer is friendly.",
+    "Concrete advice is thinner than the argument. The suggestions that drew the most engagement were to work on the infrastructure that makes “just ask the AI” possible, to pick employers who use the tools to clear technical debt rather than to cut headcount, and to lean into work that needs a person in a room. Very few replies address the mental-health question the poster actually asked."
+   ]
+  },
+  {
+   "title": "Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]",
+   "url": "https://www.youtube.com/watch?v=1Lka-hNXP74",
+   "hn_url": "https://news.ycombinator.com/item?id=50912948",
+   "points": 645,
+   "comments": 145,
+   "bullets": [
+    "It started with someone at Rtings finding the string “RTINGS” inside the firmware of an LG television. Decompiling other manufacturers' firmware turned up references in Samsung, TCL and Hisense code as well.",
+    "The LG mechanism is the specific part: a pattern detector that matches a particular distribution of brightness levels in an image — the signature of Rtings' judder test — and adjusts frame timing to reduce judder once it fires. A separate white-balance adjustment triggered when the test window covered roughly 8% to 12% of the screen, bracketing the industry-standard 10% window.",
+    "TCL and Hisense showed better upscaling when fed Rtings' 480p test signal, and the improvement disappeared when the same content arrived as 4K from an Apple TV. Samsung's reference turned out to be a false alarm: its judder fix also works on ordinary 25fps content, which is what a real fix looks like.",
+    "LG says a December firmware update removes the Rtings-specific targeting from the judder function, while acknowledging that its SDR brightness and white balance functions still reference the site. Rtings has changed its test patterns, updated the affected reviews, and says it will keep some test parameters unpublished from now on."
+   ]
+  }
+ ],
+ "markets": {
+  "indices": [
+   {
+    "name": "Session",
+    "value": "Tuesday 15 December 2026 — the last completed session; Wednesday's trading had not begun when this was written. The same session the previous issue reached, so what follows is mostly the confirmed version of numbers that were still provisional yesterday",
+    "direction": "down",
+    "change": "Two of yesterday's open questions close here. The rupee's final print is 91.99, not the provisional 92.00. And the Sensex close of 84,459.91 now has HDFC Sky's close report behind it as well as Business Standard's"
+   },
+   {
+    "name": "Sensex",
+    "value": "84,459.91",
+    "direction": "down",
+    "change": "−142.64 points (−0.17%). The session opened the other way: the index was up nearly 300 points and the Nifty was briefly through 26,000 on news of the India–US interim trade agreement, before retail inflation and weak global markets took it back"
+   },
+   {
+    "name": "Nifty 50",
+    "value": "25,900.60",
+    "direction": "down",
+    "change": "−30.90 points (−0.12%)"
+   },
+   {
+    "name": "Sectors",
+    "value": "Up: Nifty Pharma +1.21% · Auto +0.81% · Consumer Durables +0.46%. Down: Oil & Gas −1.26% · Media −1.17% · Energy −0.85%",
+    "direction": "down",
+    "change": "HDFC Sky also reports Realty, Private Banks and FMCG each down more than 0.5% without printing the exact figures, so they are left unquantified here"
+   },
+   {
+    "name": "Breadth and volatility",
+    "value": "2,246 declines against 1,930 advances; India VIX −4.8%",
+    "direction": "down",
+    "change": "Broader-market indices finished close to flat. Falling volatility under a falling index is the shape of a day that gave something back rather than one that got frightened"
+   },
+   {
+    "name": "USD/INR",
+    "value": "91.99",
+    "direction": "up",
+    "change": "The rupee gained 19 paise from Monday's 92.18 — its strongest close in about nine months, and the strongest since March. Attributed to the substantial conclusion of the India–US interim trade talks, continued foreign buying of Indian equities and softer crude. It has since slipped: 92.10 intraday on Wednesday, which is a move and not a close"
+   },
+   {
+    "name": "FII / DII (provisional cash market)",
+    "value": "FIIs net buyers ₹1,068.20 crore · DIIs net sellers ₹2,475.95 crore",
+    "direction": "down",
+    "change": "FIIs bought ₹16,772.64 crore against ₹15,704.44 crore sold; DIIs bought ₹11,557.60 crore against ₹14,033.55 crore sold. Combined, ₹1,407.75 crore left the cash market. NSE, BSE and MSEI together; provisional, and final numbers usually differ slightly"
+   }
+  ],
+  "stories": [
+   {
+    "title": "Market close report, 15 December 2026 — HDFC Sky",
+    "url": "https://hdfcsky.com/news/market-close-report-today-december-15-2026-nifty-sensex-edge-lower-as-inflation-offsets-us-trade-deal-ai-rotation"
+   },
+   {
+    "title": "Rupee closes below 92 to the dollar as US trade deal lifts sentiment — Press Insider",
+    "url": "https://pressinsider.com/business/rupee-two-week-high-india-us-trade-deal/"
+   },
+   {
+    "title": "FII / DII provisional cash-market activity — M Capital",
+    "url": "https://mcapital.in/fii-dii"
+   }
+  ]
+ },
+ "trends": [
+  {
+   "tag": "India",
+   "headline": "Every extension counter, satellite office, part-shifted branch, ultra small branch and specialised branch in the Indian banking system becomes a full branch on 1 April 2027 — staffed by the bank's own employees. Seven sets of directions were amended on the same day to say so",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64201",
+   "subject": "Extension counters, satellite offices, part-shifted branches and ultra small branches must all become independent branches staffed by bank employees from 1 April 2027",
+   "subtitle": "Reserve Bank of India press release 2026-2027/1723, 15 December 2026 · Branch Authorisation Amendment Directions for seven categories of bank · drafted 6 April 2026, in force 1 April 2027",
+   "bullets": [
+    "The RBI amended its Branch Authorisation Directions for all seven categories of bank at once — commercial, small finance, payments, local area, regional rural, urban co-operative and rural co-operative — following a review of the Business Correspondent framework and the feedback on a draft issued on 6 April 2026.",
+    "The substantive change is a reclassification. Extension counters, satellite offices, part-shifted branches, ultra small branches and specialised branches stop being lesser categories of presence and become independent branches, staffed by the bank's own employees. India has spent two decades building a vocabulary of almost-branches; this collapses most of it back into one word.",
+    "Machines go the other way. ATMs, e-lobbies, bunch note acceptor machines, cash deposit machines and recyclers, point-of-sale terminals, e-kiosks and mobile branches are excluded from the banking-outlet and BC-business-correspondent-terminal categories — a box with a slot in it is no longer a form of banking presence.",
+    "The business correspondent — the agent who is the whole of the bank in most villages — gets governed rather than merely permitted. The board must approve the engagement policy; the board or a delegated committee must review BC and sub-agent operations including what they are paid; and top management must monitor those payments, with oversight scaled to risk.",
+    "Two definitions are new and worth the attention. A BC sub-agent is now specifically a natural person engaged by a juridical BC and authorised by the bank — that is, the person at the end of the chain is named in the rules for the first time. And an Unbanked Rural Centre is a Tier 5 or 6 rural centre with no CBS-enabled banking outlet of a commercial bank and no co-operative bank branch.",
+    "Fifteen and a half months of notice, which for a rule that changes what counts as a branch — and therefore what counts as opening one — is about right. The press release is signed by Brij Raj, Chief General Manager."
+   ]
+  },
+  {
+   "tag": "Platform",
+   "headline": "On 28 February 2027 npm will automatically expire every bypass-2FA granular access token that has direct-publishing rights. If your release pipeline publishes with one, it stops working that day and there is no version of “we will fix it later” that survives it",
+   "url": "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/",
+   "subject": "npm will expire every bypass-2FA granular access token with direct-publishing rights on 28 February 2027",
+   "subtitle": "GitHub changelog, 14 December 2026 · Supply Chain Security · the final step of a staged removal that began on 31 July 2026",
+   "bullets": [
+    "What ends: direct publishing using granular access tokens configured to bypass two-factor authentication. On 28 February 2027 npm does not merely refuse those publishes — it expires the tokens themselves, automatically, wherever they are.",
+    "This is the last step of a sequence rather than a surprise. From 31 July 2026 those tokens already stopped being able to perform sensitive account, package and organisation actions; publishing was the capability left standing. Direct publishing with 2FA is unaffected and stays.",
+    "Two migration paths are named. If you publish from CI, trusted publishing (OIDC) keeps you publishing directly from CI with no long-lived token at all. If you cannot get there yet, staged publishing works with a newly issued bypass-2FA token: the workflow stages the release and a maintainer approves it with 2FA.",
+    "The second path is the interesting one, because it changes what the token is for. The automation no longer holds the authority to put a package in front of the world; it holds the authority to propose one. A stolen CI token then buys an attacker a pending release that a human has to wave through.",
+    "The entry points at a GitHub Community roadmap discussion (215216) covering planned improvements to staged and trusted publishing, which is also where it asks for migration blockers. Seventy-five days from today."
+   ]
+  },
+  {
+   "tag": "Wildcard",
+   "headline": "A tardigrade in perfect health, with plenty of water and plenty of food, keeps most of its protein factories switched off. Up to 83% of its ribosomes are sitting idle on purpose, and that — not some emergency response — appears to be how it survives being dried out",
+   "url": "https://www.nature.com/articles/s41586-026-11365-y",
+   "subject": "Tardigrades keep four-fifths of their ribosomes switched off while hydrated, and revive from drying without turning them back on",
+   "subtitle": "“Pre-adapted translation-inert cytoplasm underlies tardigrade anhydrobiosis”, Nature, DOI 10.1038/s41586-026-11365-y · Ramazzottius varieornatus · reported by ScienceAlert, 14 December 2026",
+   "bullets": [
+    "The expectation was that an animal surviving total desiccation does something dramatic on the way in or the way out — shuts down, then reboots. The measurement says otherwise: in well-fed, fully hydrated Ramazzottius varieornatus, up to 83% of ribosomes were already inactive, with the majority held by Cyp1, eEF2 and eIF5A.",
+    "After 24 hours dried out and 60 minutes rehydrated, about 78% were still hibernating. The animal comes back to life without globally restarting protein synthesis; it runs the recovery on the small pool of ribosomes that were never switched off.",
+    "Five molecular agents, mostly proteins, do the blocking by plugging the ribosome's entry and exit ports. One of them, Cyp1, is a cyclophilin-like protein that had not previously been connected to ribosome hibernation at all.",
+    "The control matters: Hypsibius exemplaris, a less resilient tardigrade, did not recover in the same tests. And the storage cells survived at about 97% inside a whole animal against roughly 50% when isolated and preserved in sucrose, so the trick is not purely cell-intrinsic.",
+    "The authors' reading is economic rather than heroic. Ribosomes are expensive to build; making them during the good times and keeping them capped gives you a reserve for the next drying cycle instead of paying for the whole factory again. Permanent partial shutdown as a savings account."
+   ]
+  }
+ ],
+ "research": [
+  {
+   "tag": "Industry · Anthropic",
+   "title": "The political economy of multi-agent governance",
+   "url": "https://www.anthropic.com/research/multi-agent-governance",
+   "subject": "Shared rate limits, duplicated work and herd behaviour in groups of Claude agents, and which institutional fix repaired each one",
+   "subtitle": "Andrew Hall, Helen Wang, Carolyn Zou, Miles McCain and Deep Ganguli, Anthropic Societal Impacts · 9 December 2026 · Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5",
+   "bullets": [
+    "The question is whether two centuries of institutional design transfers to agents. The team looked for five classic collective failures in internal multi-agent systems and in external Claude Code traffic, then rebuilt four of them as controlled experiments and threw the standard toolkit at each: written rules, quotas, messaging, prices, caps and tie-break conventions.",
+    "Tragedy of the commons, as a shared GitHub rate limit: under the control, Opus 5.5 merged 20% of urgent fixes within ten minutes and completed 33% of reviews correctly. Written instructions took that to 100% and 80%. Individual quotas managed 81% and 41%. Charging $1.00 per request changed essentially nothing — 20% and 36%.",
+    "Coordination, as eight assistants and one request: Sonnet 5.5 completed the request exactly once in only 20% of control runs. First-claim, assigned-owner and alphabetical conventions each hit 100%; sequential wake-up got 93%. Free riding had no clear internal cases, but in experiment a named rotation was the only one-sentence fix that produced exactly one volunteer every time (100% against 24.5%).",
+    "Rule proliferation is the one that should worry anyone maintaining a CLAUDE.md. In external sessions Claude added a rule in more than one session in five and deleted one in roughly one in a hundred. A cap, a sunset clause and making rule creation costly all slowed the buildup; a review body did not. For scale, the US Code of Federal Regulations grew about 1,800% between 1950 and 2021.",
+    "Information cascades were the ugliest result. Given a shared message board, Opus 5.5 agents herded onto a wrong belief and more than 75% still held it at every position in the sequence. The fix was to forbid conclusions: let agents post only their verbatim signals, and the group converges on the truth — slower than an optimal Bayesian, but in the right direction.",
+    "The through-line: interventions that say who acts or what is allowed worked. Money and peer sanctions worked poorly, and the authors' guess is the obvious one — an agent charged a dollar does not experience having lost a dollar."
+   ]
+  },
+  {
+   "tag": "Academia · ETH Zurich",
+   "title": "Predicting Reward Hacking in RLVR Requires Accounting for Gradient Geometry",
+   "url": "https://arxiv.org/abs/2612.24033",
+   "subject": "Why confusion-matrix scores cannot predict whether an imperfect judge will be gamed, and why the answer depends on gradient geometry",
+   "subtitle": "Tobias Steinbrecher, Florian E. Dorner and Fanny Yang · ETH Zurich with the Max Planck Institute for Intelligent Systems · arXiv:2612.24033, submitted 15 December 2026",
+   "bullets": [
+    "Reinforcement learning from verifiable rewards works beautifully where checking an answer is cheap — maths, code. It is now routinely run with verifiers that are not cheap or exact, such as an LLM judge, and those verifiers can make the final model worse, because the policy learns to exploit their mistakes.",
+    "The natural way to pick between verifiers is to score them: accuracy, false positive rate, Youden's index. The paper's negative result is that this cannot work when the verifier's errors are systematic rather than random — and they prove it for policies as simple as log-linear ones, where nothing else is going on.",
+    "The reason is that reward hacking depends on which direction in parameter space the exploitable errors point, not merely how many there are. Two verifiers with identical confusion matrices can sit in completely different places relative to the policy's gradients.",
+    "Their proposal is to approximate the base policy's tangent kernel from sampled generations, then reuse that one approximation to simulate linearised RLVR training under many candidate verifiers, scoring every simulated policy against the same ground-truth labels.",
+    "Reported for models up to 8B parameters: the linearised simulation predicts final task performance better than the confusion-matrix statistics in many settings. The practical shape of the claim is that choosing a judge is not a measurement problem you can solve once — it depends on the model you are about to train with it."
+   ]
+  }
+ ],
+ "wild": [
+  {
+   "tag": "Assist",
+   "headline": "A beauty retailer bought the intermission board at an NHL game and used it to tell the Toronto captain's wife what he wants for Christmas. The board then panned to her in the stands",
+   "url": "https://wisevoter.com/world/ca/2026/12/04/sephora-canada-tavares-holiday-gift-leafs-game",
+   "entities": [
+    "Sephora Canada"
+   ],
+   "subject": "A beauty retailer bought the intermission video board at a Toronto Maple Leafs game to tell a captain's wife what he wants for Christmas",
+   "subtitle": "Sephora Canada · Maple Leafs v Panthers, intermission · reported 4 December 2026",
+   "bullets": [
+    "During the intermission of a Maple Leafs game against the Florida Panthers, the arena's Fanboni board carried a Sephora Canada message naming Kiehl's Ultra Facial Cream as what John Tavares, the 36-year-old Leafs captain, wants for Christmas.",
+    "The board then cut to his wife, Aryne Tavares, in the stands — which is the part that makes it a stunt rather than an advertisement. The gift hint was delivered to the recipient, in public, by a third party who sells the gift.",
+    "Sephora Canada posted the clip with the caption “consider this an assist”, borrowing the one piece of hockey vocabulary that describes exactly what it had done.",
+    "The media buy is the clever bit. A beauty retailer's hardest audience is the person who has to buy beauty products for somebody else and has no idea what to get, and that person is reliably sitting in a hockey arena in December.",
+    "No figures were published — no engagement numbers, no sales, no pricing for the cream, and no comment from the Tavares family or the club. The whole thing exists as roughly fifteen seconds of jumbotron and a social post."
+   ]
+  },
+  {
+   "tag": "Fragrance",
+   "headline": "Bath & Body Works has made a candle that smells of a stick of butter. Not biscuits, not cake — butter, with a little sea salt, described in the press release as “measured by the tablespoon”",
+   "url": "https://www.manilatimes.net/2026/12/02/tmt-newswire/globenewswire/bath-body-works-celebrates-15-years-of-candle-day-with-50-new-and-returning-fragrances/2482031",
+   "entities": [
+    "Bath & Body Works"
+   ],
+   "subject": "Bath & Body Works' 15th Candle Day lineup includes a Stick of Butter candle and a dirty-soda-inspired Soda Shop Swirl among 50 scents",
+   "subtitle": "Bath & Body Works, GlobeNewswire press release, Columbus, Ohio, 2 December 2026 · 15th annual Candle Day · 3-wick candles at $9.95 in the US",
+   "bullets": [
+    "The deliberate move is a holiday baking collection built on ingredients rather than finished desserts. Hence Stick of Butter — warm butter with a touch of sea salt — rather than a cake. A company that has spent thirty years selling the smell of the result has decided to sell the smell of the mise en place.",
+    "Soda Shop Swirl is the other odd one: soda fizz, coconut creamer and a slice of lime, which is a candle of the “dirty soda” internet trend. Also new: Chocolate Cookie Croissant, Gooey Brownie Batter, Sour Sweet Gummies and Dash of Allspice.",
+    "Fifty scents in total for the fifteenth Candle Day, with returning names going back a long way — Fresh Linen from 1998, Creamy Nutmeg from 2002, Party Dress from 2013 — and Country Apple in a commemorative vessel as the keepsake.",
+    "The logistics in the release are the part that explains the butter. More than a million candles made and sold each year, across 1,900-plus US and Canadian stores and 550-plus international ones, with a four-month design timeline and 400 hours of testing per new product line. Four hundred hours were spent on getting butter right.",
+    "The US launch ran online from 8pm EST on 3 December, through a virtual waiting room, and in stores from 4 to 6 December at $9.95 per three-wick candle, which the company calls the lowest price of its year."
+   ]
+  },
+  {
+   "tag": "Menu",
+   "headline": "Tim Hortons is selling a hot chocolate topped with whipped cream piped to look like spaghetti, plus chocolate cookie crumbles, crushed candy and mini marshmallows. There is also a donut called the Chaos Donut",
+   "url": "https://www.prnewswire.com/news-releases/tim-hortons-us-brings-holiday-magic-to-guests-with-new-menu-inspired-by-the-beloved-classic-movie-elf-302942819.html",
+   "entities": [
+    "Tim Hortons"
+   ],
+   "subject": "Tim Hortons US launched an ELF-themed holiday menu whose hot chocolate is topped with spaghetti-shaped whipped topping",
+   "subtitle": "Tim Hortons U.S., PR Newswire, 18 November 2026 · participating US restaurants · no end date or pricing given",
+   "bullets": [
+    "The ELF Hot Chocolate is the item: hot chocolate under spaghetti-shaped whipped topping, chocolate cookie crumbles, crushed chocolate candy and mini marshmallows. It is a visual joke about a film character's breakfast, executed through a piping nozzle, and sold as a drink.",
+    "The ELF Chaos Donut is a yeast ring with vanilla icing, crushed candy, chocolate and mini marshmallows — a donut whose stated organising principle is that it has no organising principle.",
+    "The rest of the menu behaves itself: ELF Snowball Timbits (chocolate cake donut holes in powdered sugar), a tree-shaped Holiday Cheer Donut with green icing and a gold sugar garland, and Candy Cane Forest lattes and Iced Capps with peppermint syrup.",
+    "Packaging across the range carries film references. Katerina Glyptis, president of Tim Hortons U.S., frames the whole thing as “giving guests a new way to enjoy Tims during the holidays”, which is one way to describe pasta-shaped cream.",
+    "No end date and no pricing in the release, which for a seasonal menu usually means it runs until the stock of novelty-shaped nozzles does."
+   ]
+  }
+ ],
+ "learn": {
+  "title": "A swimming pool that smells strongly of chlorine is not a clean pool. It is a pool telling you how many people in it did not shower first — the smell is not chlorine at all, and the stronger it gets the less disinfectant is left doing its job",
+  "subject": "The swimming-pool smell is chloramines, formed when chlorine reacts with sweat and urine; a strong smell means less free chlorine, not more",
+  "tags": [
+   "Science of ordinary things"
+  ],
+  "body": [
+   "Everyone has walked into an indoor pool and been hit by that smell, and everyone has filed it under “they have put plenty of chlorine in, good.” It is the exact opposite. Chlorine itself, dissolved and doing its job, is almost odourless. The thing you can smell is a family of compounds called chloramines, and they are what you get when chlorine stops disinfecting and starts reacting with the things swimmers bring in with them: sweat, skin oils, cosmetics, dirt and urine. The reaction consumes the chlorine. So the sharper the smell, the more of the disinfectant has already been used up on human beings rather than held in reserve for germs. The US Centers for Disease Control put it in one flat sentence: “If you smell ‘chlorine’ at the place you swim, you are probably smelling chloramines.”",
+   "The particular culprit is trichloramine — nitrogen trichloride — which forms when the active chlorine in the water meets ammonia and urea. Urea is in sweat and in urine, which is why the smell tracks so faithfully with how busy the pool is and how many people rinsed off beforehand. Chloramines do not stay politely in the water either; they come out of solution and hang in the air above it, which is why the effect is so much stronger indoors than at an outdoor pool with wind over it. The CDC's list of what that air then does is unglamorous: nasal irritation, coughing, wheezing, asthma attacks in people who have asthma, and for swimmers red itchy eyes, skin irritation and rashes. The stinging eyes most of us grew up blaming on “too much chlorine” were, again, the opposite — not enough of it left free.",
+   "The fix pool operators use is counterintuitive in the same direction: when the water smells of chlorine, you add a lot more chlorine. Shocking the pool means pushing free chlorine to roughly ten times the level of the combined chlorine, high enough to break the chloramines apart rather than add to them. The useful thing to carry out of this is a small piece of etiquette with a mechanism behind it. The sign in the changing room asking you to shower before you swim is not a hygiene formality and it is not about your dirt reaching other people. It is about removing the raw material — sweat and urea — before it can get into the water and eat the disinfectant. A pool full of people who showered first is a pool that smells of almost nothing."
+  ],
+  "sources": [
+   {
+    "title": "Preventing eye irritation from pool chemicals — CDC Healthy Swimming",
+    "url": "https://www.cdc.gov/healthy-swimming/prevention/preventing-eye-irritation-from-pool-chemicals.html"
+   },
+   {
+    "title": "Nitrogen trichloride — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Nitrogen_trichloride"
+   }
+  ]
+ },
+ "ideas": {
+  "prompt": "Ten things that should be repairable but aren't",
+  "items": [
+   {
+    "text": "Suitcase wheels. One moulded cartridge, four screws, sold in a bin at the airport for the price of a coffee."
+   },
+   {
+    "text": "The zip on a jacket — a slider you can clip on yourself without unpicking the whole garment, in six standard sizes."
+   },
+   {
+    "text": "Earbuds whose battery is a coin cell behind a twist cap, so the thing that dies first is the thing you can replace."
+   },
+   {
+    "text": "Non-stick pans. Send it back, get it re-coated, keep the pan you already like the weight of."
+   },
+   {
+    "text": "Shoe soles that unclip from the upper, so a resoling is an exchange rather than a craft."
+   },
+   {
+    "text": "The rubber seal on a fridge door, sold by model number on a shelf rather than ordered through a service visit."
+   },
+   {
+    "text": "Umbrella ribs, with a repair kit of three spare ribs taped inside the handle from the factory."
+   },
+   {
+    "text": "Kettle elements — the one part that burns out, currently welded into the one part that never does."
+   },
+   {
+    "text": "Spectacle hinges, which fail at a tiny screw and take a £200 frame with them.",
+    "why": "A recurring complaint in the heirloom-electronics and right-to-repair threads on Hacker News: the cheapest component decides the lifespan of the whole object."
+   },
+   {
+    "text": "Headphone cables — bring back the detachable one, and sell the cable separately for less than the headphones."
+   }
+  ]
+ }
+}

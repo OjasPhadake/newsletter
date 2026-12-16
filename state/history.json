@@ -13817,6 +13817,159 @@
         "phys.org",
         "retailtimes.co.uk"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "issue": 1,
+      "quote_text": [
+        "Falsehood is never in words; it is in things."
+      ],
+      "quote_author": [
+        "Italo Calvino"
+      ],
+      "idea_text": [
+        "Suitcase wheels. One moulded cartridge, four screws, sold in a bin at the airport for the price of a coffee.",
+        "The zip on a jacket — a slider you can clip on yourself without unpicking the whole garment, in six standard sizes.",
+        "Earbuds whose battery is a coin cell behind a twist cap, so the thing that dies first is the thing you can replace.",
+        "Non-stick pans. Send it back, get it re-coated, keep the pan you already like the weight of.",
+        "Shoe soles that unclip from the upper, so a resoling is an exchange rather than a craft.",
+        "The rubber seal on a fridge door, sold by model number on a shelf rather than ordered through a service visit.",
+        "Umbrella ribs, with a repair kit of three spare ribs taped inside the handle from the factory.",
+        "Kettle elements — the one part that burns out, currently welded into the one part that never does.",
+        "Spectacle hinges, which fail at a tiny screw and take a £200 frame with them.",
+        "Headphone cables — bring back the detachable one, and sell the cable separately for less than the headphones."
+      ],
+      "idea_prompt": [
+        "Ten things that should be repairable but aren't"
+      ],
+      "tip_text": [
+        "Keep a list of the tells your model leaves in a user interface, and make the model audit its own output against it. Taylor Finley collected the recurring ones — all-caps eyebrow subheadings, unnecessary “files are processed locally” privacy reassurances, decorative cards with coloured curved top borders, copy that makes every screen read like a startup landing page — in a Gist designed to be pasted into an agent so it runs an audit pass over the UI it just wrote. Simon Willison tried it on one of his own projects and it caught a pattern he had missed."
+      ],
+      "hn_id": [
+        "50906571",
+        "50909348",
+        "50913048",
+        "50890747",
+        "50912948"
+      ],
+      "link": [
+        "https://github.com/lostfnm/hotd0g",
+        "https://blog.comma.ai/openpilot1.0/",
+        "https://openintelligence.foundation/protect-open-models/",
+        "https://news.ycombinator.com/item?id=50890747",
+        "https://www.youtube.com/watch?v=1Lka-hNXP74",
+        "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64201",
+        "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/",
+        "https://www.nature.com/articles/s41586-026-11365-y",
+        "https://wisevoter.com/world/ca/2026/12/04/sephora-canada-tavares-holiday-gift-leafs-game",
+        "https://www.manilatimes.net/2026/12/02/tmt-newswire/globenewswire/bath-body-works-celebrates-15-years-of-candle-day-with-50-new-and-returning-fragrances/2482031",
+        "https://www.prnewswire.com/news-releases/tim-hortons-us-brings-holiday-magic-to-guests-with-new-menu-inspired-by-the-beloved-classic-movie-elf-302942819.html",
+        "https://www.anthropic.com/research/multi-agent-governance",
+        "https://arxiv.org/abs/2612.24033",
+        "https://hdfcsky.com/news/market-close-report-today-december-15-2026-nifty-sensex-edge-lower-as-inflation-offsets-us-trade-deal-ai-rotation",
+        "https://pressinsider.com/business/rupee-two-week-high-india-us-trade-deal/",
+        "https://mcapital.in/fii-dii"
+      ],
+      "subject": [
+        "Extension counters, satellite offices, part-shifted branches and ultra small branches must all become independent branches staffed by bank employees from 1 April 2027",
+        "npm will expire every bypass-2FA granular access token with direct-publishing rights on 28 February 2027",
+        "Tardigrades keep four-fifths of their ribosomes switched off while hydrated, and revive from drying without turning them back on",
+        "A beauty retailer bought the intermission video board at a Toronto Maple Leafs game to tell a captain's wife what he wants for Christmas",
+        "Bath & Body Works' 15th Candle Day lineup includes a Stick of Butter candle and a dirty-soda-inspired Soda Shop Swirl among 50 scents",
+        "Tim Hortons US launched an ELF-themed holiday menu whose hot chocolate is topped with spaghetti-shaped whipped topping",
+        "Shared rate limits, duplicated work and herd behaviour in groups of Claude agents, and which institutional fix repaired each one",
+        "Why confusion-matrix scores cannot predict whether an imperfect judge will be gamed, and why the answer depends on gradient geometry",
+        "The swimming-pool smell is chloramines, formed when chlorine reacts with sweat and urine; a strong smell means less free chlorine, not more"
+      ],
+      "brand": [
+        "Sephora Canada",
+        "NHL",
+        "Bath & Body Works",
+        "Bath",
+        "Tim Hortons"
+      ],
+      "brand_mention": [
+        "Maple Leafs",
+        "Florida Panthers",
+        "Fanboni",
+        "Sephora Canada",
+        "Kiehl's Ultra Facial Cream",
+        "John Tavares",
+        "Leafs",
+        "Christmas",
+        "Aryne Tavares",
+        "Tavares",
+        "Hence Stick",
+        "Butter",
+        "Soda Shop Swirl",
+        "Chocolate Cookie Croissant",
+        "Gooey Brownie Batter",
+        "Sour Sweet Gummies",
+        "Dash",
+        "Allspice Fifty",
+        "Candle Day",
+        "Fresh Linen",
+        "Creamy Nutmeg",
+        "Party Dress",
+        "Country",
+        "Canadian",
+        "EST",
+        "ELF Hot Chocolate",
+        "ELF Chaos Donut",
+        "ELF Snowball Timbits",
+        "Holiday Cheer Donut",
+        "Candy Cane Forest",
+        "Iced Capps",
+        "Katerina Glyptis",
+        "Tim Hortons U.S",
+        "Tims"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "Every extension counter, satellite office, part-shifted branch, ultra small branch and specialised branch in the Indian banking system becomes a full branch on 1 April 2027 — staffed by the bank's own employees. Seven sets of directions were amended on the same day to say so"
+        ],
+        [
+          "trends",
+          "On 28 February 2027 npm will automatically expire every bypass-2FA granular access token that has direct-publishing rights. If your release pipeline publishes with one, it stops working that day and there is no version of “we will fix it later” that survives it"
+        ],
+        [
+          "trends",
+          "A tardigrade in perfect health, with plenty of water and plenty of food, keeps most of its protein factories switched off. Up to 83% of its ribosomes are sitting idle on purpose, and that — not some emergency response — appears to be how it survives being dried out"
+        ],
+        [
+          "wild",
+          "A beauty retailer bought the intermission board at an NHL game and used it to tell the Toronto captain's wife what he wants for Christmas. The board then panned to her in the stands"
+        ],
+        [
+          "wild",
+          "Bath & Body Works has made a candle that smells of a stick of butter. Not biscuits, not cake — butter, with a little sea salt, described in the press release as “measured by the tablespoon”"
+        ],
+        [
+          "wild",
+          "Tim Hortons is selling a hot chocolate topped with whipped cream piped to look like spaghetti, plus chocolate cookie crumbles, crushed candy and mini marshmallows. There is also a donut called the Chaos Donut"
+        ],
+        [
+          "research",
+          "The political economy of multi-agent governance"
+        ],
+        [
+          "research",
+          "Predicting Reward Hacking in RLVR Requires Accounting for Gradient Geometry"
+        ],
+        [
+          "learn",
+          "A swimming pool that smells strongly of chlorine is not a clean pool. It is a pool telling you how many people in it did not shower first — the smell is not chlorine at all, and the stronger it gets the less disinfectant is left doing its job"
+        ]
+      ],
+      "editorial_domains": [
+        "blog.github.com",
+        "manilatimes.net",
+        "nature.com",
+        "prnewswire.com",
+        "rbi.org.in",
+        "wisevoter.com"
+      ]
     }
   ]
 }
