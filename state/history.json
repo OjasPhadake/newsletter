@@ -13970,6 +13970,157 @@
         "rbi.org.in",
         "wisevoter.com"
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "issue": 1,
+      "quote_text": [
+        "You live and learn. At any rate, you live."
+      ],
+      "quote_author": [
+        "Douglas Adams"
+      ],
+      "idea_text": [
+        "A yearly photograph taken in exactly the same spot, same arrangement, whoever happens to be there that year.",
+        "One dinner a month cooked entirely by whoever is worst at cooking, with no help and no commentary.",
+        "A jar everyone drops a folded note into when something good happens, opened only on New Year's Eve.",
+        "The birthday interview: the same six questions asked every year and written down, so you can read your own answers from fifteen years ago.",
+        "An annual day when nobody is allowed to be the first to speak at breakfast — it sounds silly and lasts about four minutes.",
+        "A standing walk after the big meal, same route every time, which is where the actual conversations happen.",
+        "One recipe copied out by hand each year by a different person, so the family cookbook accumulates handwriting rather than files.",
+        "A rotating trophy for the most spectacular failure of the year, awarded with a short speech by the previous holder.",
+        "Letters written to whoever turns eighteen next, sealed, from everyone who knew them as a child.",
+        "A yearly afternoon spent fixing things rather than buying them — the drawer that sticks, the chair that wobbles, the lamp nobody has plugged in since 2023."
+      ],
+      "idea_prompt": [
+        "Ten traditions worth starting in your family"
+      ],
+      "tip_text": [
+        "Point Claude Code's web searches at a cheaper model than the one driving your session. Version 2.1.349 adds `CLAUDE_CODE_WEB_SEARCH_MODEL`, which chooses the model that runs the searches and summarises the results — so a research-heavy session stops spending frontier tokens on reading pages it will discard.",
+        "If you work with the sandbox on, learn two keystrokes. From 2.1.349 a command that reaches a site you have not allowed fails immediately rather than hanging on a prompt, and a card asks you afterwards: `Ctrl+X O` allows it for this session, `Ctrl+X Y` allows it always, and Claude retries the command for you."
+      ],
+      "hn_id": [
+        "50924202",
+        "50927814",
+        "50925154",
+        "50906074",
+        "50921547"
+      ],
+      "link": [
+        "https://annas-archive.gl/",
+        "https://news.ycombinator.com/item?id=50927814",
+        "https://www.ownyourphone.org/",
+        "https://news.ycombinator.com/item?id=50906074",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+        "https://www.icis.com/explore/resources/news/2026/12/15/11245733/indias-trade-deficit-widens-to-49-6bn-in-november-as-imports-surge-46/",
+        "https://docs.getdbt.com/docs/dbt-versions/core",
+        "https://www.natureasia.com/en/info/press-releases/detail/9493",
+        "https://www.contentgrip.com/hay-day-christmas-code-carols/",
+        "https://thedieline.com/can-you-design-a-makeup-palette-using-paper-the-aros-group-just-did",
+        "https://www.adsoftheworld.com/campaigns/the-collab-chronicles-a-song-of-disappearing-sounds",
+        "https://www.anthropic.com/research/social-science-rct",
+        "https://arxiv.org/abs/2612.23547",
+        "https://www.freepressjournal.in/business/rupee-slips-to-9211-against-us-dollar-costlier-crude-oil-sensex-crash-put-currency-under-pressure",
+        "https://wellstrack.com/news/article/175672/closing-bell-16-december-2026-bears-take-control-of-d-street-as-bse-sensex-and-n",
+        "https://industrywired.com/stocks/closing-bell-sensex-crashes-820-points-nifty-below-25700-as-psu-banks-tumble-12915121",
+        "https://groww.in/fii-dii-data"
+      ],
+      "subject": [
+        "The monthly goods gap went from $39.9bn to $49.6bn on a 90 per cent jump in crude and petroleum buying",
+        "dbt v1.11 reaches end of life on 18 December 2026 and v1.3 through v1.7 are removed from the dbt platform on 28 February 2027",
+        "Methyl and ethyl phosphoesters detected in asteroid Bennu samples, the first abiotic phosphorylation found in nature",
+        "Hay Day hid weekly redeemable store gift codes inside the lyrics of five Christmas carols sung by a choir",
+        "The AROS Group built a paper-bodied makeup palette with a patent-pending paper-and-bamboo hinge and a removable mirror, designed for recyclability rules",
+        "Dropbox made a six-part series following a New York tour guide recording the city's disappearing sounds, turned them into a vinyl single and launched it in a Brooklyn laundromat",
+        "Two months of free Claude Max handed out by lottery to 400 quantitative social scientists, and what six months of output looked like",
+        "Associative Hebbian edits to MLP layers during the forward pass let Qwen2.5-1.5B recall 504 of 512 invented facts and generalise a made-up arithmetic operator",
+        "Railway time: the Great Western put all its stations on London time in November 1840, leaving town clocks as much as 14 minutes adrift"
+      ],
+      "brand": [
+        "Supercell",
+        "Hay Day",
+        "Forsman & Bodenfors",
+        "The AROS Group",
+        "Dropbox",
+        "Big Spaceship",
+        "Hellbender Vinyl"
+      ],
+      "brand_mention": [
+        "Supercell Store",
+        "Store Code Cometh",
+        "Shchedryk",
+        "Ukrainian",
+        "Carol",
+        "Bells",
+        "Deck",
+        "Barns",
+        "Year's Eve",
+        "Auld Lang Syne",
+        "Phil Hickey",
+        "Hay Day's",
+        "Europe's Packaging",
+        "Packaging Waste Regulation",
+        "Extended Producer Responsibility",
+        "California",
+        "Oregon",
+        "Washington",
+        "Minnesota",
+        "Maryland",
+        "Maine AROS",
+        "LizaBanks Campagna",
+        "York",
+        "Hellbender Vinyl Record Press",
+        "Clean",
+        "Comfy Laundry",
+        "Aceadia Huang",
+        "DJed"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "India's monthly goods gap went from $39.9bn to $49.6bn in a single step, and the reason is one line item: crude and petroleum bought abroad rose 90 per cent year on year to $26.8bn"
+        ],
+        [
+          "trends",
+          "If you run dbt, check `dbt --version` today. Version 1.11 stops receiving patches tomorrow — including for bugs that are already known — and five older versions get removed from the platform entirely on 28 February"
+        ],
+        [
+          "trends",
+          "Someone has found phosphorus bonded to carbon inside an asteroid. The linkage that holds DNA together turns out to form by evaporating a puddle, with nothing alive within a hundred million kilometres"
+        ],
+        [
+          "wild",
+          "A farming game has a choir sing the promo code out loud at you — five festive songs, one redeemable gift code buried in the middle of each, a new one every week to the end of the year"
+        ],
+        [
+          "wild",
+          "A makeup compact made of paper and bamboo, with the hinge as the hard part. It has been opened and shut 5,000 times in testing, and it exists because of a European regulation that does not bite until 2030"
+        ],
+        [
+          "wild",
+          "A file-storage company recorded the sounds a city is losing, had a producer turn them into a track, pressed it to vinyl, and launched it one night only in a working laundromat, with the producer spinning records from the cashier's window"
+        ],
+        [
+          "research",
+          "Can coding agents accelerate social science?"
+        ],
+        [
+          "research",
+          "How Far Can Associative Learning Take a Pretrained Language Model?"
+        ],
+        [
+          "learn",
+          "For about fifteen years, every British railway station ran on a different time from the town it stood in. Bristol's station clock was eleven minutes ahead of Bristol — and the railway won, which is why your phone says the same thing as everyone else's"
+        ]
+      ],
+      "editorial_domains": [
+        "adsoftheworld.com",
+        "contentgrip.com",
+        "docs.getdbt.com",
+        "icis.com",
+        "natureasia.com",
+        "thedieline.com"
+      ]
     }
   ]
 }

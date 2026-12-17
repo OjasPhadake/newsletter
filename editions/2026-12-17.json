@@ -1,0 +1,340 @@
+{
+  "date_line": "Thursday, 17 December 2026",
+  "issue": 1,
+  "preheader": "Douglas Adams on what the proverb actually guarantees; two one-line Claude Code moves from 2.1.349; Anna's Archive locked out of its own servers; a Hacker News post asking you to stop forwarding your model's output; a European petition for the right to unlock your own bootloader; an Ask HN thread about not getting dumber; Google's cyber-defence model and its 100 zero-days in 48 hours; Wednesday's close, with PSU banks down 4% and the rupee back through 92; a 90 per cent jump in crude buying and a $49.6bn hole; dbt v1.11 stops getting patches tomorrow; phosphorus bonded to carbon inside an asteroid, with no life anywhere near it; what happened when 400 social scientists were handed Claude Code at random; a 1.5B model taught a new arithmetic operator without a single gradient step; a choir that sings a redeemable gift code mid-carol; a makeup compact made of paper and bamboo; a record launch inside a working laundromat; why Bristol ran eleven minutes behind the station clock; and ten traditions worth starting in your family.",
+  "quote": {
+    "text": "You live and learn. At any rate, you live.",
+    "author": "Douglas Adams",
+    "work": "Mostly Harmless",
+    "source_url": "https://www.goodreads.com/author/quotes/4.Douglas_Adams",
+    "note": "The proverb is normally offered as consolation: the bad thing happened, but at least you took something from it. Adams audits the claim and finds only the first half survives. Learning was never guaranteed by the experience — continuing was. It is the shortest possible argument that a hard week does not automatically make you wiser, and that if you want the lesson you have to go and get it separately."
+  },
+  "agent_craft": {
+    "items": [
+      {
+        "text": "Point Claude Code's web searches at a cheaper model than the one driving your session. Version 2.1.349 adds `CLAUDE_CODE_WEB_SEARCH_MODEL`, which chooses the model that runs the searches and summarises the results — so a research-heavy session stops spending frontier tokens on reading pages it will discard.",
+        "source": "Claude Code CHANGELOG, 2.1.349",
+        "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+      },
+      {
+        "text": "If you work with the sandbox on, learn two keystrokes. From 2.1.349 a command that reaches a site you have not allowed fails immediately rather than hanging on a prompt, and a card asks you afterwards: `Ctrl+X O` allows it for this session, `Ctrl+X Y` allows it always, and Claude retries the command for you.",
+        "source": "Claude Code CHANGELOG, 2.1.349",
+        "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+      }
+    ]
+  },
+  "hn": [
+    {
+      "title": "The end of Anna's Archive",
+      "url": "https://annas-archive.gl/",
+      "hn_url": "https://news.ycombinator.com/item?id=50924202",
+      "points": 2301,
+      "comments": 540,
+      "bullets": [
+        "The notice on the site is four sentences of substance: \"Due to what appears to be an enforcement action, we are locked out of our servers.\" Without the servers or access to the data, the operators say they cannot continue, and that \"this will likely be the end of Anna's Archive.\" They do not name the authority, the jurisdiction or the date.",
+        "What survives is the copy, not the service. The team says most of the data was backed up by volunteers and a small number of companies, and that it will explore options for long-term preservation. The last full git tree is offered as a zip file from a bare IP address rather than a domain.",
+        "The money was always thin. Monthly donations were, by their own account, barely enough to cover server costs; a small amount of savings is what will fund preservation. Donations will not be refunded, and existing memberships will be honoured only if operations resume — which the notice does not promise.",
+        "The rest of the page is about impersonation. Anyone hosting the code or data is asked not to use the Anna's Archive name, official messages will carry the published PGP signature, and anyone claiming to be Anna's Archive without one is to be treated as a fraudster. The attestation chain of former domains is listed to make that checkable: pilimi.org, then annas-archive.org, then .li, then .gl, pointing on to .pk and .gd."
+      ]
+    },
+    {
+      "title": "I don't want your goddamn Claude output",
+      "url": "https://news.ycombinator.com/item?id=50927814",
+      "hn_url": "https://news.ycombinator.com/item?id=50927814",
+      "points": 775,
+      "comments": 347,
+      "bullets": [
+        "A text post by pupppet, and the argument is narrower than the title suggests. The complaint is not that colleagues use a model; it is that they forward the output unread, with a wall of text and a question attached.",
+        "The mechanism named is cost transfer. \"Does this make sense?\" and \"Is there anything here we should act on?\" hand the verification job to the reader, who now has to do the work the sender skipped — and who cannot tell which parts the sender believes.",
+        "The post's hard line is that writing a prompt does not make you an expert, and that if you do not understand what the model produced you should not be in the conversation about it.",
+        "The thread mostly agrees and then draws a boundary: sharing model output is fine when the sender has checked it and labelled it as such. Several commenters describe colleagues routing Slack messages through agents, one notes that \"Claude summarize\" was leadership's answer to the resulting volume, and the thread argues separately about whether machine translation belongs in the same category."
+      ]
+    },
+    {
+      "title": "Own Your Phone Initiative",
+      "url": "https://www.ownyourphone.org/",
+      "hn_url": "https://news.ycombinator.com/item?id=50925154",
+      "points": 665,
+      "comments": 221,
+      "bullets": [
+        "A campaign preparing a European Citizens' Initiative — the instrument that forces the Commission to respond — for binding EU legislation on what you may install on a phone you have bought. It frames bootloader locks and hardware attestation as consumer-rights violations rather than security features.",
+        "Three demands, and the second is the one with teeth: unconditional bootloader unlocking and relocking with your own keys on all hardware, without manufacturer permission or loss of warranty; a ban on closed hardware attestations such as Play Integrity that block alternative operating systems; and a guarantee that devices can be maintained and updated independently of the original vendor.",
+        "It is at the drafting stage. The route from here is EU registration, then one million verified signatures across the Union, then a debate in the European Parliament. No dates are given for any of those steps.",
+        "The site is careful about what signing up actually does: it registers your interest and counts you, and is explicitly not a signature on the official EU petition. Four organisations are listed as supporters — KDE Eco, Murena, the e Foundation and Repair Café — and no individuals are named."
+      ]
+    },
+    {
+      "title": "Ask HN: How do I stop getting dumber",
+      "url": "https://news.ycombinator.com/item?id=50906074",
+      "hn_url": "https://news.ycombinator.com/item?id=50906074",
+      "points": 658,
+      "comments": 460,
+      "bullets": [
+        "A junior developer, akapadia4, asks how not to become \"a human proxy for my agents\", describing themselves as \"glazing past AI logs and not really retaining any new information.\" Four hundred and sixty replies followed.",
+        "The answer that recurs most is a rule of thumb one commenter attributes to a colleague: always understand how things work at least one layer of abstraction below the one you operate at. Simon Willison arrives at the same place by a different route, crediting Brad Fitzpatrick's advice to learn the lower layers of the stack.",
+        "The tests people propose are all self-administered and uncomfortable. Ask how far you could get on a project with no model at all, and treat \"nowhere\" as the answer. Reproduce and rephrase what you think you learned, on the grounds that familiarity is not understanding. Keep at least one personal project where you write the code yourself.",
+        "Two concrete tools get named: Jane Street's Socratic tutor skill, which probes for gaps rather than explaining, and Matt Pocock's `/teach` skill, which generates tailored material and quizzes for a specific codebase. One commenter had a model generate seventeen graded Go channel exercises and then refused to ask it for the answers, using the language spec instead.",
+        "The dissent is worth reading too: some argue the job is genuinely moving away from understanding the code, and that time pressure makes curiosity a luxury."
+      ]
+    },
+    {
+      "title": "Gemini Titanium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "hn_url": "https://news.ycombinator.com/item?id=50921547",
+      "points": 636,
+      "comments": 301,
+      "bullets": [
+        "Announced 16 December: a frontier cybersecurity model that Google does not sell openly. Access runs through Fairwind Beacon, a more tightly governed partner tier, at $6 per million input tokens and $30 per million output. CodeMender access for those partners is promised \"in the coming weeks\"; government agencies and critical-infrastructure providers come later.",
+        "The numbers are Google's own, and the partner results are the striking ones. Chrome's security team reports five times more verified vulnerabilities than competing models in its class, including 140 previously unknown ones, with patches rated higher quality than other leading models in over 97% of cases. Wiz reached a critical finding in fifteen minutes on a target where 370-plus prior agent-hours had produced none.",
+        "Mandiant rebuilt 99.05% of a standalone program byte-for-byte, against under 1% for a prior cyber model, and found every known privilege-escalation path on a nine-machine, 37-vulnerability test network in under two hours. Benchmarks: 92.2% pass@1 on SEC-bench Pro, 63.5% on ExploitBench PLUS and 100% on ExploitBench V8, 99.2% on SRE-Bench.",
+        "The uncomfortable line is in the early-access section: five researchers or groups reported more than 100 zero-days over 48 hours, all now in responsible disclosure. The same page lists AI red-teaming attack success rates of 65.3% on prompt injection and 58.4% on cyber jailbreaking — the model is measured both as the thing doing the attacking and the thing being attacked.",
+        "On its own defences, Google reports 0.0% attack success on Gray Swan's Indirect Prompt Injection Benchmark 1.0 and 0.3% at fifteen attempts on the harder v2.0, against 2.3% for Gemini 4 Neon. Cyber-misuse controls are configurable for authorised testing inside Fairwind Beacon; CBRN and anti-distillation protections are not."
+      ]
+    }
+  ],
+  "markets": {
+    "indices": [
+      {
+        "name": "Session",
+        "value": "Wednesday 16 December 2026 — the last completed session. Thursday's trading had not opened when this was written",
+        "direction": "down",
+        "change": "A broad, one-directional day. Selling in IT, the stalled India–EU investment protection pact and a global sell-off are the three reasons given; PSU banks did most of the damage"
+      },
+      {
+        "name": "Sensex",
+        "value": "83,537.32",
+        "direction": "down",
+        "change": "−922.59 points (−1.09%)"
+      },
+      {
+        "name": "Nifty 50",
+        "value": "25,666.70",
+        "direction": "down",
+        "change": "−233.90 points (−0.90%). The Nifty gave up the 25,900 level it had held on Tuesday"
+      },
+      {
+        "name": "Sectors",
+        "value": "Nifty PSU Bank worst, down nearly 4% · Nifty IT down nearly 3% · Bank Nifty down nearly 1.5%. Nifty FMCG and Nifty Metal were the only sectoral gainers",
+        "direction": "down",
+        "change": "Nifty Pharma and Nifty Healthcare also closed lower. The sector moves are reported as approximations by the sources, so they are left as such here rather than given false precision. Nestlé India was the top Nifty gainer, +2.06%"
+      },
+      {
+        "name": "Broader market",
+        "value": "Nifty Midcap 100 −0.78% · Nifty Smallcap 100 −0.84%",
+        "direction": "down",
+        "change": "Both fell less than the Sensex, which is unusual on a heavy down day and says the selling was concentrated in large-cap IT and state-owned banks rather than spread across the market"
+      },
+      {
+        "name": "USD/INR",
+        "value": "92.11 (provisional)",
+        "direction": "down",
+        "change": "The rupee lost 12 paise from Tuesday's 91.99, which had been a nine-month high. It opened at 91.90 and touched 92.14 intraday. Blamed on crude — Brent +0.85% to $83.88 — a dollar index up 0.47% to 105.88, and the equity sell-off. Optimism on the India–US interim trade agreement and continued foreign buying kept the fall to twelve paise"
+      },
+      {
+        "name": "FII / DII (provisional cash market)",
+        "value": "FIIs net buyers ₹1,984.41 crore · DIIs net sellers ₹426.36 crore",
+        "direction": "up",
+        "change": "FIIs bought ₹15,165.96 crore against ₹13,181.55 crore sold; DIIs bought ₹16,890.94 crore against ₹17,317.30 crore sold. Net, ₹1,558.05 crore came into the cash market on a day the index fell 1.09% — the reverse of Tuesday, when FIIs added ₹1,068.20 crore and DIIs sold ₹2,475.95 crore. Provisional; final figures usually differ slightly"
+      },
+      {
+        "name": "Commodities (around 15:35 IST)",
+        "value": "Brent (Feb 2027) $83.81 · WTI (Feb 2027) $76.05 · MCX gold (Feb 2027) ₹1,25,630 per 10g, −1.20% · MCX silver (Mar 2027) ₹1,48,757 per kg, −2.25%",
+        "direction": "down",
+        "change": "The two Brent prints on this page and the rupee report differ by seven cents because they are timestamped differently in the session, not because either is wrong"
+      }
+    ],
+    "stories": [
+      {
+        "title": "Rupee slips to 92.11 against US dollar — Free Press Journal, 16 December 2026",
+        "url": "https://www.freepressjournal.in/business/rupee-slips-to-9211-against-us-dollar-costlier-crude-oil-sensex-crash-put-currency-under-pressure"
+      },
+      {
+        "title": "Closing Bell, 16 December 2026 — Kotak Neo",
+        "url": "https://wellstrack.com/news/article/175672/closing-bell-16-december-2026-bears-take-control-of-d-street-as-bse-sensex-and-n"
+      },
+      {
+        "title": "Sensex crashes, Nifty below 25,700 as PSU banks tumble — IndustryWired",
+        "url": "https://industrywired.com/stocks/closing-bell-sensex-crashes-820-points-nifty-below-25700-as-psu-banks-tumble-12915121"
+      },
+      {
+        "title": "FII / DII provisional cash-market activity — Groww",
+        "url": "https://groww.in/fii-dii-data"
+      }
+    ]
+  },
+  "trends": [
+    {
+      "tag": "India",
+      "headline": "India's monthly goods gap went from $39.9bn to $49.6bn in a single step, and the reason is one line item: crude and petroleum bought abroad rose 90 per cent year on year to $26.8bn",
+      "url": "https://www.icis.com/explore/resources/news/2026/12/15/11245733/indias-trade-deficit-widens-to-49-6bn-in-november-as-imports-surge-46/",
+      "subject": "The monthly goods gap went from $39.9bn to $49.6bn on a 90 per cent jump in crude and petroleum buying",
+      "subtitle": "Ministry of Commerce and Industry data released 14 December 2026, reported by ICIS 15 December · November 2026 merchandise trade",
+      "bullets": [
+        "November's numbers: exports $42.1bn, up 11% year on year; imports $91.7bn, up 46%; the gap $49.6bn against $39.9bn in October. Commerce Secretary Rajesh Agrawal called the import growth \"very high\" and attributed it mainly to petroleum and crude products.",
+        "That attribution holds up arithmetically. Petroleum, crude and products came to $26.8bn, up 90% — close to $12bn of year-on-year increase from one category, against a gap that widened by roughly $10bn. Strip out the oil bill and the month is unremarkable.",
+        "The chemicals lines are worth reading side by side, because they are the two halves of the same industry. Exports: organic and inorganic chemicals $2.63bn (+12%), plastics $782.8m (+13%), petroleum products $5.87bn (+60%). Imports: organic and inorganic chemicals $2.86bn (+34%), artificial resins and plastic materials $2.53bn (+42%), chemical materials and products $1.51bn (+62%). India is a net importer of the feedstock-adjacent lines and a net exporter of the refined ones, and the import side is growing faster on every count.",
+        "Two outliers in the detail: fertilizer imports fell 49% to $1.19bn, and drugs and pharmaceuticals exports were essentially flat at $2.59bn, down 0.6%.",
+        "Year to date (April–November, FY2026-27): exports $350.9bn and imports $618.8bn, both up 20%. Exports to the US are $67.1bn, up 14% — the number everyone will be watching once the interim trade agreement is signed."
+      ]
+    },
+    {
+      "tag": "Platform",
+      "headline": "If you run dbt, check `dbt --version` today. Version 1.11 stops receiving patches tomorrow — including for bugs that are already known — and five older versions get removed from the platform entirely on 28 February",
+      "url": "https://docs.getdbt.com/docs/dbt-versions/core",
+      "subject": "dbt v1.11 reaches end of life on 18 December 2026 and v1.3 through v1.7 are removed from the dbt platform on 28 February 2027",
+      "subtitle": "dbt version support schedule · v1.11 released 19 December 2025, critical support ends 18 December 2026",
+      "bullets": [
+        "v1.11 has been on \"critical support\" since its one-year mark — security and installation fixes only — and that window closes on 18 December 2026. After it, in dbt Labs' own words, a version \"reaches end of life and no longer receives patches, including for known bugs.\"",
+        "The supported ladder above it is short: v1.12, released 16 July 2026, has active support through 15 July 2027. v1.13 is still in beta.",
+        "The bigger move is the generation change. dbt v2.0 shipped on 14 September 2026 with active support through 13 September 2027, and v2.1 is in beta. v1 is the Python generation; if your project is still on 1.x, the upgrade in front of you is eventually a generation jump, not a minor bump.",
+        "The hard deadline worth diarising is 28 February 2027, when v1.3 through v1.7 are deprecated and removed from availability in the dbt platform. Anything still pinned to those stops running rather than merely stops being patched.",
+        "v1.8, v1.9 and v1.10 are listed as deprecated already. The practical read: if `dbt --version` prints anything below 1.12, you are on borrowed time, and the cheapest week to find out is the one before a deadline rather than the one after."
+      ]
+    },
+    {
+      "tag": "Wildcard",
+      "headline": "Someone has found phosphorus bonded to carbon inside an asteroid. The linkage that holds DNA together turns out to form by evaporating a puddle, with nothing alive within a hundred million kilometres",
+      "url": "https://www.natureasia.com/en/info/press-releases/detail/9493",
+      "subject": "Methyl and ethyl phosphoesters detected in asteroid Bennu samples, the first abiotic phosphorylation found in nature",
+      "subtitle": "Hirakawa, Takano, Koga et al., Nature 660, 59–64 · published 2 December 2026 · OSIRIS-REx samples from asteroid Bennu",
+      "bullets": [
+        "The detection is methyl (CH₃–) and ethyl (C₂H₅–) phosphoester compounds in the Bennu material returned by OSIRIS-REx, at concentrations of roughly 30–200 picomoles per gram. A \"mottled\" sample held more of them than the homogenised aggregate.",
+        "Phosphoester linkages are the backbone bond of DNA and RNA, and they are what ATP spends. Until this, abiotically formed phosphoesters had never been detected anywhere — not in a meteorite, not on Earth. The question of whether biology invented the bond or inherited it was simply unanswerable.",
+        "The proposed route is unglamorous and that is the appeal: phosphate-rich fluid carrying organic molecules sat on Bennu's parent body and evaporated. Laboratory work backs it — heat inorganic phosphate with methanol in water, dry it down, and methyl phosphate appears, which is the same dehydration chemistry long proposed for early Earth.",
+        "The honest caveat is in the paper's own hedging. The parent-body mechanism is inferred, not observed; the concentrations are tens to hundreds of picomoles per gram; and alcohols — the other half of the proposed reaction — have not yet been detected in Bennu at all. Ryugu is named as the next place to look."
+      ]
+    }
+  ],
+  "research": [
+    {
+      "tag": "Industry · Anthropic",
+      "title": "Can coding agents accelerate social science?",
+      "url": "https://www.anthropic.com/research/social-science-rct",
+      "subject": "Two months of free Claude Max handed out by lottery to 400 quantitative social scientists, and what six months of output looked like",
+      "subtitle": "Lyttelton, Massenkoff and Wilmers · Anthropic · 7 December 2026 · 1,208 quantitative social scientists, 400 treated and 560 control",
+      "bullets": [
+        "The design is the rare one: an actual RCT on research productivity. Of 1,208 qualifying quantitative social scientists, 960 were not already using coding agents; 400 of those were randomly given two months of free Claude Max and 560 formed the control. The 248 existing users were tracked but not randomised.",
+        "The treatment worked on behaviour, and it stuck. Regular use hit 80% during the free period and was still 46% in October against 27% for controls — and 31% of treated researchers paid for Claude Max out of their own pocket after the credits ran out, against 14% of controls. Background adoption among the untreated roughly doubled over the same period, from 20% in March to 40% in October.",
+        "Where they used it is specific: data cleaning 34% against 25%, analysis 42% against 35%, robustness checks 39% against 28%. Ideation and research design — no difference at all. The agent got the grunt work and nothing above it.",
+        "And then the output stops. Treated researchers started 14% more empirical projects, but submitted or posted roughly 4% more papers with a confidence interval crossing zero, and quality was flat at +0.02 standard deviations on an automated grader. Six months, more projects begun, nothing measurably more finished.",
+        "The authors' reading is that coding was not the binding constraint — data access and writing were. The early adopters look better on everything (+0.28 SD on quality) and the authors say plainly that this is probably selection, not effect. That sentence is the one to keep: the people who adopt first were already going to do better, which is exactly what a randomised trial exists to detect."
+      ]
+    },
+    {
+      "tag": "Academic · UC Berkeley",
+      "title": "How Far Can Associative Learning Take a Pretrained Language Model?",
+      "url": "https://arxiv.org/abs/2612.23547",
+      "subject": "Associative Hebbian edits to MLP layers during the forward pass let Qwen2.5-1.5B recall 504 of 512 invented facts and generalise a made-up arithmetic operator",
+      "subtitle": "Maxwell Fung and Arman Omidvar · arXiv:2612.23547, submitted 15 December 2026 · arXiv prints no affiliations; OpenAlex resolves this one to UC Berkeley · Qwen2.5-1.5B · 60 pages, 14 of them main text",
+      "bullets": [
+        "The question is how much of learning needs an error signal at all. The method updates a model's MLP weights as activations are computed, strengthening associations present in the text — a Hebbian update, not a gradient step. No loss is computed and nothing is backpropagated.",
+        "Fact recall is where you expect it to work, and it does: 504 of 512 newly assigned invented facts recalled, 98.4%, against 0% for the frozen model, storing 32 facts at a time. That part is close to a memory write.",
+        "The interesting result is the one that should not work. Across nine rule-and-symbol combinations for invented arithmetic operators, held-out accuracy goes from 3.0% to 66.5% after training on solved examples, and to 81.0% with rule-guided training. That is generalisation to unseen inputs from an update rule with no notion of being wrong.",
+        "Verbatim recitation goes from 1.1% of tokens under the frozen baseline to complete recall of the stories given only their titles. The authors report performance comparable to AdamW at substantially lower update cost.",
+        "Read it against the current direction of travel. Inference-time weight updates are being proposed as a memory mechanism; this paper is the measurement of how much further than memory they actually reach on a 1.5B model, which is both more than expected and a long way from a 60-page claim about general learning."
+      ]
+    }
+  ],
+  "wild": [
+    {
+      "tag": "Carol",
+      "headline": "A farming game has a choir sing the promo code out loud at you — five festive songs, one redeemable gift code buried in the middle of each, a new one every week to the end of the year",
+      "url": "https://www.contentgrip.com/hay-day-christmas-code-carols/",
+      "entities": [
+        "Supercell",
+        "Hay Day",
+        "Forsman & Bodenfors"
+      ],
+      "subject": "Hay Day hid weekly redeemable store gift codes inside the lyrics of five Christmas carols sung by a choir",
+      "subtitle": "Supercell's Hay Day with Forsman & Bodenfors · \"Code Carols\" · first song posted 4 December, reported 11 December 2026",
+      "bullets": [
+        "Five festive songs, performed by a real choir, each containing a gift code that the choir sings out loud somewhere in the middle. Players listen for it and redeem it in the Supercell Store. Each code is valid for that week only.",
+        "The series opened on 4 December with \"A Store Code Cometh\", built on Shchedryk — the Ukrainian carol everyone knows as the Carol of the Bells. The second, \"Deck the Barns\", landed on 10 December. It runs weekly and finishes on New Year's Eve with Auld Lang Syne.",
+        "The settings are the game's own: an alpaca paddock, the farm truck. Nobody has to buy anything to find a code, which is the part that keeps it a stunt rather than a mechanic.",
+        "Phil Hickey, Hay Day's marketing lead, named the actual insight — store codes are nothing new, but getting goosebumps over something you would normally copy and paste \"must be a first\". The promotional code is the least loved object in software. Making it a thing you have to listen for turns a dismissable notification into a reason to watch four minutes of choir."
+      ]
+    },
+    {
+      "tag": "Hinge",
+      "headline": "A makeup compact made of paper and bamboo, with the hinge as the hard part. It has been opened and shut 5,000 times in testing, and it exists because of a European regulation that does not bite until 2030",
+      "url": "https://thedieline.com/can-you-design-a-makeup-palette-using-paper-the-aros-group-just-did",
+      "entities": [
+        "The AROS Group"
+      ],
+      "subject": "The AROS Group built a paper-bodied makeup palette with a patent-pending paper-and-bamboo hinge and a removable mirror, designed for recyclability rules",
+      "subtitle": "The AROS Group · \"Paper Palette\" · reported by DIELINE, 15 December 2026",
+      "bullets": [
+        "A paper body, individual makeup pans, a removable mirror and a patent-pending hinge made of paper and bamboo that holds its open position. Pull the mirror out and the whole thing separates for recycling — which is the entire design problem, because a mirror glued into plastic is what makes a compact unrecyclable.",
+        "The hinge is where the engineering is. A compact has to stay open on its own at whatever angle you left it, several thousand times, in a bathroom. Testing ran to 5,000 open-and-close cycles.",
+        "The constraint that makes it interesting is manufacturing, not materials: it is built to run on existing makeup filling lines. A sustainable compact that needs a new factory is a concept; one that drops into the line you already own is a product.",
+        "The driver is Europe's Packaging and Packaging Waste Regulation, which requires all packaging to be designed for recycling from 2030, plus Extended Producer Responsibility laws in California, Oregon, Washington, Minnesota, Maryland and Maine. AROS says it is in discussions with one global beauty group and one brand, both wanting to be first — which is the tell that a 2030 deadline is already shaping 2026 tooling decisions."
+      ]
+    },
+    {
+      "tag": "Spin cycle",
+      "headline": "A file-storage company recorded the sounds a city is losing, had a producer turn them into a track, pressed it to vinyl, and launched it one night only in a working laundromat, with the producer spinning records from the cashier's window",
+      "url": "https://www.adsoftheworld.com/campaigns/the-collab-chronicles-a-song-of-disappearing-sounds",
+      "entities": [
+        "Dropbox",
+        "Big Spaceship",
+        "Hellbender Vinyl"
+      ],
+      "subject": "Dropbox made a six-part series following a New York tour guide recording the city's disappearing sounds, turned them into a vinyl single and launched it in a Brooklyn laundromat",
+      "subtitle": "Dropbox with Big Spaceship · \"The Collab Chronicles: A Song of Disappearing Sounds\" · release party 9 December, song out 10 December 2026",
+      "bullets": [
+        "A six-part social docuseries following LizaBanks Campagna, a New York creator and tour guide, collecting sounds the city is in the process of losing. Dropbox's role in the story is the unglamorous one — it is what connects her to the collaborators — which is a more honest piece of product placement than most.",
+        "The recordings became \"nyc forever\", produced by bad tuner and pressed to vinyl with Hellbender Vinyl Record Press. A file-sharing company ending a campaign on a physical record is a joke it does not bother to explain.",
+        "The launch was one night only, 8pm to 11pm on 9 December, 21+, in a Brooklyn laundromat turned nightclub — Clean & Comfy Laundry, whose owner Aceadia Huang is credited on the campaign. bad tuner DJed from the cashier's window. The song went to streaming at midnight on the 10th.",
+        "The remaining five episodes roll out across December. The reason this is not simply a branded playlist is that the premise and the venue agree: a laundromat is exactly the kind of place whose sound disappears when it closes, so the party was held inside the thing the record is about."
+      ]
+    }
+  ],
+  "learn": {
+    "title": "For about fifteen years, every British railway station ran on a different time from the town it stood in. Bristol's station clock was eleven minutes ahead of Bristol — and the railway won, which is why your phone says the same thing as everyone else's",
+    "subject": "Railway time: the Great Western put all its stations on London time in November 1840, leaving town clocks as much as 14 minutes adrift",
+    "tags": [
+      "Origin stories"
+    ],
+    "body": [
+      "Before the trains, time was a local fact. Noon was when the sun was highest where you were standing, so every town's clocks were honestly, correctly, and differently set. Travelling at the speed of a horse, nobody noticed. Travelling at the speed of a locomotive, drivers found the hour changing underneath them as they went along the line — and a timetable is a promise about a moment, which becomes unkeepable if the moment is different at each end.",
+      "In November 1840 the Great Western Railway, Brunel's line out of London towards the south-west, simply told all its stations to use London time. An 1841 timetable for the London to Bridgwater route states it flatly: \"LONDON TIME is kept at all the Stations on the Railway.\" The same timetable had to print the correction, because passengers' own clocks were right by their own towns and wrong by the railway. Reading ran about 4 minutes off London, Steventon 5½, Cirencester 7½, Chippenham 8, Bath and Bristol 11, and Bridgwater a full 14. So for years a Bristolian had two defensible answers to the question of what time it was, and only one of them would get them on the train.",
+      "What is striking is the direction the authority flowed. Nobody legislated this. A private company decided it, printed it in a timetable, and the country followed: by 1855 almost every public authority — town halls, churches — had gone over to railway time, with station masters setting their clocks from telegraph signals sent out of Greenwich. The international system came much later and copied the shape of it: a conference in Washington in October 1884 cut the world into 24 hourly zones measured from the Greenwich meridian. Standard time is not an astronomical discovery or an act of parliament. It is a scheduling convenience that got out."
+    ],
+    "source_url": "https://www.networkrail.co.uk/stories/180-years-of-railway-time/"
+  },
+  "ideas": {
+    "prompt": "Ten traditions worth starting in your family",
+    "items": [
+      {
+        "text": "A yearly photograph taken in exactly the same spot, same arrangement, whoever happens to be there that year."
+      },
+      {
+        "text": "One dinner a month cooked entirely by whoever is worst at cooking, with no help and no commentary."
+      },
+      {
+        "text": "A jar everyone drops a folded note into when something good happens, opened only on New Year's Eve."
+      },
+      {
+        "text": "The birthday interview: the same six questions asked every year and written down, so you can read your own answers from fifteen years ago."
+      },
+      {
+        "text": "An annual day when nobody is allowed to be the first to speak at breakfast — it sounds silly and lasts about four minutes."
+      },
+      {
+        "text": "A standing walk after the big meal, same route every time, which is where the actual conversations happen."
+      },
+      {
+        "text": "One recipe copied out by hand each year by a different person, so the family cookbook accumulates handwriting rather than files."
+      },
+      {
+        "text": "A rotating trophy for the most spectacular failure of the year, awarded with a short speech by the previous holder."
+      },
+      {
+        "text": "Letters written to whoever turns eighteen next, sealed, from everyone who knew them as a child."
+      },
+      {
+        "text": "A yearly afternoon spent fixing things rather than buying them — the drawer that sticks, the chair that wobbles, the lamp nobody has plugged in since 2023."
+      }
+    ]
+  }
+}
