@@ -14121,6 +14121,145 @@
         "natureasia.com",
         "thedieline.com"
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "issue": 1,
+      "quote_text": [
+        "Without education, we are in a horrible and deadly danger of taking educated people seriously."
+      ],
+      "quote_author": [
+        "G.K. Chesterton"
+      ],
+      "idea_text": [
+        "An umbrella that clips to the café chair and complains when you stand up without it.",
+        "Keys that shout back when you shout at them, instead of beeping once from under a cushion.",
+        "Reading glasses with a magnetic arm, so every fridge door and dashboard is somewhere to put them down.",
+        "Socks sold in sevens of one colour, so losing one costs nothing and matching takes no thought.",
+        "A TV remote whose dock beeps, quietly and reproachfully, every hour the remote is not in it.",
+        "Nail clippers the size of a postcard — too big to vanish into a drawer, still small enough to pack.",
+        "A pen on a short cord attached to the notebook, the way banks used to chain them to the counter.",
+        "A phone cable shaped like a bookmark, so it waits inside whatever you are reading.",
+        "A house key and its ring made as one solid piece, with nothing that can come apart in a pocket.",
+        "A lunchbox whose lid will not latch unless the spoon is inside it."
+      ],
+      "idea_prompt": [
+        "Ten everyday things that should be impossible to lose"
+      ],
+      "tip_text": [
+        "Scope an MCP permission to the argument rather than the whole tool. Claude Code 2.1.352 accepts deny and ask rules on a single parameter — `mcp__github__create_pull_request(repo:acme*)` — so if you have been blocking an entire server because one call is dangerous against one repository, you can stop blocking the other ninety per cent."
+      ],
+      "hn_id": [
+        "50927980",
+        "50924121",
+        "50940325",
+        "50936753",
+        "50933107"
+      ],
+      "link": [
+        "https://news.ycombinator.com/item?id=50927980",
+        "https://xkcd.com/3338/",
+        "https://mistral.ai/news/mistral-5/",
+        "https://opencode.ai/changelog/v2.6.0",
+        "https://news.ycombinator.com/item?id=50933107",
+        "https://www.hydrogeninsight.com/policy/india-decides-against-10-green-hydrogen-mandate-for-oil-refineries-due-to-concerns-over-fuel-prices/2-1-2083007",
+        "https://www.digicert.com/faq/tls-ssl-certificate-validity",
+        "https://archaeology.org/news/2026/12/14/old-kingdom-pharaohs-tomb-explored-in-abusir/",
+        "https://www.mediainfoline.com/ooh/centuryply-takes-its-waterproof-promise-to-four-major-airports-with-large-scale-public-product-demonstration",
+        "https://www.bandt.com.au/la-roche-posay-takes-sunscreen-giant-with-3d-ooh-billboard/",
+        "https://www.adgully.com/post/25075/itcs-sunfeast-dark-fantasy-turns-1000-cookie-packs-into-an-ooh-billboard",
+        "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+        "https://arxiv.org/abs/2612.25697",
+        "https://www.businesstoday.in/markets/stocks/story/closing-bell-sensex-rises-49-points-nifty-ends-at-25660-it-shares-top-losers-574074-2026-12-17",
+        "https://aftermarketreport.zerodha.com/p/india-and-the-eu-sign-their-trade",
+        "https://futuresenseindia.com/news/stock-market-today-december-17-2026/",
+        "https://compoundingai.in/fii-dii-data/2026-12-17",
+        "https://api.frankfurter.dev/v1/2026-12-17?base=USD&symbols=INR"
+      ],
+      "subject": [
+        "MNRE secretary Santosh Kumar Sarangi says the proposed 10 per cent green hydrogen obligation on oil refiners has been dropped because it would add about 0.24 rupees per litre at the pump",
+        "Maximum TLS certificate validity and domain validation reuse fall from 200 days to 100 days for certificates issued on or after 15 March 2027, under the CA/Browser Forum ballot passed in May 2025, with 47 days arriving in 2029",
+        "The burial chamber of Sahure's pyramid at Abusir was found behind what had been identified since 1837 as the burial chamber, which turns out to be an antechamber",
+        "CenturyPly submerged full sheets of Club Prime plywood in transparent water tanks at Kolkata, Delhi, Mumbai and Bengaluru airports as a public product demonstration",
+        "La Roche-Posay ran a 15-second 3D anamorphic billboard of an oversized Anthelios bottle moving from shade into sunlight, with a live forecast ultraviolet panel beneath it, on The Bourke digital screen",
+        "ITC's Sunfeast Dark Fantasy built an outdoor installation from nearly 1,000 product packs at DLF CyberHub, Gurugram, and invited passers-by to take a pack off the billboard and eat it",
+        "Anthropic's economics team runs 219 scenarios of AI research automation and finds most of them cross an index level 110 points above the current frontier by the end of 2028",
+        "120 pre-merge review concerns on 74 agent-authored security-fix pull requests, hand-coded for whether the warning was real and whether the merged code actually fixed it",
+        "Synchronous lateral excitation on the London Millennium Bridge: pedestrians unconsciously synchronise with a small sideways sway and amplify it, closing the bridge two days after opening"
+      ],
+      "brand": [
+        "CenturyPly",
+        "Century Plyboards",
+        "La Roche-Posay",
+        "oOh!media",
+        "ITC Limited",
+        "Sunfeast Dark Fantasy"
+      ],
+      "brand_mention": [
+        "Club Prime",
+        "Kolkata",
+        "Bengaluru",
+        "Unaffected By Water",
+        "710 BWP",
+        "Total Cover",
+        "Nikita Bansal's",
+        "Anthelios UVMUNE 400 SPF50",
+        "D",
+        "Australian",
+        "POLY",
+        "Hannah Audas's",
+        "Nearly 1",
+        "Dark Fantasy",
+        "DLF CyberHub",
+        "Gurugram",
+        "Suraj Kathuria"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "India has decided not to make its refiners use green hydrogen, and the number that killed it is 24 paise a litre"
+        ],
+        [
+          "trends",
+          "The longest TLS certificate you can buy halves on 15 March. If your renewal is a human with a calendar reminder rather than a cron job, this is the quarter that stops working"
+        ],
+        [
+          "trends",
+          "For 190 years everybody who went into Sahure's pyramid stopped one room too early. The real burial chamber was through the western wall, behind collapsed limestone, with the sarcophagus still in pieces on the floor"
+        ],
+        [
+          "wild",
+          "A plywood company has put full sheets of its product in lit glass tanks of water in four airport terminals, on the theory that a waterproof claim is better watched than read"
+        ],
+        [
+          "wild",
+          "A sunscreen bottle that appears to step out of the shade on a digital billboard, with the afternoon's forecast ultraviolet level printed live underneath it"
+        ],
+        [
+          "wild",
+          "A billboard built from a thousand biscuit packs, which passers-by are invited to pull apart and eat. The installation is designed to get better as it is dismantled"
+        ],
+        [
+          "research",
+          "Understanding the acceleration in AI capabilities"
+        ],
+        [
+          "research",
+          "Claimed Fixed, Merged, but Verified? The Verification Gap in Security Review of Agent-Authored Pull Requests"
+        ],
+        [
+          "learn",
+          "A footbridge opened in London, ninety thousand people walked across it, and it started swinging sideways — not because it was badly built, but because a crowd that feels a wobble begins, without deciding to, to walk in step with it"
+        ]
+      ],
+      "editorial_domains": [
+        "adgully.com",
+        "archaeology.org",
+        "bandt.com.au",
+        "digicert.com",
+        "hydrogeninsight.com",
+        "mediainfoline.com"
+      ]
     }
   ]
 }

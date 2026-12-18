@@ -1,0 +1,331 @@
+{
+  "date_line": "Friday, 18 December 2026",
+  "issue": 1,
+  "preheader": "Chesterton on the real purpose of an education; a permission rule that targets one argument of one MCP tool; Canada's Lawful Access Act got royal assent at 10:20 on Wednesday morning; an xkcd twelve thousand pixels tall about rebuilding the internet; Mistral's 95B Nano on a single Hopper card; OpenCode throwing Electron overboard for a Rust runtime; a Tell HN catalogue of safeguard false positives; Thursday's close, with IT down 2.10% and pharma up 1.37%; the 24 paise a litre that killed India's green hydrogen obligation; the longest TLS certificate you can buy halves in March; a burial chamber nobody found for 190 years because everyone stopped in the antechamber; Anthropic's economists on 219 scenarios for the next two years; 93 security warnings on agent-authored pull requests, and how few of the fixes hold; plywood submerged in lit tanks at four airports; a two-and-a-half-metre glass of lager in a Sydney square; a billboard made of a thousand biscuit packs that you eat; why ninety thousand people made a new footbridge swing; and ten everyday things that should be impossible to lose.",
+  "quote": {
+    "text": "Without education, we are in a horrible and deadly danger of taking educated people seriously.",
+    "author": "G.K. Chesterton",
+    "source_url": "https://www.goodreads.com/author/quotes/7014283.G_K_Chesterton",
+    "note": "The usual case for education is that it equips you to do things. Chesterton makes the opposite case: it equips you to resist people. What a degree really buys is the ability to tell when someone with a better degree is talking nonsense, and the line is funny because it quietly admits that credentials are a form of authority nobody voted for."
+  },
+  "agent_craft": {
+    "items": [
+      {
+        "text": "Scope an MCP permission to the argument rather than the whole tool. Claude Code 2.1.352 accepts deny and ask rules on a single parameter — `mcp__github__create_pull_request(repo:acme*)` — so if you have been blocking an entire server because one call is dangerous against one repository, you can stop blocking the other ninety per cent.",
+        "source": "Claude Code CHANGELOG, 2.1.352",
+        "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+      }
+    ]
+  },
+  "hn": [
+    {
+      "title": "Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving",
+      "url": "https://news.ycombinator.com/item?id=50927980",
+      "hn_url": "https://news.ycombinator.com/item?id=50927980",
+      "points": 2425,
+      "comments": 1006,
+      "bullets": [
+        "A text post relaying the Canadian Civil Liberties Association's reading of the bill: the government may order \"any digital service\" — messaging apps, smart home devices, laptops, phones — to build surveillance capability into its products. \"No judicial authorization is required, and these obligations can be imposed in secret.\" Location, who you interact with and which apps you use, retained for up to six months.",
+        "The post gives no date; the official record does. Parliament's LEGISinfo lists the Lawful Access Act, 2026 at \"Royal assent received\", with the last completed stage timestamped 16 December 2026, 10:20. It was introduced in March, the Senate passed the amended bill 58 to 6 with 3 abstentions on 3 December, and the Commons accepted the Senate's amendments on 9 December.",
+        "What is actually in it, per CyberInsider's reading of the text: Part 1 lets investigators establish whether a telecoms provider serves a given subscriber or identifier, via judicial order. Part 2 is the one with teeth — designated providers can be compelled to maintain interception and data-access capability, with metadata retention of up to six months. Senate amendments added necessity-and-proportionality assessments and protections against systemic vulnerabilities. A separate amendment that would have barred compelled weakening of end-to-end encryption was defeated 49 to 13.",
+        "The commencement dates are the ones to diarise, because nothing happens on signature: most of Part 1 takes effect 180 days after royal assent, and Part 2 waits on a separate order. The government's stated position is that the Act mandates no encryption backdoor, no direct access to provider systems, and no retention of browsing history or content.",
+        "One company is named: Windscribe, a Canadian VPN, which says it will not comply and is pulling out of Canada. A Windscribe representative in the thread says the bill passed with almost no media attention and was rushed through committee in June. Another commenter notes that a May petition against it drew 44,000 signatures in a country of about 41 million."
+      ]
+    },
+    {
+      "title": "Internet Friends",
+      "url": "https://xkcd.com/3338/",
+      "hn_url": "https://news.ycombinator.com/item?id=50924121",
+      "points": 1605,
+      "comments": 322,
+      "bullets": [
+        "One strip, 740 pixels wide and 12,433 tall, tracing a single person's internet from dial-up to now. The alt text is the whole caption: \"Hello, internet friends.\" The xkcd JSON carries no transcript, so the reading below is explainxkcd's.",
+        "The descent is in three steps and they are all familiar: early forums give way to the conspiracy corners, those give way to feeds engineered to hold you, and those give way to chatbots generating company on demand. The recurring image is Turkish delight from Narnia — the thing that is pleasant and is not food.",
+        "The ending is the part that makes it unusual for a comic about the internet getting worse. The old forum rebuilds itself as a web of trust admitting only verified humans, and it works: old friends, new friends, tabletop games, a road trip.",
+        "Web of trust is not invented for the joke. Phil Zimmermann proposed it in 1992 and it never became widespread. The comic's quiet wager is that an idea that failed when the problem was authenticating keys might land now that the problem is proving you are a person."
+      ]
+    },
+    {
+      "title": "Mistral 5 Nano and Flash",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "hn_url": "https://news.ycombinator.com/item?id=50940325",
+      "points": 828,
+      "comments": 223,
+      "bullets": [
+        "Two mixture-of-experts models released 17 December as a preview, developed with NVIDIA: Nano at 95B total and 7B active, which runs on a single Hopper GPU, and Flash at 422B total and 24B active. Pre-training was done jointly by Mistral and NVIDIA's Nemotron teams on NVIDIA's DSX platform; Mistral did the post-training alone.",
+        "Pricing per million tokens: Flash $0.21 input, $0.025 cached input, $0.60 output. Nano is exactly half of each. Weights are on Hugging Face under a modified-MIT \"Mistral Ecosystem Open-Weight 5\" licence — free unless you earn substantial revenue from the models, with model hosters and large companies named as the cases that pay.",
+        "The one task-specific number is the useful one: on 200 held-out Mistral pull requests, Flash solves 77%, against 60% for Mistral Large 4 and 6% for Devstral 2. Flash scores 40.4 on the Artificial Analysis Intelligence Index, and Nano beats Large 4 while running over 15 times faster.",
+        "Cyber is where the claims are boldest. Nano ties the top open-model score on Artificial Analysis's Cyber Index against a model 28 times its size, and Mistral says both models refuse more malicious cyber requests than any frontier open-weight model, with offensive security work gated behind a KYC'd partner programme. The caveat applies to all of the above: almost every figure is Mistral's own or vendor-run, on a preview release."
+      ]
+    },
+    {
+      "title": "Goodbye Electron: Native desktop and web on Rune",
+      "url": "https://opencode.ai/changelog/v2.6.0",
+      "hn_url": "https://news.ycombinator.com/item?id=50936753",
+      "points": 762,
+      "comments": 439,
+      "bullets": [
+        "OpenCode Desktop and the embedded web UI drop Electron and SolidJS for Rune, a Rust runtime, shipping with \"zero Chromium at launch\". The claimed gains: up to 100 times faster, installers up to 40% smaller, memory as low as 40 MB CPU and 90 MB GPU in Windows Task Manager.",
+        "Chromium does not vanish so much as become opt-in. Switch the browser feature on and Desktop downloads a browser engine of roughly 134 to 186 MB in the background. The web UI now requires WebAssembly JSPI — Chrome or Edge 137+, Firefox 153+, Safari 27+.",
+        "The hardware floor moved, which is the detail most people will hit first. The installer refuses Linux x64 CPUs without SSE4.2 and POPCNT, and Intel Macs without AVX.",
+        "Read the breaking list before upgrading, because it is long. GUI plugins must be rewritten for Psychoscript and re-import from `@opencode/plugin/gui-experimental/*`; `opencode_session` cookies are no longer issued or accepted, so every browser session must be re-paired; several `OPENCODE_DESKTOP_*` variables are gone; Claude models above 432k tokens are capped at 432,000 with auto-compaction near 367,200; and `ai.object` structured output has been removed from `@opencode/ai`."
+      ]
+    },
+    {
+      "title": "Tell HN: Opus 5.5 safeguards trigger when asking about Huawei GPU, local models",
+      "url": "https://news.ycombinator.com/item?id=50933107",
+      "hn_url": "https://news.ycombinator.com/item?id=50933107",
+      "points": 691,
+      "comments": 320,
+      "bullets": [
+        "The post itself is short. busssard asked for research on the Huawei Atlas 300i — Linux driver availability, how to pair two cards for roughly 192 GB of VRAM, achievable speeds, whether the Atlas 350 has shipped — and reports the request was flagged \"Frontier AI\" and redirected to Opus 5. No refusal text is quoted beyond the flag.",
+        "The thread is the actual content, and it reads as a catalogue of false positives: a SQL query against a single-user database the poster owned, deobfuscation work, penetration-testing and customer diagnostic scripts, fuzzing and a write-up of a C parsing bug, bytenode protection for an Electron app, and a biomedical immunotherapy question flagged under a \"bio\" reason.",
+        "Underneath the technical complaint is a commercial one about annual plans. The most-upvoted critic calls it a bait and switch, says Anthropic acknowledged the change and offered refunds on annual plans, and cites two pending class actions. Another commenter argues the opposite: in a market moving this fast, policy and model changes are part of what you are buying.",
+        "The workarounds named are mundane and transferable. Turn memory off — several report memory features correlating with a downgrade. Keep context under manual control. Inject credentials with a tool so keys never enter the context at all. And apply to the Cyber Verification Program, which some in the thread decline because it requires identity verification and data retention."
+      ]
+    }
+  ],
+  "markets": {
+    "indices": [
+      {
+        "name": "Session",
+        "value": "Thursday 17 December 2026 — the last completed session. Friday's trading had not opened when this was written",
+        "direction": "flat",
+        "change": "A flat headline hiding a wide split: IT was sold hard, healthcare was bought hard, and the broader market rose. The index did the work of recovering — the Nifty's low was 25,456 before it closed at 25,660"
+      },
+      {
+        "name": "Sensex",
+        "value": "83,586.55",
+        "direction": "up",
+        "change": "+49.23 points (+0.06%)"
+      },
+      {
+        "name": "Nifty 50",
+        "value": "25,660.25",
+        "direction": "down",
+        "change": "−6.45 points (−0.03%). The day before, Wednesday, the Sensex had fallen more than 900 points and the Nifty nearly 234"
+      },
+      {
+        "name": "Sectors",
+        "value": "Nifty IT −2.10% (32,258.3) · Nifty Pharma +1.37% (31,231.5) · Nifty Healthcare +1.27% (19,024.9) · Nifty PSU Bank +0.58% · Nifty Bank +0.52% (63,580) · Nifty Metal −0.48% · Nifty Auto −0.36%",
+        "direction": "up",
+        "change": "Nine of fifteen sector indices rose. Nifty Midsmall Healthcare led everything at +1.71%; India VIX fell 2.84% to 14.2. A two-percent fall in IT on a day the index finished flat is the whole story of the session"
+      },
+      {
+        "name": "Broader market",
+        "value": "Nifty Smallcap 250 +0.61% · Nifty Microcap 250 +0.50% · Nifty Midcap 150 +0.28% · Nifty 500 +0.12% · Nifty Next 50 +0.08%",
+        "direction": "up",
+        "change": "Business Today separately reports Nifty Smallcap 100 +0.92% and Nifty Midcap 100 +0.39%. Everything below the large caps went up while the headline index went nowhere"
+      },
+      {
+        "name": "FII / DII (provisional cash market)",
+        "value": "FIIs net buyers ₹1,473 crore · DIIs net buyers ₹1,350 crore",
+        "direction": "up",
+        "change": "FIIs bought ₹14,221 crore against ₹12,748 crore sold; DIIs bought ₹15,790 crore against ₹14,440 crore sold. It was the foreign investors' fourth consecutive day of buying. Provisional NSE figures; the finals usually move a little"
+      },
+      {
+        "name": "USD/INR",
+        "value": "92.30 (ECB daily reference rate, 17 December)",
+        "direction": "flat",
+        "change": "Up from 92.10 on 16 December. This is the European Central Bank's published reference rate, not the Mumbai interbank close — no named source for Thursday's Indian onshore close could be verified this morning, and one undated headline quoting 95.81 could not be tied to this session, so it is left out rather than guessed at"
+      }
+    ],
+    "stories": [
+      {
+        "title": "Closing Bell, 17 December 2026 — Business Today",
+        "url": "https://www.businesstoday.in/markets/stocks/story/closing-bell-sensex-rises-49-points-nifty-ends-at-25660-it-shares-top-losers-574074-2026-12-17"
+      },
+      {
+        "title": "After Market Report, 17 December 2026 — Zerodha",
+        "url": "https://aftermarketreport.zerodha.com/p/india-and-the-eu-sign-their-trade"
+      },
+      {
+        "title": "Sector index closes, 17 December 2026 — FutureSense India",
+        "url": "https://futuresenseindia.com/news/stock-market-today-december-17-2026/"
+      },
+      {
+        "title": "FII / DII provisional cash-market activity, 17 December 2026",
+        "url": "https://compoundingai.in/fii-dii-data/2026-12-17"
+      },
+      {
+        "title": "USD/INR reference rate, 17 December 2026 — ECB via Frankfurter",
+        "url": "https://api.frankfurter.dev/v1/2026-12-17?base=USD&symbols=INR"
+      }
+    ]
+  },
+  "trends": [
+    {
+      "tag": "India",
+      "headline": "India has decided not to make its refiners use green hydrogen, and the number that killed it is 24 paise a litre",
+      "url": "https://www.hydrogeninsight.com/policy/india-decides-against-10-green-hydrogen-mandate-for-oil-refineries-due-to-concerns-over-fuel-prices/2-1-2083007",
+      "subject": "MNRE secretary Santosh Kumar Sarangi says the proposed 10 per cent green hydrogen obligation on oil refiners has been dropped because it would add about 0.24 rupees per litre at the pump",
+      "subtitle": "Santosh Kumar Sarangi, Secretary, Ministry of New and Renewable Energy, speaking at an event on Tuesday 1 December 2026 · reported by Hydrogen Insight, 2 December",
+      "bullets": [
+        "The proposal was that state-owned refiners meet at least 10 per cent of their hydrogen demand from renewable sources. It has been dropped. Sarangi, the senior civil servant at the Ministry of New and Renewable Energy, said it would have raised consumer fuel costs by an extra 0.24 rupees a litre.",
+        "Put that against the pump price and the arithmetic is the whole story. Petrol in New Delhi is 102.12 rupees a litre and diesel 95.20, per the Ministry of Petroleum and Natural Gas, so the mandate works out at about 0.24 per cent on petrol and 0.25 per cent on diesel. A quarter of one per cent was judged too much.",
+        "What replaces it is encouragement: the government will ask state refiners to source 10 per cent voluntarily. A voluntary target on a cost line that your competitor is not obliged to carry is a different instrument from a mandate, and the difference is the entire policy.",
+        "Refinery hydrogen is the right place to look if you want to know whether green hydrogen is real, because refiners are already the largest industrial consumers of the grey kind. Nobody has to be persuaded to want hydrogen. They have to be persuaded to pay more for the same molecule.",
+        "The honest reading is not that India has gone cold on hydrogen — the production incentives and the transmission-charge waiver still stand — but that it will not pass the cost through to the pump in an election-sensitive line item. Decarbonising the easy demand first turns out to still be expensive at the till."
+      ]
+    },
+    {
+      "tag": "Platform",
+      "headline": "The longest TLS certificate you can buy halves on 15 March. If your renewal is a human with a calendar reminder rather than a cron job, this is the quarter that stops working",
+      "url": "https://www.digicert.com/faq/tls-ssl-certificate-validity",
+      "subject": "Maximum TLS certificate validity and domain validation reuse fall from 200 days to 100 days for certificates issued on or after 15 March 2027, under the CA/Browser Forum ballot passed in May 2025, with 47 days arriving in 2029",
+      "subtitle": "DigiCert's published validity schedule, implementing the CA/Browser Forum ballot of May 2025 · next step 15 March 2027",
+      "bullets": [
+        "The staircase, in full: 398 days before 15 March 2026, 200 days from then, 100 days from 15 March 2027, and 47 days from 15 March 2029. Each figure applies to certificates issued on or after that date, so the ones you buy in the first half of March are the last long ones you will get for two years.",
+        "Domain validation reuse falls on exactly the same schedule — 200 days now, 100 from 15 March 2027. That is the part people forget. It is not only that the certificate expires sooner; the proof that you control the domain also goes stale sooner, so the revalidation you currently do once a year starts happening three or four times.",
+        "Certificate authorities are moving ahead of the deadline rather than on it. DigiCert caps at one day below the forum maximum and brings each step forward: 199 days from 24 February 2026, and 99 days from 1 March 2027 — a fortnight before the rule requires it. Check your own CA's date rather than the forum's.",
+        "Organisation validation for OV certificates has already been cut separately, from 825 days to 398 as of 15 March 2026, with DigiCert at 199.",
+        "There is no automation mandate anywhere in the ballot, which is precisely why it bites. Nothing forces you to switch to ACME; the renewal interval simply shrinks until manual renewal becomes the thing that takes down your site on a Sunday. Three renewals a year is survivable by hand. Eight, in 2029, is not."
+      ]
+    },
+    {
+      "tag": "Wildcard",
+      "headline": "For 190 years everybody who went into Sahure's pyramid stopped one room too early. The real burial chamber was through the western wall, behind collapsed limestone, with the sarcophagus still in pieces on the floor",
+      "url": "https://archaeology.org/news/2026/12/14/old-kingdom-pharaohs-tomb-explored-in-abusir/",
+      "subject": "The burial chamber of Sahure's pyramid at Abusir was found behind what had been identified since 1837 as the burial chamber, which turns out to be an antechamber",
+      "subtitle": "Mohamed Ismail Khaled, University of Würzburg, Egyptian–German mission at Abusir · published in The Journal of Egyptian Archaeology, doi:10.1177/03075133261496303 · reported 14 December 2026",
+      "bullets": [
+        "The room identified as Sahure's burial chamber in 1837, and accepted as such by everyone since, is an antechamber. The real chamber lies west of it, through a doorway in the antechamber's western wall that had been buried under fallen stone the whole time. It measures roughly 8.85 by 3.65 metres.",
+        "The reason it stayed hidden is unglamorous: the limestone ceiling blocks collapsed into it, and the debris was more than sixteen feet deep in places. Nobody was concealing anything. The room was simply full.",
+        "Under the debris the team documented well-preserved wall and floor sections, four ceiling beams, two large fragments of Sahure's basalt sarcophagus, and the pit that would have held the canopic jars with the king's internal organs. Ten basalt fragments recovered from the antechamber may be the same pieces recorded in 1837.",
+        "It was looted and damaged in antiquity, which is the usual ending. Sahure reigned around 2458–2446 BC, so the chamber is about 4,500 years old and has been accessible to anyone with a lamp for two centuries.",
+        "The useful lesson is methodological rather than Egyptological. A confident identification made early, by a competent person, propagated unchallenged for 190 years because the next step required moving several tonnes of rubble and nobody had a reason to think there was anything behind it."
+      ]
+    }
+  ],
+  "research": [
+    {
+      "tag": "Industry · Anthropic",
+      "title": "Understanding the acceleration in AI capabilities",
+      "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+      "subject": "Anthropic's economics team runs 219 scenarios of AI research automation and finds most of them cross an index level 110 points above the current frontier by the end of 2028",
+      "subtitle": "Charles I. Jones, Johannes Hermle, Benjamin F. Jones, Anton Korinek, Christopher Tonetti, Peter McCrory · Anthropic Economics · 10 December 2026",
+      "bullets": [
+        "This is a growth-economics model, not a benchmark run, and it is the right shape for the question. Four channels compete: research inputs with diminishing returns, ideas getting harder to find, AI automating research tasks, and \"weak links\" — things like research taste that resist improvement and therefore cap everything else. The whole paper is an argument about which term wins.",
+        "219 scenarios: 108 holding compute elasticity constant, 108 with it rising, 3 hand-built \"uneven progress\" cases. An AECI of 300 by the end of 2028 is reached in about 44% of the constant cases, 94% of the rising cases, and one of the three uneven ones. Most scenarios go past it.",
+        "What 300 is supposed to mean is where the paper becomes honest about its own units. It is as far above today's frontier as today's frontier is above GPT-2, and the authors note that translating it into METR-style time horizons gives tasks requiring over 100,000 years of human work — a figure they themselves call nearly meaningless. The projected pace is roughly double the last two years.",
+        "The feedback loop is not hypothetical in their telling: they cite evidence that Claude is increasingly speeding up AI research, with latest estimates suggesting AI may now be doubling Anthropic's own rate of capabilities progress. That is the number that makes the rest of the model move.",
+        "The caveats are listed by the authors rather than extracted from them, which is worth something. The index may be a poor composite; coding and maths gains may not transfer; intelligence does not convert into economic or health outcomes at the same speed, because experiments and regulators take real time. And the whole analysis assumes nobody tries to pace the frontier — stated alongside a note that Anthropic has delayed pretraining of its next frontier model."
+      ]
+    },
+    {
+      "tag": "Academic · NYU",
+      "title": "Claimed Fixed, Merged, but Verified? The Verification Gap in Security Review of Agent-Authored Pull Requests",
+      "url": "https://arxiv.org/abs/2612.25697",
+      "subject": "120 pre-merge review concerns on 74 agent-authored security-fix pull requests, hand-coded for whether the warning was real and whether the merged code actually fixed it",
+      "subtitle": "Niruthiha Selvanayagam and Cedric Lam · New York University and École de Technologie Supérieure · arXiv:2612.25697, submitted 16 December 2026 · accepted at the AAAI-27 Workshop on Agentic Software Engineering",
+      "bullets": [
+        "The first finding is about the reviewers, not the agents. Of 93 security warnings raised before merge, 57 were judged likely inapplicable, 32 plausible, and 4 unassessable. Nearly two-thirds of the security review was noise before anyone wrote a line of fix.",
+        "Then the fixes. 55 fix claims — 22 replies stating a concern was fixed, 33 changes made silently. The merged code supports 15 of the 55 as actual repairs: 11 of the 22 stated claims, 4 of the 33 silent ones. Of the 40 unsupported, 34 were responses to warnings that were likely inapplicable in the first place.",
+        "The sentence that should go in your CLAUDE.md: none of the 22 replies claiming a fix cited a test or a check against the changed code. The claim and the evidence for the claim were never in the same place.",
+        "Seven apparent regressions were found — five of them introduced while responding to warnings the authors judged likely inapplicable. One was reproduced, six inferred from inspection. Fixing a non-problem is not free.",
+        "There is a creditable positive in there: where a plausible warning did draw a fix claim, the code fully resolved 15 of 18. The agents can fix real things. The failure is the loop around them — 38 of 93 warnings were handled correctly overall, inter-coder agreement was κ = 0.87, and the paper ships a four-question verification protocol, the annotated dataset and replication scripts."
+      ]
+    }
+  ],
+  "wild": [
+    {
+      "tag": "Submerged",
+      "headline": "A plywood company has put full sheets of its product in lit glass tanks of water in four airport terminals, on the theory that a waterproof claim is better watched than read",
+      "url": "https://www.mediainfoline.com/ooh/centuryply-takes-its-waterproof-promise-to-four-major-airports-with-large-scale-public-product-demonstration",
+      "entities": [
+        "CenturyPly",
+        "Century Plyboards"
+      ],
+      "subject": "CenturyPly submerged full sheets of Club Prime plywood in transparent water tanks at Kolkata, Delhi, Mumbai and Bengaluru airports as a public product demonstration",
+      "subtitle": "CenturyPly · \"Public Product Demonstration\" for Club Prime · Kolkata, Delhi, Mumbai and Bengaluru airports · reported 17 December 2026",
+      "bullets": [
+        "Full sheets of Club Prime plywood, sitting in transparent water tanks, backlit, in the terminals at Kolkata, Delhi, Mumbai and Bengaluru. The line is \"Unaffected By Water\". There is no demonstration to read and nothing to take on trust — the product is simply in the water, in an airport, for weeks.",
+        "The set dressing changes by city, for a reason that is quietly the best detail in the campaign. Kolkata, Delhi and Mumbai use artificial greenery around the tanks. Bengaluru uses an underwater marine theme instead, because that airport's biosphere-inspired design bans artificial plants.",
+        "The numbers behind the claim are the ones that make the stunt defensible: 25 quality tests, and continuous boiling for up to ten days without delamination, against the 72-hour benchmark cited for IS 710 BWP plywood. The warranty is the real product — ten years of Total Cover on eligible furniture restoration, including laminates, adhesives, labour and transport, on top of a 30-year product warranty.",
+        "Estimated reach is about 40 lakh passenger views across the four airports, which is an estimate built on passenger traffic and an assumed holiday bump rather than a measurement. Executive director Nikita Bansal's framing is the whole brief in five words: \"quality is better demonstrated than claimed.\""
+      ]
+    },
+    {
+      "tag": "UV",
+      "headline": "A sunscreen bottle that appears to step out of the shade on a digital billboard, with the afternoon's forecast ultraviolet level printed live underneath it",
+      "url": "https://www.bandt.com.au/la-roche-posay-takes-sunscreen-giant-with-3d-ooh-billboard/",
+      "entities": [
+        "La Roche-Posay",
+        "oOh!media"
+      ],
+      "subject": "La Roche-Posay ran a 15-second 3D anamorphic billboard of an oversized Anthelios bottle moving from shade into sunlight, with a live forecast ultraviolet panel beneath it, on The Bourke digital screen",
+      "subtitle": "La Roche-Posay with oOh!media, on the POLY platform · The Bourke digital billboard · part of the Shape Your Summer campaign · reported 15 December 2026",
+      "bullets": [
+        "A 15-second loop in which an oversized Anthelios UVMUNE 400 SPF50+ bottle appears to step out of shade into direct sun, rendered as full-motion 3D anamorphic creative so it reads as an object standing in front of the screen rather than a picture on it.",
+        "Underneath it, a dynamic panel carrying the live forecast ultraviolet level through the day. That is the part that makes it more than a large bottle: the creative is fixed and the number is not, so the advertisement is different at 8am and at 2pm.",
+        "The brand claims the combination of 3D anamorphic creative and live data is an Australian first, run through oOh!media's POLY platform. Marketing director Hannah Audas's stated aim is narrower and more sensible than the technology: remind people to cover up when the index hits three or above.",
+        "What the coverage does not supply, and should: run dates, dimensions, cost, the creative agency, and how many other screens carry the wider campaign. A billboard whose selling point is that it changes through the day is one you would want to know the schedule of."
+      ]
+    },
+    {
+      "tag": "Edible",
+      "headline": "A billboard built from a thousand biscuit packs, which passers-by are invited to pull apart and eat. The installation is designed to get better as it is dismantled",
+      "url": "https://www.adgully.com/post/25075/itcs-sunfeast-dark-fantasy-turns-1000-cookie-packs-into-an-ooh-billboard",
+      "entities": [
+        "ITC Limited",
+        "Sunfeast Dark Fantasy"
+      ],
+      "subject": "ITC's Sunfeast Dark Fantasy built an outdoor installation from nearly 1,000 product packs at DLF CyberHub, Gurugram, and invited passers-by to take a pack off the billboard and eat it",
+      "subtitle": "ITC Limited · \"Possibly the World's Tastiest Billboard\", extending the \"Possibly the World's Tastiest Cookie\" campaign · DLF CyberHub, Gurugram · reported 16 December 2026",
+      "bullets": [
+        "Nearly 1,000 Dark Fantasy packs, assembled into an outdoor installation at DLF CyberHub in Gurugram, with a trail of chocolate-themed cues leading you to it. You pull a pack off the board and eat the biscuit.",
+        "The mechanic inverts how outdoor advertising normally decays. A billboard is supposed to survive its run; this one is supposed to be taken apart, and the holes left in it are the evidence that it worked.",
+        "ITC's head of marketing for biscuits and cakes, Suraj Kathuria, puts the logic plainly — \"indulgence is best experienced, not just communicated\" — and the point is that letting someone take a piece of the billboard home is the cheapest possible version of a product sample with a reason to remember it.",
+        "What the coverage does not give, and should: dimensions, run dates, the agency, and what happens when the thousandth pack is gone. A billboard with a finite number of units is also a billboard with a last day decided by passers-by rather than by the media plan."
+      ]
+    }
+  ],
+  "learn": {
+    "title": "A footbridge opened in London, ninety thousand people walked across it, and it started swinging sideways — not because it was badly built, but because a crowd that feels a wobble begins, without deciding to, to walk in step with it",
+    "subject": "Synchronous lateral excitation on the London Millennium Bridge: pedestrians unconsciously synchronise with a small sideways sway and amplify it, closing the bridge two days after opening",
+    "tags": [
+      "Science of ordinary things"
+    ],
+    "body": [
+      "The Millennium Bridge opened across the Thames on 10 June 2000. Ninety thousand people crossed it that day, up to two thousand standing on it at any moment, and it began to sway sideways — not alarmingly at first, then by as much as seventy millimetres. It was shut on 12 June, two days old. The assumption everyone reached for was that somebody had got the sums wrong. Nobody had. The bridge was strong enough for several times the crowd it was carrying. What it was not designed for was the crowd's reaction to itself.",
+      "Here is the loop. Walking is not a straight-line activity: each step pushes you a little sideways, and a bridge absorbs those pushes, which mostly cancel out because nobody is in step with anybody. But if the deck moves sideways even slightly, people widen their stance and fall into time with it, because that is easier than fighting it. Once a few hundred people are in time, their pushes stop cancelling and start adding. The sway grows, which pulls more walkers into step, which grows the sway. Arup named it synchronous lateral excitation, and the memorable way to put their finding is that the pedestrians act as negative dampers — the crowd is not merely load, it is actively feeding energy back in.",
+      "The fix is the part engineers enjoy. Stiffening the deck would have worked and would have ruined the look of the thing, so instead they hung dampers underneath: thirty-seven viscous fluid dampers — seventeen chevrons, sixteen at the piers, four to the ground — plus fifty-two tuned mass dampers for vertical motion. Before reopening they walked seven hundred of their own staff across it. The work ran from May 2001 to January 2002, cost £5 million against an £18.2 million bridge, and it reopened on 22 February 2002 without a wobble since. The general rule it produced is now in the guidance: any footbridge with a lateral mode below about 1.3 Hz can do this, which is roughly the rate at which human beings walk."
+    ],
+    "source_url": "https://en.wikipedia.org/wiki/Millennium_Bridge,_London"
+  },
+  "ideas": {
+    "prompt": "Ten everyday things that should be impossible to lose",
+    "items": [
+      {
+        "text": "An umbrella that clips to the café chair and complains when you stand up without it."
+      },
+      {
+        "text": "Keys that shout back when you shout at them, instead of beeping once from under a cushion."
+      },
+      {
+        "text": "Reading glasses with a magnetic arm, so every fridge door and dashboard is somewhere to put them down."
+      },
+      {
+        "text": "Socks sold in sevens of one colour, so losing one costs nothing and matching takes no thought."
+      },
+      {
+        "text": "A TV remote whose dock beeps, quietly and reproachfully, every hour the remote is not in it."
+      },
+      {
+        "text": "Nail clippers the size of a postcard — too big to vanish into a drawer, still small enough to pack."
+      },
+      {
+        "text": "A pen on a short cord attached to the notebook, the way banks used to chain them to the counter."
+      },
+      {
+        "text": "A phone cable shaped like a bookmark, so it waits inside whatever you are reading."
+      },
+      {
+        "text": "A house key and its ring made as one solid piece, with nothing that can come apart in a pocket."
+      },
+      {
+        "text": "A lunchbox whose lid will not latch unless the spoon is inside it."
+      }
+    ]
+  }
+}
