@@ -14400,6 +14400,161 @@
         "media4growth.com",
         "restaurantbusinessonline.com"
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "issue": 1,
+      "quote_text": [
+        "Any fact becomes important when it's connected to another."
+      ],
+      "quote_author": [
+        "Umberto Eco"
+      ],
+      "idea_text": [
+        "A shop that does nothing but fix things students break: laptop hinges, bike brakes, bag zips, spectacle arms. One counter, one price list, same-day.",
+        "Hostel-room furniture rented by the semester and collected at the end, so nobody buys a desk fan in June and abandons it in April.",
+        "A laundry that returns clothes folded and sorted by person, aimed squarely at the four people who share one washing machine.",
+        "Weeknight dinner for twelve, cooked in someone's hostel kitchen and sold by the plate — the economics of a mess without the scale of one.",
+        "A printing service that collects at 11pm and delivers bound copies by 8am, priced for the night before a submission.",
+        "Furniture, fridge and cycle buy-back run properly: a graduating student sells the lot in one transaction, a first-year buys it in one transaction.",
+        "An hourly quiet room with no one else in it, booked by the half hour, for the week before exams when the library is full.",
+        "A cycle service that comes to the hostel gate on a fixed weekday, so the repair happens without anyone pushing a bike two kilometres.",
+        "Short, unglamorous skills taught in two hours for a few hundred rupees: how to file taxes, how to read a rent agreement, how to carve a chicken.",
+        "A small agency that does nothing but help campus societies get paid on time — invoices, follow-ups, receipts — for a cut."
+      ],
+      "idea_prompt": [
+        "Ten businesses that would work on a college campus"
+      ],
+      "tip_text": [
+        "If anything you own reads `claude -p --output-format json`, go and look at what it actually logs: when background work starts a second turn, the earlier turns' answers were simply not in the result, so your record kept the last reply and silently dropped the rest. Claude Code 2.1.353 adds an `earlier_results` field holding them — read it, or keep reading half your own output."
+      ],
+      "hn_id": [
+        "50965083",
+        "50966598",
+        "50955002",
+        "50962809",
+        "50968353"
+      ],
+      "link": [
+        "https://twitter.com/mark_k/status/2134189805395120497",
+        "https://github.com/the-shop/mitnc",
+        "https://project-elyx.github.io/ATor/",
+        "https://news.ycombinator.com/item?id=50962809",
+        "https://news.ycombinator.com/item?id=50968353",
+        "https://ianslive.in/high-frequency-indicators-suggest-economic-activity-broadly-remains-strong-in-oct-dec-rbi--20261218173003",
+        "https://circleci.com/changelog/deprecation-of-graphql-unstable-api-january-1st-2027/",
+        "https://www.thenationalnews.com/news/gulf/2026/12/17/stone-tools-reveal-pioneer-humans-left-africa-for-oman-100000-years-ago/",
+        "https://www.afaqs.com/news/mktg/puma-turns-vaibhav-sooryavanshis-sixes-into-fan-headgear-12907018",
+        "https://marcommnews.com/decathlon-presents-the-restored-collection-to-support-the-creation-of-a-new-gym-in-milan/",
+        "https://www.nrn.com/quick-service/mcdonald-s-is-giving-out-socks-again-this-time-with-a-home-alone-meal",
+        "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+        "https://arxiv.org/abs/2612.25938",
+        "https://hdfcsky.com/news/nifty-falls-0-75percent-to-25728-as-it-and-psu-banks-slide-pharma-adds-rs1-18-lakh-crore",
+        "https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR"
+      ],
+      "subject": [
+        "Minutes of the 64th MPC meeting, released 18 December 2026: the repo rate stands at 6.00% after a 50 basis point increase, and the Governor presses for possibly sharper tightening",
+        "CircleCI is retiring https://circleci.com/graphql-unstable on 1 January 2027, with the V3 REST API as the replacement and a CircleCI CLI upgrade from V0 to V1 required",
+        "Nubian Levallois toolmakers on the Nejd plateau of Dhofar, Oman, 109,000 to 95,000 BP: an Arabian expansion out of Africa that left no descendants",
+        "PUMA India designed the Sooryavanshield, foldable spectator headgear with two visors inspired by cricketer Vaibhav Sooryavanshi's six-hitting, launched with a film fronted by former umpire Anil Chaudhary",
+        "After unrest damaged its Milano Cairoli store on 18 October 2026, Decathlon Italia had artist Anita Cerrato rework ten damaged sporting goods using a kintsugi-inspired method, exhibited them in the same store and donated the works to a grassroots football club to auction",
+        "McDonald's Home Alone Meal: Little Nero's Pizza McShaker Fries with a pizza seasoning sachet, Lovely Cheese Pizza Dipping Sauce, four sock designs and a Los Angeles pop-up on 4-5 December",
+        "Google Research reports nine improved bounds on long-standing open problems in number theory, game theory, combinatorics, complexity and learning theory, produced by its Cogentic system and formalised in Lean 4",
+        "A UC Berkeley evaluation finding that adaptive-resolution vision-language models can tell when an answer is wrong but barely predict which wrong answers more resolution would fix",
+        "How India's six-digit PIN code encodes zone, sub-region, sorting district and delivery office; why there are nine zones and no leading zero; and that zone 9 is reserved for the Army Postal Service"
+      ],
+      "brand": [
+        "PUMA",
+        "PUMA India",
+        "Decathlon",
+        "Decathlon Italia",
+        "Decathlon's Milan",
+        "McDonald's"
+      ],
+      "brand_mention": [
+        "Sooryavanshield",
+        "Vaibhav Sooryavanshi",
+        "PUMA India's",
+        "Anil Chaudhary",
+        "Watch Out",
+        "Brian Lara",
+        "Kareena Kapoor Khan",
+        "Ramprasad Sridharan",
+        "Milan",
+        "Decathlon Milano Cairoli",
+        "Milanese",
+        "Anita Cerrato",
+        "A.S.D Gorlese Calcio",
+        "CharityStars",
+        "Decathlon",
+        "Cameroni Sports Centre",
+        "Via Bechi",
+        "Gorla",
+        "Patrizia Brognoli",
+        "CSR",
+        "Rossella Ruggeri",
+        "CMO",
+        "Decathlon Italia",
+        "Little Nero's Pizza McShaker Fries",
+        "Kevin McCallister's",
+        "Lovely Cheese Pizza Dipping Sauce",
+        "Parmesan",
+        "Everything Sundae McFlurry",
+        "Home Alone Meal",
+        "Kevin",
+        "Hamburglar",
+        "Grimace",
+        "Birdie",
+        "Home Alone Challenge",
+        "Los Angeles",
+        "Macaulay Culkin"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "The RBI is forecasting 7.5% growth and asking for sharper tightening in the same document, and the number that reconciles them is a 6.3% inflation forecast for the quarter we are in"
+        ],
+        [
+          "trends",
+          "CircleCI's GraphQL Unstable endpoint stops answering on New Year's Day, which is twelve days away, and the thing most likely to break is a CLI you installed and forgot"
+        ],
+        [
+          "trends",
+          "People walked out of Africa into Arabia a hundred thousand years ago, made spear points by the thousand on an Omani plateau, and then the rain stopped and the whole lineage ended there"
+        ],
+        [
+          "wild",
+          "PUMA India has made spectators a hat with two folding visors so they can take cover when a fifteen-year-old hits a six, and the instructional film is shot as an in-flight safety demonstration"
+        ],
+        [
+          "wild",
+          "Decathlon's Milan store was wrecked in October, and rather than write off the broken stock it had an artist mend ten pieces in gold and auction them for a neighbourhood gym"
+        ],
+        [
+          "wild",
+          "McDonald's has put a sachet of pizza seasoning in a bag of fries, on the grounds that the most famous fictional child in Christmas cinema ordered a plain cheese pizza"
+        ],
+        [
+          "research",
+          "Mathematical proof discovery with Gemini"
+        ],
+        [
+          "research",
+          "Do Vision-Language Models Already Know When They Need More Pixels?"
+        ],
+        [
+          "learn",
+          "No Indian PIN code begins with a zero, and the reason is that the ninth zone is not a place at all — it is the Army, so that a soldier's address cannot tell you where the soldier is"
+        ]
+      ],
+      "editorial_domains": [
+        "afaqs.com",
+        "circleci.com",
+        "ianslive.in",
+        "marcommnews.com",
+        "nrn.com",
+        "thenationalnews.com"
+      ]
     }
   ]
 }

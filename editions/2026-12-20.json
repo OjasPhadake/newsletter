@@ -1,0 +1,321 @@
+{
+ "date_line": "Sunday, 20 December 2026",
+ "issue": 1,
+ "preheader": "Eco on why a connected fact feels important; the `earlier_results` field that stops `claude -p` losing the first half of its own answer; a tweet nobody on the thread can quote and the Anthropic post it is about; an MIT licence with Anthropic cut out of it; a dashboard for Anna's Archive torrents with nought seeders; a domain refunded, locked and reclaimed by its own registrar; a postdoc whose blood-cell code keeps tripping a `[bio]` flag; markets shut for the weekend, with pharma up 4.86% on the week and IT down 4.38%; the RBI's minutes, in which the governor asks for sharper tightening while forecasting 7.5% growth; CircleCI's GraphQL Unstable endpoint goes dark on New Year's Day; stone tools in Oman from an exodus that got as far as a desert and stopped; nine open mathematical problems with better bounds, machine-checked in Lean 4; a vision model that knows it is wrong but not that it needs more pixels; headgear with two visors for ducking a fifteen-year-old's sixes; looted Decathlon kit repaired in gold; fries with a pizza seasoning sachet; why no Indian PIN code begins with a zero; and ten businesses that would work on a college campus.",
+ "quote": {
+  "text": "Any fact becomes important when it's connected to another.",
+  "author": "Umberto Eco",
+  "work": "Foucault's Pendulum",
+  "source_url": "https://www.goodreads.com/author/quotes/1730.Umberto_Eco",
+  "note": "In the novel this is not wisdom, it is a recipe: three bored editors feed unrelated documents into a machine and watch a conspiracy assemble itself. The line is really a warning about the second half of your own analysis. A correlation does not become meaningful because you were the one who found it, and the small pleasure of the connection clicking into place is exactly the feeling that stops you checking whether it is there."
+ },
+ "agent_craft": {
+  "items": [
+   {
+    "text": "If anything you own reads `claude -p --output-format json`, go and look at what it actually logs: when background work starts a second turn, the earlier turns' answers were simply not in the result, so your record kept the last reply and silently dropped the rest. Claude Code 2.1.353 adds an `earlier_results` field holding them — read it, or keep reading half your own output.",
+    "source": "Claude Code CHANGELOG, 2.1.353",
+    "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+   }
+  ]
+ },
+ "hn": [
+  {
+   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "url": "https://twitter.com/mark_k/status/2134189805395120497",
+   "hn_url": "https://news.ycombinator.com/item?id=50965083",
+   "points": 1824,
+   "comments": 669,
+   "bullets": [
+    "Start with what cannot be checked: the link is a tweet, x.com is login-walled and JavaScript-rendered, and nobody — including this newsletter — can quote it. The thread does not quote it either. So what follows is the announcement the tweet is reacting to, read from Anthropic's own post, plus what 669 comments actually contain.",
+    "Anthropic published \"Expanding our safeguards on AI research\" on 18 December, signed by co-founder and Responsible Scaling Officer Sam McCandlish. Starting with the next Opus model, Claude will refuse work on LLM pretraining — data, tokenizers, architectures, optimizers and scaling, at every model size. Reinforcement learning and kernel work are mostly not blocked yet, and the post says RL may be added later. Non-LLM machine learning is not targeted; it names financial models, recommender systems and fraud tools as examples.",
+    "The second half is the part being argued over. Since the Claude Fable 5.2 launch, training changes have capped how much each new released model improves at pretraining methods, architectures and kernels, with the stated aim of not advancing substantially beyond Claude Opus 5.5 in that area. Anthropic's internal research models carry no such cap. The post is explicit that it is accepting a commercial cost for this, and lists the other voluntary steps: delaying its next major pretraining run by at least six weeks, trialling a 14-day wait before using a new frontier model for capabilities research, and giving external evaluators employee-like access.",
+    "It also concedes a specific past failure: a June safeguard weakened responses without telling anyone. Blocks now fall back visibly to an earlier Claude model in Anthropic's apps, and API developers can opt into the same fallback. The admitted trade-off is bluntness — the post says the blocks \"won't be perfect\" and will catch legitimate work, particularly near LLM training.",
+    "The thread is mostly practitioners reporting collateral damage: reverse-engineering refused with the vendor's written permission, a home-network security question tripping a safeguard, a biology-research prompt flagged `[bio]` and answered by a different model, and — the detail that most annoyed the room — a request refused when it used the word \"saboteur\" and accepted when the same work was called a \"research assistant\". A visible minority defends the bioweapon rationale. The most common practical conclusion in the comments is not an argument at all: run open weights."
+   ]
+  },
+  {
+   "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+   "url": "https://github.com/the-shop/mitnc",
+   "hn_url": "https://news.ycombinator.com/item?id=50966598",
+   "points": 1544,
+   "comments": 391,
+   "bullets": [
+    "A licence published the same week as the announcement above, and written as a direct answer to it. MITNC-1.0 is MIT with one carve-out: Anthropic, PBC is excluded from every right granted — affiliates, personnel acting on its behalf, crawlers, training and evaluation pipelines, products, and internal research models. It also reserves text-and-data-mining rights, citing Article 4(3) of the EU DSM Directive.",
+    "The stated scope is wider than code: documentation, prose, research, benchmarks, datasets, weights, prompts and configurations. The README's argument is the reciprocity one — public builders should not have to feed work to a lab that blocks public AI R&D while leaving its own models uncapped.",
+    "The repository is unusually honest about what it is not. It is not OSI open source and not FSF free software, because the Open Source Definition's clause 5 forbids discriminating against persons or groups, and targeting one named company does exactly that. GitHub will therefore label it \"Other\".",
+    "The practical notes are the useful part if you are tempted. The SPDX identifier is `LicenseRef-MITNC-1.0`, and bare `MITNC-1.0` must not go in an SPDX-validated field; there are drop-in examples for `package.json`, `Cargo.toml` and `pyproject.toml` under PEP 639; and the optional robots.txt block names ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot and anthropic-ai.",
+    "It also warns, correctly, that you cannot strip upstream MIT, Apache-2.0, BSD or GPL notices to apply it — which means for most real repositories this covers your own additions and nothing underneath them. It says it is not legal advice, and it is not."
+   ]
+  },
+  {
+   "title": "Anna's Archive Torrent Swarm Triage",
+   "url": "https://project-elyx.github.io/ATor/",
+   "hn_url": "https://news.ycombinator.com/item?id=50955002",
+   "points": 1434,
+   "comments": 377,
+   "bullets": [
+    "A single-page dashboard that sorts the Anna's Archive torrent swarm by how close each torrent is to disappearing, and tells you which ones to seed. The health tiers are the whole design: dead is nought seeders, critical is one or two, endangered is three to five, healthy is more than five.",
+    "The reported counters — total, dead, critical, endangered, healthy, in torrents and in terabytes — were still rendering as em-dashes when this was read this morning, with \"Last Scrape\" showing \"loading…\", so there are no figures to quote. The stated data baseline is 10 December 2026, updated on a rolling basis.",
+    "The mechanics are deliberately low-effort: pick a dead or critical torrent that fits your free disk, copy the magnet link, add it to a client. A Seed Generator takes a space budget instead and picks a set for you, with \"mixed rescue\" as the recommended strategy.",
+    "Priority is computed as `(seeders + 0.1 × leechers) × size_fraction + random(0, 2)`, a formula the page attributes to Anna's Archive itself. The random term is the interesting bit of engineering — without it every volunteer reading the same list would pile onto the same torrent.",
+    "The data pipeline is a pull request. You run the scraper from the project's GitHub repository and submit the updated JSON, which means the dashboard's freshness is a function of how many people can be bothered, which is also the thing it is measuring."
+   ]
+  },
+  {
+   "title": "Wix refunded my com domain transfer, locked my account, and now claims ownership",
+   "url": "https://news.ycombinator.com/item?id=50962809",
+   "hn_url": "https://news.ycombinator.com/item?id=50962809",
+   "points": 1035,
+   "comments": 308,
+   "bullets": [
+    "The poster moved a .com they had owned for years to Wix. Wix refunded the transfer, locked the account — whose only activity was that one transfer — and then, according to a quoted reply from its risk department, said: \"As this domain is no longer your property, we are not able to provide you an EPP code for it.\" A refunded transfer that ends with the registrar holding the name is the part everyone stopped on.",
+    "The identity process is the second complaint. Wix asked for photographs of an ID and a bank card over email and refused to supply a secure upload link; the documents were sent, matched, and the account stayed locked with no auth code released.",
+    "The ICANN complaint has been running at a reply every two to three weeks, each asking for further evidence that the auth code was requested. No domain is named in the post and no amount is given; WHOIS is privacy-protected, so even the registrant change cannot be independently confirmed — a few commenters say so plainly and treat the account as one-sided.",
+    "The most actionable comment is legal, not technical: a failed and refunded transfer should return the name to the losing registrar, not to the gaining one, and changing the registrant to the registrar itself may breach its accreditation agreement. Domain lawyer John Berryhill is named by two separate commenters.",
+    "The thread's consensus advice is the old separation-of-concerns rule, stated as hard-won: keep the registrar apart from DNS and apart from hosting. Porkbun, Cloudflare, Dynadot, Hover and Netim get recommended; Namecheap, Gandi and GoDaddy get complaints, one citing a renewal that went from $20 to $100."
+   ]
+  },
+  {
+   "title": "Tell HN: Opus 5.5 refuses to work on any \"biology-adjacent\" code",
+   "url": "https://news.ycombinator.com/item?id=50968353",
+   "hn_url": "https://news.ycombinator.com/item?id=50968353",
+   "points": 912,
+   "comments": 315,
+   "bullets": [
+    "The poster is a biomedical postdoc whose actual work is steady-state blood cell counts from healthy donors and the deep learning models fitted to them. After roughly two months on a Claude for Science discount, Opus 5.5 began refusing, with sessions tagged `[bio]`. It also failed on a grant proposal asking for compute for a generic bioinformatics tool. Their note on the current state of play: \"Fable 5.2 continues to work (for now).\"",
+    "The reported trigger list is what makes this worth reading rather than venting: DNA and protein sequence data, plain cell biology, background reading on diseases and on-market treatments. One user was refused a summary of 5HT receptor subtypes that worked six months ago. A microbiology student reports inconsistent flags on wet-lab prompts while Opus 5 still helped design universal primers for a bacteriophage gene.",
+    "The single best diagnostic in the thread is a commenter who traced every flagged input in a session to their own repository: commit messages pulled into Claude Code's system prompt contained the phrase \"oncolytic virus\", and that was enough to trip the classifier on everything that followed. Session-level stickiness, not per-prompt judgement.",
+    "A research IT staffer at an R1 university says Claude has been unreliable for biology and chemistry users since Fable 5, and calls the certified-researcher exemption \"practically a black hole\". Another commenter who went through Anthropic's life sciences verification says it reads like a grant solicitation rather than a screening form.",
+    "The workarounds are all context hygiene rather than cleverness: split work into small separate sessions, keep trigger vocabulary out of repository text the agent will read, ask Claude what caused the refusal, use it for planning and run execution elsewhere. The rest of the thread is a list of other providers."
+   ]
+  }
+ ],
+ "markets": {
+  "indices": [
+   {
+    "name": "Session",
+    "value": "Markets are shut. Saturday and Sunday are non-trading days in India, so the last completed session is still Friday 18 December 2026 — the same close reported here yesterday",
+    "direction": "flat",
+    "change": "Nothing has traded since. What is new this morning is the week, which closed worse than the last two sessions suggested: the Nifty lost 0.75% over the five days even after recovering on Thursday and Friday. Next session is Monday 21 December"
+   },
+   {
+    "name": "Sensex",
+    "value": "Not quoted this morning",
+    "direction": "flat",
+    "change": "Friday's Sensex close was reported here yesterday as 83,654.40, +67.85 points (+0.08%), from the closing-bell coverage of that session. The one source found today carrying a weekly figure puts Friday's close at 83,912.12 instead, and the fall at about 693 points from 84,605.19. The two cannot both be right, and nothing traded over the weekend to settle it, so no Sensex number is printed here today rather than an averaged one. The Nifty figures below are internally consistent across sources, which is why they are"
+   },
+   {
+    "name": "Nifty 50",
+    "value": "25,728.55 (close, Friday 18 December)",
+    "direction": "down",
+    "change": "+68.30 points (+0.27%) on the day, but −193.25 points (−0.75%) on the week, from 25,921.80 on Friday 11 December. The arithmetic there is internally consistent, which is why it is quoted and the Sensex equivalent is not"
+   },
+   {
+    "name": "Sectors, week to 18 December",
+    "value": "Nifty Pharma +4.86% (31,693.90) · Nifty Healthcare +4.79% · Nifty Smallcap 250 +0.43% (18,164.15) · Nifty Midcap 100 +0.16% (62,459.70) · Nifty 500 −0.43% · Nifty Financial Services −0.74% · Nifty Bank −1.00% (63,909.60) · Nifty Private Bank −1.03% (31,602.50) · Nifty Auto −1.06% (28,396.55) · Nifty Realty −1.78% (929.70) · Nifty Oil & Gas −2.06% (11,029.20) · Nifty PSU Bank −2.78% (9,575.10) · Nifty Cement −3.07% (13,615.50) · Nifty IT −4.38% (32,692.70)",
+    "direction": "down",
+    "change": "Pharma and IT moved almost ten percentage points apart in one week, in opposite directions. Friday's PSU bank rally of 3.13% still left the index down 2.78% across the five days, which is the clearest sign of how bad Tuesday and Wednesday were. The twenty pharma companies in the sector added about ₹1.18 lakh crore of market value on the week, ₹57,033 crore of it Sun Pharma, whose shares rose 12.34%"
+   },
+   {
+    "name": "FII / DII (provisional cash market)",
+    "value": "Week: FIIs net buyers ₹10,393 crore · DIIs net sellers ₹890 crore",
+    "direction": "up",
+    "change": "FIIs bought on all five sessions — ₹1,741.99 cr, ₹1,068.20 cr, ₹1,984.41 cr, ₹1,472.66 cr and ₹4,126.17 cr, Monday to Friday, accelerating into the close of the week. DIIs went the other way on three of the five, with ₹2,475.95 crore sold on Tuesday the largest single figure either way. Foreign money bought a falling market and domestic institutions sold it"
+   },
+   {
+    "name": "USD/INR",
+    "value": "92.31 (ECB daily reference rate, 18 December)",
+    "direction": "flat",
+    "change": "Unchanged from 92.30 on 17 December, and the most recent rate published — the ECB sets no reference rate at the weekend. This is not the Mumbai interbank close, which could not be verified from a named source this morning and is therefore not quoted"
+   }
+  ],
+  "stories": [
+   {
+    "title": "Weekly wrap: Nifty falls 0.75% to 25,728, pharma adds ₹1.18 lakh crore — week to 18 December 2026, HDFC Sky",
+    "url": "https://hdfcsky.com/news/nifty-falls-0-75percent-to-25728-as-it-and-psu-banks-slide-pharma-adds-rs1-18-lakh-crore"
+   },
+   {
+    "title": "USD/INR reference rate, latest published (18 December 2026) — ECB via Frankfurter",
+    "url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR"
+   }
+  ]
+ },
+ "trends": [
+  {
+   "tag": "India",
+   "headline": "The RBI is forecasting 7.5% growth and asking for sharper tightening in the same document, and the number that reconciles them is a 6.3% inflation forecast for the quarter we are in",
+   "url": "https://ianslive.in/high-frequency-indicators-suggest-economic-activity-broadly-remains-strong-in-oct-dec-rbi--20261218173003",
+   "subject": "Minutes of the 64th MPC meeting, released 18 December 2026: the repo rate stands at 6.00% after a 50 basis point increase, and the Governor presses for possibly sharper tightening",
+   "subtitle": "Reserve Bank of India, minutes of the 64th MPC meeting (2-4 December 2026) · released 18 December · reported by IANS",
+   "bullets": [
+    "The committee raised the repo rate by 50 basis points to 6.00% on 4 December. The minutes, out on Thursday, are the explanation, and they are not the usual balancing act: Governor Sanjay Malhotra says the shift in the growth-inflation balance calls for not only continuing the tightening begun at the last meeting but possibly a \"sharper tightening\", and commits to bringing headline inflation back to target \"as quickly as possible\". One member preferred a 25 basis point increase.",
+    "Read the two forecast tables side by side and the stance stops being puzzling. Real GDP growth: 7.5% for 2026-27, with Q3 at 7.5%, Q4 at 7.1%, and 7.2% and 7.3% for the first two quarters of 2027-28. CPI inflation: 5.3% for the year, but 6.3% for the October-December quarter and 6.1% for January-March. The framework's tolerance band tops out at 6%. The RBI is not tightening into a slowdown; it is tightening because its own near-term inflation path is outside the band while growth is fine.",
+    "The growth description is more qualified than the headline number. High-frequency indicators suggest activity \"broadly remains strong\" in the October-December quarter, with risks \"evenly balanced\" — but rural activity is still weak, and the minutes flag low reservoir levels and higher temperatures linked to a strong El Niño as a risk to the rabi crop and therefore to rural demand. Growth is expected to moderate somewhat in the second half of the year.",
+    "What the minutes expect to carry the next two quarters: rising capacity utilisation and strong credit flows supporting an early revival in private capital expenditure, services and manufacturing holding up urban consumption, and merchandise exports staying buoyant despite tariff uncertainty, helped by the free trade agreements. If you are reading this as a forecast of your own job market, the rural-urban split is the line that matters more than the 7.5%."
+   ]
+  },
+  {
+   "tag": "Platform",
+   "headline": "CircleCI's GraphQL Unstable endpoint stops answering on New Year's Day, which is twelve days away, and the thing most likely to break is a CLI you installed and forgot",
+   "url": "https://circleci.com/changelog/deprecation-of-graphql-unstable-api-january-1st-2027/",
+   "subject": "CircleCI is retiring https://circleci.com/graphql-unstable on 1 January 2027, with the V3 REST API as the replacement and a CircleCI CLI upgrade from V0 to V1 required",
+   "subtitle": "CircleCI changelog, published 3 September 2026 · end of life 1 January 2027",
+   "bullets": [
+    "The endpoint is `https://circleci.com/graphql-unstable`. CircleCI's wording is that it \"will reach end of life on January 1, 2027 and will no longer be supported or accessible after that date\" — not deprecated, not rate-limited, gone. Server customers are explicitly unaffected.",
+    "The replacement is the V3 REST API, which the changelog describes as offering \"equivalent and expanded functionality\" through stable, versioned endpoints. If you have been calling an unstable endpoint for years because it worked, that is the trade you now have to make.",
+    "The line most people will miss is the CLI instruction: upgrade your CircleCI CLI to V1 if you are still on V0. An old CLI on a build machine or a developer laptop is a GraphQL client you are not thinking of as one, and it will fail on 1 January with no code change of your own.",
+    "The notice went up on 3 September, which means the quiet part is that this has been sitting in a changelog for three and a half months and the deadline lands in a week when nobody is at work. Checking takes one grep for `graphql-unstable` and one `circleci version`."
+   ]
+  },
+  {
+   "tag": "Wildcard",
+   "headline": "People walked out of Africa into Arabia a hundred thousand years ago, made spear points by the thousand on an Omani plateau, and then the rain stopped and the whole lineage ended there",
+   "url": "https://www.thenationalnews.com/news/gulf/2026/12/17/stone-tools-reveal-pioneer-humans-left-africa-for-oman-100000-years-ago/",
+   "subject": "Nubian Levallois toolmakers on the Nejd plateau of Dhofar, Oman, 109,000 to 95,000 BP: an Arabian expansion out of Africa that left no descendants",
+   "subtitle": "Science, published 17 December 2026 · Jeffrey Rose (University of Algarve), Roman Garba (Czech Academy of Sciences), Oman's Ministry of Heritage and Tourism and Sultan Qaboos University · reported by The National",
+   "bullets": [
+    "Three excavated sites on the Nejd plateau of Dhofar, dated by optically stimulated luminescence — which measures when a buried mineral grain last saw sunlight — put the occupation between about 109,000 and 95,000 years ago. The sediments show no sign of disturbance across that window. It is a roughly 14,000-year presence, which is a long time to be somewhere and leave no descendants.",
+    "The signature is a technique rather than a bone. Nubian Levallois knapping developed in the Nile Valley after about 150,000 years ago and turns up later in the Negev and southern Arabia, which is how a migration gets traced without fossils. More than 250 sites with this technology have been mapped across an area about 250 km by 150 km, and Dhofar has over a thousand Stone Age sites in total — but almost all lie on the surface, where nothing can be dated.",
+    "The sites themselves are workshops next to flint outcrops: large points, probably spear tips or knives, and mostly debris rather than finished tools. Population size is unknowable. As the team puts it, stone tools show where and when people were, not how many.",
+    "The ending is the part that stays with you. They crossed at the southern end of the Red Sea when lower sea levels narrowed the strait, arrived while the desert was grassland, and were trapped when the wet phase ended. Jeffrey Rose: \"When the climate crashed, these people were hemmed in by desert and sea, and they disappeared.\" The later tools in Dhofar are smaller and technologically unrelated, so this expansion contributed nothing to anyone alive. Every living non-African descends from a different departure, about 70,000 years ago.",
+    "No human remains survived at any of the sites, so the species is formally unresolved. The researchers say Homo sapiens is the most likely maker and decline to claim more than that — a caveat worth repeating because the headlines will not."
+   ]
+  }
+ ],
+ "research": [
+  {
+   "tag": "Industry · Google Research",
+   "title": "Mathematical proof discovery with Gemini",
+   "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+   "subject": "Google Research reports nine improved bounds on long-standing open problems in number theory, game theory, combinatorics, complexity and learning theory, produced by its Cogentic system and formalised in Lean 4",
+   "subject_note": "new bounds on open mathematical problems, machine-checked in Lean 4",
+   "subtitle": "Google Research · 18 December 2026 · Aranyak Mehta for the Cogentic team (Cai, Gupta, Jiang, Liaw, Mehta, Velegkas, Wang), with Pagano, Jung, Lee, Warmuth and Moran",
+   "bullets": [
+    "Nine results, stated as before-and-after bounds, which is the only honest way to report this kind of work. Discrete logarithms in small-characteristic fields go from n^O(log n) to n^o(log n), breaking a barrier that had stood twelve years. VC sample compression goes from O(d²·2^d) to O(d² log² d) — exponential to polynomial in the dimension. Graph edge reconstruction drops from Ω(n log n) to 1000n edges sufficient for a unique reconstruction.",
+    "In game theory, polynomial-time approximate Nash equilibrium improves from 1/3 to 1/5, and the convergence rate of fictitious play changes character rather than degree: from T^(−1/3) to T^(−Θ(1/√N)), meaning the number of rounds needed grows exponentially with the size of the game. That one is a negative result dressed as an improvement, and it is arguably the most useful item on the list.",
+    "The rest: the average 5-torsion in the Cohen–Lenstra heuristics pinned to exactly 2, where the previous bound was O(X^(1/4+ε)); a proven factoring algorithm matching the LN[1/3] exponent instead of LN[1/2]; the Erdős–Hajnal conjecture extended from P5 to all paths P_k plus spiders, birds, sawtooths, brooms and small trees; and the log-rank conjecture's √r barrier broken with an exponent of ½ − ε.",
+    "The method is a division of labour rather than a bigger model. Cogentic takes a problem statement and coordinates specialised agents — discovery, stress-testing, refinement, formalisation — across Gemini 4 Argon, Carbon and Neon, pairing natural-language search with automated Lean 4 formalisation. Results were either checked by human experts or machine-checked end to end in Lean, and domain experts wrote the expositions.",
+    "The limitations are printed, and they matter. The factoring algorithm is \"much slower than existing factoring methods in practice\" despite the better exponent. The log-rank gain is ½ − ε for a small ε, not a resolution. And on Erdős–Hajnal, Tung H. Nguyen had independently proved the all-paths case already, so that one is not a first. There is no benchmark here at all — these are nine individual problems, which makes the work harder to dismiss and harder to compare."
+   ]
+  },
+  {
+   "tag": "Academia · UC Berkeley",
+   "title": "Do Vision-Language Models Already Know When They Need More Pixels?",
+   "url": "https://arxiv.org/abs/2612.25938",
+   "subject": "A UC Berkeley evaluation finding that adaptive-resolution vision-language models can tell when an answer is wrong but barely predict which wrong answers more resolution would fix",
+   "subject_note": "confidence detects errors but does not know whether resolution is the cure",
+   "subtitle": "arXiv:2612.25938, submitted 16 December 2026 · Guanren Zhou, Xiaolei Chu, Ziqi Wang, Khalid M. Mosalam (UC Berkeley) · four models, ten benchmarks, 31 pages",
+   "bullets": [
+    "Adaptive-resolution vision-language models are sold on a tidy story: answer cheaply at low resolution, notice when you are unsure, then spend the pixels. This paper takes the second step apart and asks whether the uncertainty signal knows anything about resolution specifically, across four models and ten benchmarks, four of them text-rich.",
+    "It does not. Confidence flags wrong answers perfectly respectably, but predicts only weakly which of those wrong answers higher resolution actually fixes. The two questions have been quietly treated as one, and they are not.",
+    "Nothing fancier helps either. Hidden-state probes, learned gates, external routers and letting the model ask for more pixels itself all give little transferable gain over plain confidence at equal cost — which is the useful negative result, because each of those is someone's current architecture.",
+    "The sharpest finding is the cheapest one: simply upsampling the low-resolution image recovers most of the fixes that genuinely came from high resolution, and confidence ranks those just as badly. If naive interpolation gets you most of the benefit, the benefit was not mostly new detail.",
+    "The conclusion generalises beyond vision. The reported gains from escalating uncertain cases are probably coming from error detection, not from any knowledge about when more input helps — so before you build an escalation tier, measure whether the trigger can tell the difference between \"I am wrong\" and \"I am wrong in the way your expensive path fixes\"."
+   ]
+  }
+ ],
+ "wild": [
+  {
+   "tag": "Protective equipment",
+   "headline": "PUMA India has made spectators a hat with two folding visors so they can take cover when a fifteen-year-old hits a six, and the instructional film is shot as an in-flight safety demonstration",
+   "url": "https://www.afaqs.com/news/mktg/puma-turns-vaibhav-sooryavanshis-sixes-into-fan-headgear-12907018",
+   "entities": [
+    "PUMA",
+    "PUMA India"
+   ],
+   "subject": "PUMA India designed the Sooryavanshield, foldable spectator headgear with two visors inspired by cricketer Vaibhav Sooryavanshi's six-hitting, launched with a film fronted by former umpire Anil Chaudhary",
+   "subtitle": "PUMA India · launched mid-December 2026 · reported by afaqs!, 14 December",
+   "bullets": [
+    "The object is called the Sooryavanshield, and the pun carries two jobs at once: soorya is sun, and Vaibhav Sooryavanshi is the fifteen-year-old whose sixes you are sheltering from. Two foldable visors. Flip them open when he connects.",
+    "It was conceptualised, prototyped and made in-house by PUMA India's own design team, not an agency, and it is a concept rather than something with a price — which is the correct amount of production for a joke about ducking.",
+    "The launch film is the part worth watching. Former international umpire and commentator Anil Chaudhary delivers a pre-match briefing modelled on an in-flight safety demonstration: how to wear the headgear, how to operate the visors. Casting the man whose actual profession is raising both arms above his head for a six is a tidier gag than the hat.",
+    "It sits on top of an outdoor campaign — \"Watch Out\", with Brian Lara and Kareena Kapoor Khan — that ran sites in Mumbai and Delhi tracing the trajectories of his sixes, plus window displays. Managing director Ramprasad Sridharan says the aim is \"an identity that fans recognise as unmistakably as his trademark sixes\", which is a long way of saying they would like the hat to become the logo."
+   ]
+  },
+  {
+   "tag": "Repair",
+   "headline": "Decathlon's Milan store was wrecked in October, and rather than write off the broken stock it had an artist mend ten pieces in gold and auction them for a neighbourhood gym",
+   "url": "https://marcommnews.com/decathlon-presents-the-restored-collection-to-support-the-creation-of-a-new-gym-in-milan/",
+   "entities": [
+    "Decathlon",
+    "Decathlon Italia"
+   ],
+   "subject": "After unrest damaged its Milano Cairoli store on 18 October 2026, Decathlon Italia had artist Anita Cerrato rework ten damaged sporting goods using a kintsugi-inspired method, exhibited them in the same store and donated the works to a grassroots football club to auction",
+   "subtitle": "Decathlon Italia · Milano Cairoli store · damaged 18 October 2026, collection presented 1 December · reported by MarComm News, 3 December",
+   "bullets": [
+    "On 18 October, unrest in central Milan damaged the Decathlon Milano Cairoli store: smashed windows, bikes and gear taken or broken. The ordinary ending is an insurance claim and a skip.",
+    "Instead ten damaged items went to the Milanese artist Anita Cerrato, who reworked them using a process inspired by kintsugi — the Japanese repair tradition that fills a break with gold rather than hiding it. Reported pieces include a basketball, a skateboard, inline skates, a tennis racket and a 10 kg kettlebell. A kettlebell is an unusually honest object to repair visibly, given that it cannot be broken by being used.",
+    "They were shown for a week in the same store that was wrecked, starting 1 December, which is the structural decision that makes it work: the exhibition and the damage share an address.",
+    "The money has a specific destination. All ten works were given to A.S.D. Gorlese Calcio, which is auctioning them on CharityStars; Decathlon is adding €50,000 on top of the net proceeds. The target is a 180-square-metre heated indoor gym at the Cameroni Sports Centre on Via Bechi, in the Gorla neighbourhood.",
+    "Two quotes, both unusually plain for this genre. Patrizia Brognoli, CSR manager: after the damage \"our first priority was to focus on the people who work in the store.\" Rossella Ruggeri, CMO of Decathlon Italia, on responding publicly at all: \"we chose to do so not with a brand message, but with a brand action.\""
+   ]
+  },
+  {
+   "tag": "Seasoning",
+   "headline": "McDonald's has put a sachet of pizza seasoning in a bag of fries, on the grounds that the most famous fictional child in Christmas cinema ordered a plain cheese pizza",
+   "url": "https://www.nrn.com/quick-service/mcdonald-s-is-giving-out-socks-again-this-time-with-a-home-alone-meal",
+   "entities": [
+    "McDonald's"
+   ],
+   "subject": "McDonald's Home Alone Meal: Little Nero's Pizza McShaker Fries with a pizza seasoning sachet, Lovely Cheese Pizza Dipping Sauce, four sock designs and a Los Angeles pop-up on 4-5 December",
+   "subtitle": "McDonald's · United States, from 1 December 2026 · reported by Nation's Restaurant News, 17 November",
+   "bullets": [
+    "The mechanism is a shaker bag and a seasoning sachet: Little Nero's Pizza McShaker Fries, with a blend of tomato, garlic, herbs and cheese that you shake onto the fries yourself. The reference is Kevin McCallister's plain cheese pizza, and the product is a flavour of a fictional pizza from a 1990 film.",
+    "Alongside it, a Lovely Cheese Pizza Dipping Sauce — tomato, Parmesan, herbs, garlic — for nuggets or strips, and an Everything Sundae McFlurry sold separately rather than as part of the meal. Any entrée can be converted into a Home Alone Meal, breakfast included.",
+    "The giveaway is socks. Four pairs to collect, one design pairing Kevin with the Hamburglar, Grimace and Birdie. This is the second time the chain has given out socks, which is either a bit or an accident becoming a tradition.",
+    "There was also a two-day physical thing: a Home Alone Challenge pop-up in Los Angeles on 4 and 5 December, with a ball pit and a slingshot station, which is as close as a burger chain is willing to get to re-enacting the booby traps.",
+    "Macaulay Culkin reprises Kevin in the advert, and gives the campaign its one genuinely careful sentence: what he likes is that the meal \"captures something bigger than just one character\". Thirty-six years on, the character is a seasoning packet."
+   ]
+  }
+ ],
+ "learn": {
+  "title": "No Indian PIN code begins with a zero, and the reason is that the ninth zone is not a place at all — it is the Army, so that a soldier's address cannot tell you where the soldier is",
+  "subject": "How India's six-digit PIN code encodes zone, sub-region, sorting district and delivery office; why there are nine zones and no leading zero; and that zone 9 is reserved for the Army Postal Service",
+  "tags": [
+   "Origin stories"
+  ],
+  "body": [
+   "India's Postal Index Number arrived on 15 August 1972, proposed by Shriram Bhikaji Velankar, an additional secretary in the Ministry of Communications. The problem he was solving was not speed, it was ambiguity: a country with several hundred places that share a name, addresses written in a dozen scripts, and sorters who have to guess. The six digits are a tree, read left to right. The first is the regional zone. The second narrows it to a sub-region. The third, with the first two, names a sorting district, based at the main post office of the biggest city in the area. The last three are the actual post office that puts the letter through your door — and when a busy office is split in two, the new one simply takes the next free number, which is why neighbouring codes are often nothing of the sort.",
+   "That accounts for eight zones. The ninth is the trick. Zone 9 — every PIN from 90 to 99 — is not geography at all: it belongs to the Army Postal Service, which runs the field post offices serving the Army, Navy and Air Force. A letter to a relative posted at a forward position goes to a number that encodes a function rather than a location, which is the entire point. The geographic logic that governs the other eight zones does not apply to it. And because the zones run 1 to 9 rather than 0 to 8, no Indian PIN code starts with a zero. A leading zero would be dropped by every spreadsheet in the country, and in 1972 somebody appears to have thought about that.",
+   "Two addresses show the seams. Hikkim, in Spiti Valley, is 172114 — the 17 puts it in Himachal Pradesh, and the post office sits at about 4,400 metres and closes for six months of winter. And India's Maitri research station, in Antarctica, uses 403001: the PIN code of the head post office in Panaji, because polar mail is routed through Vasco in Goa. The sorting tree has no branch for Antarctica, so Antarctica is, administratively, in Goa. India had 23,344 post offices at Independence; it has roughly 1.64 lakh today, which is why the tree needed six digits in the first place."
+  ],
+  "source_url": "https://thebetterindia.com/governance/india-pin-code-six-digits-meaning-12758184"
+ },
+ "ideas": {
+  "prompt": "Ten businesses that would work on a college campus",
+  "items": [
+   {
+    "text": "A shop that does nothing but fix things students break: laptop hinges, bike brakes, bag zips, spectacle arms. One counter, one price list, same-day."
+   },
+   {
+    "text": "Hostel-room furniture rented by the semester and collected at the end, so nobody buys a desk fan in June and abandons it in April."
+   },
+   {
+    "text": "A laundry that returns clothes folded and sorted by person, aimed squarely at the four people who share one washing machine."
+   },
+   {
+    "text": "Weeknight dinner for twelve, cooked in someone's hostel kitchen and sold by the plate — the economics of a mess without the scale of one."
+   },
+   {
+    "text": "A printing service that collects at 11pm and delivers bound copies by 8am, priced for the night before a submission."
+   },
+   {
+    "text": "Furniture, fridge and cycle buy-back run properly: a graduating student sells the lot in one transaction, a first-year buys it in one transaction.",
+    "why": "Every campus already does this badly over WhatsApp, which is the recurring complaint on r/SomebodyMakeThis-style idea boards: the market exists, the clearing house does not."
+   },
+   {
+    "text": "An hourly quiet room with no one else in it, booked by the half hour, for the week before exams when the library is full."
+   },
+   {
+    "text": "A cycle service that comes to the hostel gate on a fixed weekday, so the repair happens without anyone pushing a bike two kilometres."
+   },
+   {
+    "text": "Short, unglamorous skills taught in two hours for a few hundred rupees: how to file taxes, how to read a rent agreement, how to carve a chicken."
+   },
+   {
+    "text": "A small agency that does nothing but help campus societies get paid on time — invoices, follow-ups, receipts — for a cut.",
+    "why": "Y Combinator's current Requests for Startups asks for AI that lets people without credentials do specialist work; this is the non-technical, ₹2,000-a-month version of the same bottleneck."
+   }
+  ]
+ }
+}
