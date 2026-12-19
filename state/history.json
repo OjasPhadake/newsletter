@@ -14260,6 +14260,146 @@
         "hydrogeninsight.com",
         "mediainfoline.com"
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "issue": 1,
+      "quote_text": [
+        "Civilization advances by extending the number of important operations which we can perform without thinking about them."
+      ],
+      "quote_author": [
+        "Alfred North Whitehead"
+      ],
+      "idea_text": [
+        "Mild Peril — a chilli house that has quietly turned everything down for you.",
+        "Reheat — a leftovers bar that opens at eleven at night and is entirely honest about it.",
+        "The Anonymous Chef — the kitchen is behind a curtain and the staff are trained to say it does not matter who is back there.",
+        "Tandoor of Duty — a kebab shop that has been sued once and intends to be sued again.",
+        "Al Dente's Waiting Room.",
+        "Soup to Nuts — technically a menu description, legally an allergy warning.",
+        "Nothing Fancy — eleven courses, no sign on the door, ₹9,000 a head.",
+        "Buffet of the Vanities — one long table, and a plate sized to shame you.",
+        "Curry Favour — the pun is the business plan, and the review writes itself.",
+        "The Second-Best Biryani in Town."
+      ],
+      "idea_prompt": [
+        "Ten terrible names for a restaurant"
+      ],
+      "tip_text": [
+        "If you open a prompt with a file path, do not trust `ultrathink` in that prompt: until Claude Code 2.1.353 the keyword was silently ignored whenever the prompt started with a path. Upgrade, or put the word in front of the path — and if you have been quietly concluding that extended thinking does nothing for you, this is a plausible reason why."
+      ],
+      "hn_id": [
+        "50951237",
+        "50930817",
+        "50947153",
+        "50950460",
+        "50936177"
+      ],
+      "link": [
+        "https://murugappan.com/long-live-annas-archive/",
+        "https://thijs.net/posts/epstein-files-unshredded",
+        "https://meet.hn",
+        "https://enshittification.peng.ly/",
+        "https://news.ycombinator.com/item?id=50936177",
+        "https://www.forbesindia.com/business/geopolitics/india-signs-fta-with-eu-securing-its-third-trade-deal-in-four-days-article/3001683",
+        "https://developers.google.com/custom-search/v1/overview",
+        "https://arxiv.org/abs/2411.09615",
+        "https://www.grocerygazette.co.uk/2026/12/14/saibsurys-marketing-sleigh-ooh/",
+        "https://www.media4growth.com/showcase/campaigns/yesmadam-takes-its-bid-on-wheels-to-the-ipl-auction-88021",
+        "https://www.restaurantbusinessonline.com/food/long-john-silvers-sprinkles-crumblies-new-menu-territory",
+        "https://openai.com/index/human-oversight-of-ai-research",
+        "https://arxiv.org/abs/2612.26031",
+        "https://insights.dsij.in/dsijarticledetail/closing-bell-nifty-50-gains-68-points-sensex-rises-68-points-psu-bank-stocks-rally-313-61084",
+        "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-18-2026-bse-and-sun-pharma-gain-while-interglobe-aviation-drops-over-2",
+        "https://www.chinimandi.com/sensex-nifty-end-marginally-higher-psu-bank-pharma-stocks-lead-sectoral-gains/",
+        "https://compoundingai.in/fii-dii-data/2026-12-18",
+        "https://api.frankfurter.dev/v1/2026-12-18?base=USD&symbols=INR"
+      ],
+      "subject": [
+        "India and the European Union signed their long-negotiated commercial pact at Brussels on 16 December, Europe scrapping most duties at once and New Delhi spreading its own openings over the coming decade",
+        "The Custom Search JSON API shuts down on 1 January 2027; new sign-ups are already closed",
+        "Choi, Huang and Goldenfeld show that in overdamped chiral active matter — the living crystalline phase formed by populations of swimming starfish embryos — noise from self-propulsion and collisions is required to generate persistent odd elastic waves, and give a criterion and phase diagram for when they appear",
+        "Sainsbury's hung a sleigh, eight reindeer and its carrot-liveried grocery van from two cranes above Waterloo Bridge for two days in December 2026",
+        "YesMadam parked a branded van as a mobile hoarding outside the Goa hotel hosting the two-day IPL player auction, with copy reading \"Kyu thak gaye na bid karte karte??\"",
+        "Long John Silver's is promoting Crumblies — the batter fragments that break off during frying — into a named topping across its menu, with Mac & Cheese with Crumblies becoming permanent in 2027",
+        "OpenAI counted how often Codex settles a design question by itself, then tested whether the people who ran those sessions could say afterwards what it had chosen",
+        "A University of Michigan group makes generation order an explicit input to one architecture, and finds the winning order is whichever matches how the data's dependencies are arranged",
+        "Why the adjacent motorway lane looks quicker: Redelmeier and Tibshirani's illusion account, and Bostrom's reply that denser slow lanes make the appearance accurate"
+      ],
+      "brand": [
+        "Sainsbury's",
+        "YesMadam",
+        "IPL",
+        "Long John Silver's"
+      ],
+      "brand_mention": [
+        "Waterloo Bridge",
+        "Roald Dahl's BFG",
+        "Charlotte Owers",
+        "Christmas",
+        "Goa",
+        "IPL",
+        "Kyu",
+        "Relax",
+        "YesMadam Instant",
+        "Spa",
+        "Rajat Bhasin",
+        "YesMadam's",
+        "Lexington",
+        "Mac",
+        "Cheese",
+        "Crumblies",
+        "England",
+        "Meredith Smith",
+        "Buffalo",
+        "Smith"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "India closed three trade agreements in four days, and the part that matters is not the signing — it is that the EU's concessions arrive now and India's arrive over ten years"
+        ],
+        [
+          "trends",
+          "Google's Custom Search JSON API switches off on 1 January, and the replacement it names only covers 50 domains"
+        ],
+        [
+          "trends",
+          "Starfish embryos pack themselves into a living crystal, and the waves that travel through it turn out to be driven by the one thing that is supposed to destroy order"
+        ],
+        [
+          "wild",
+          "Sainsbury's hung a sleigh, eight reindeer and one of its own grocery vans from two cranes above Waterloo Bridge, with the van harnessed at the front in place of Rudolph"
+        ],
+        [
+          "wild",
+          "A home-services app had no sponsorship of the IPL auction, so it parked a van outside the hotel and asked the people inside whether they were tired of bidding"
+        ],
+        [
+          "wild",
+          "A fish chain is building its 2027 menu around the crumbs that fall off its own batter, a by-product it trademarked in 1978"
+        ],
+        [
+          "research",
+          "Staying in the loop: Measuring human oversight of agent-mediated AI research"
+        ],
+        [
+          "research",
+          "Raster or Random? Let the Data Decide"
+        ],
+        [
+          "learn",
+          "The next lane really is faster — and the reason is not that you drew the unlucky lane, but that there are more drivers in the slow one to be unlucky in the first place"
+        ]
+      ],
+      "editorial_domains": [
+        "arxiv.org",
+        "developers.google.com",
+        "forbesindia.com",
+        "grocerygazette.co.uk",
+        "media4growth.com",
+        "restaurantbusinessonline.com"
+      ]
     }
   ]
 }
