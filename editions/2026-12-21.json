@@ -1,0 +1,325 @@
+{
+  "date_line": "Monday, 21 December 2026",
+  "issue": 1,
+  "preheader": "Hofstadter on why your own opinion sounds wrong in someone else's mouth; the Stop hook that never lets Claude stop, and the one field that prevents it; a blocklist of Anthropic's networks whose README was deleted a minute before it hit the front page; a cost-per-task chart redrawn on a linear axis; LinkedIn service requests that vanish once you pay; the safeguards post itself, now with the honesty evals attached; George Hotz declaring intellectual property over; markets shut until 9:15 this morning, with Friday's Sensex close finally pinned at 83,654.40; a six-month clock on any car you hand to a dealer from 1 January, after which it is the dealer's; Cloudflare retiring R2's old custom-domain routes, with one field that will publish a bucket if you guess it; thousands of burrows and bite marks from the few million years either side of the asteroid; Anthropic's own index finding computing enrolment down a fifth; six models handing liberals and conservatives different facts; a $15 shearling coffee sleeve; Wendy's rebuilding its 1980s conservatory for two days; a Telstra payphone that calls Santa; why the snooze button is nine minutes, which it mostly never was; and ten things worth learning from your grandparents.",
+  "quote": {
+    "text": "It is curious, how one often mistrusts one’s own opinions if they are stated by someone else.",
+    "author": "Douglas R. Hofstadter",
+    "work": "I Am a Strange Loop",
+    "source_url": "https://www.goodreads.com/author/quotes/3034502.Douglas_R_Hofstadter",
+    "note": "The uncomfortable part is that nothing about the opinion has changed — only who is holding it. Which means the confidence you had in it was never entirely about the argument; some of it was the private warmth of having arrived at the thing yourself. Hearing it said back is the closest you will get to a blind test of your own position, and it is worth noticing which ones survive."
+  },
+  "agent_craft": {
+    "items": [
+      {
+        "text": "If you write a `Stop` hook that sends Claude back to work — tests still failing, lint not clean — read `stop_hook_active` before you block. It is `true` when Claude Code is already continuing because of a stop hook, and the docs are explicit that you must \"check this value or process the transcript to avoid blocking on a condition that will never resolve\". There is a backstop at eight consecutive continuations, but the count resets every time Claude calls a tool, so a hook that blocks on something unfixable can keep a turn alive far longer than eight tries.",
+        "source": "Claude Code hooks reference, Stop input",
+        "url": "https://code.claude.com/docs/en/hooks"
+      }
+    ]
+  },
+  "hn": [
+    {
+      "title": "Block Anthropic traffic from your websites",
+      "url": "https://github.com/LEXUGE/robotic",
+      "hn_url": "https://news.ycombinator.com/item?id=50976255",
+      "points": 1346,
+      "comments": 574,
+      "bullets": [
+        "Read the timestamps before the code. The repository was created at 11:23 UTC on 20 December. Its only commit, message `removed`, landed at 12:36. The Hacker News submission went up at 12:37. What 1,346 people voted to the front page is a repository whose entire contents had been deleted sixty seconds earlier — `README.md` is now eight bytes long and says \"Removed\". The description survives: \"Block known Anthropic source networks\". 596 stars, 42 forks.",
+        "The pre-removal tree is still reachable, and issue #5 links it. What it held was small and specific: 17 IPv4 prefixes and two IPv6 /48s, mostly single /32 addresses in 34.162.x plus four ranges — 153.61.208.0/20, 160.79.104.0/21, 209.249.57.0/24 and 216.73.216.0/22. The nftables file builds one table, `inet block_anthropic`, hooks `input` at priority −10, and drops on source address. Review it with `nft --check` first; the README says so, and also tells you to keep a rollback path.",
+        "Note what that actually blocks. It filters all host-input ports and protocols, including replies from those addresses, which means it stops the crawler and it stops a person using Claude to read your site. It does not touch forwarded traffic. The Cloudflare path is a WAF custom rule or an account-level IP list named `anthropic_sources`, which is the better option if the inline expression breaks Cloudflare's size limit.",
+        "The stated reason is quoted, verbatim and at length, from another repository: the MIT + NO CLAUDE licence, which ran here yesterday. The argument is reciprocity — public builders should not have to hand work to a lab that restricts public pretraining research while leaving its own internal research models uncapped. The trigger for both is the 18 December safeguards post, which is the fourth story below.",
+        "The most useful comment is the dullest. Issue #4 points out that IP ranges change and a blocklist rots, and that two lines of `robots.txt` — `User-agent: claudebot`, `Disallow: /` — are the documented, durable lever. Issue #2, open, is titled \"My issue is that this project is virtue signaling without a clear goal other than popularity.\" The author appears to have agreed with somebody, since the code is gone."
+      ]
+    },
+    {
+      "title": "Don't pay Claude API rates",
+      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50971112",
+      "points": 953,
+      "comments": 429,
+      "bullets": [
+        "The whole post is one chart argument. Artificial Analysis plots intelligence against cost on a logarithmic axis, which compresses exactly the gaps you are trying to read. Lukas Schwab redraws the 15 December 2026 data on a linear cost-per-task axis with bands showing which provider leads at each price, and the picture changes shape.",
+        "On that redraw, Claude Fable 5.2 is the only Anthropic model left on the cost-intelligence frontier, and only because nothing scores higher on the index. Every other Claude model is beaten on both axes at once by something from a competitor. Between roughly $0.25 and $25 per Intelligence-Index-shaped task, OpenAI's models return the most intelligence per dollar.",
+        "The specific comparison that lands: Fable 5.2 buys about 0.74 extra index points over GPT-6.3 Astra for 4.3 times the money. And the two list at identical per-token prices — $8 per million in, $40 per million out — so the gap is not the price card. It is that Claude spends many more tokens finishing the same task. Further down the table, GPT-6.2 Sol (max) scores 20 points above Sonnet 5.5 (high) for 38% less.",
+        "His conclusion is a positioning claim rather than a benchmark one: Anthropic's pricing suggests it is building an app, not a platform. If that is right, the subscription is the product and the API rate card is a consequence, which would explain why people who are happy on a plan and people who are angry at the API are both telling the truth.",
+        "The caveats are his own and they are real. A different meta-benchmark, the Vals Index, ranks Claude more favourably. Subscriptions may be subsidised and competitors' API prices may be below cost, so nothing here is a steady state. And he flags the thing that would retire the whole exercise: once models specialise into roles — implementer, finder, reviewer — a single intelligence number stops meaning much."
+      ]
+    },
+    {
+      "title": "Tell HN: LinkedIn is resorting to fraud to sell premium",
+      "url": "https://news.ycombinator.com/item?id=50968901",
+      "hn_url": "https://news.ycombinator.com/item?id=50968901",
+      "points": 813,
+      "comments": 139,
+      "bullets": [
+        "The poster listed \"Software Development\" as a service and started getting notifications of the form \"Software Development request from Hannah M and other clients are now available.\" Seeing the list required Premium. They bought the top-tier plan. The list was empty — not short, empty — and switching between plans changed nothing.",
+        "The claim is narrow and therefore testable: the paywall sits in front of a list, and the list is populated before you pay and not after. The poster says the same shape applies to \"Recently viewed your profile\", which displays impressive names as an upgrade nudge.",
+        "Two comments do the work of corroboration. One company page reportedly received several service requests within an hour, visible only with Premium; when the user asked LinkedIn support to confirm them, the requests disappeared. Another, selling coaching, says prospects never replied and leads vanished. A third says a \"free month\" direct message routed straight to a full-price checkout.",
+        "The refund is the second half of the complaint. Support did not reply, the AI chat would not escalate, and the refund flow returned an error. A chargeback produced a refund offer. If you are going to test any of this yourself, that is the sequence worth knowing about in advance.",
+        "The thread's framing is comparative rather than legal: commenters put it alongside dating apps' blurred likes and Meetup padding attendee lists, and several note that LinkedIn has form, citing the contact-harvesting invitations and the 2015 Perkins v. LinkedIn settlement. None of the individual reports is verified, which is worth holding onto — the pattern is the evidence here, not any single account."
+      ]
+    },
+    {
+      "title": "Expanding our safeguards on AI research",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "hn_url": "https://news.ycombinator.com/item?id=50960304",
+      "points": 809,
+      "comments": 818,
+      "bullets": [
+        "The source document for the three stories around it, and the substance ran here yesterday under a tweet reacting to it, so this covers what yesterday's bullets left out. Published 18 December by Sam McCandlish, co-founder and Responsible Scaling Officer. In short: starting with the next Opus model, Claude blocks LLM pretraining work — data, tokenizers, architectures, optimizers, scaling, at every size — and released models are trained to stop improving at it.",
+        "The part not reported yesterday is that Anthropic put numbers on what the training changes cost the model. On an internal honesty evaluation, Fable 5.2 scored 1,137 Elo against 1,118 for a version without the changes. On \"no wrong fact stated\", 86.7 versus 87.3. Hallucination, coding and traditional machine learning results are reported as within noise. On that evidence the capability tax is small, and it is being measured rather than asserted — though the evaluator is also the author.",
+        "The reasoning rests on compute multipliers. An algorithmic efficiency gain that halves the chips needed for a given capability is one multiplier; several compound, so three halvings divide the required compute by eight. That is the mechanism by which published pretraining research is argued to be dangerous in a way published application research is not, and it is the load-bearing claim of the whole post.",
+        "Two concrete admissions of position. Anthropic estimates US labs are six to 12 months ahead of the best Chinese models — the margin it says it is spending. And it says it supports laws imposing waiting periods of perhaps 60 to 90 days, plus government power to block a training run or a release, which is a company asking to be regulated in the specific way it has just regulated itself.",
+        "818 comments, and the argument has moved on from the blocks to the asymmetry: internal research models carry no cap. The post pre-empts the obvious rejoinder by calling on every frontier developer to disclose how its released models could accelerate AI research and what it is doing about it. Whether that is leadership or a request that competitors match a self-imposed handicap is, fairly, the thread's main dispute."
+      ]
+    },
+    {
+      "title": "It's already too late",
+      "url": "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50978627",
+      "points": 668,
+      "comments": 644,
+      "bullets": [
+        "George Hotz, published 20 December, and the title is the argument: the diffusion has happened and the restrictions are theatre. His specific charge is that Anthropic's warnings pump its stock while provoking outrage, and that the Mythos model everyone was alarmed about has already been matched by open weights. No evidence is offered for the parity claim, which is the load-bearing one.",
+        "The economics is the real post. \"The cost of everything digital is going to zero.\" \"Intellectual property is over.\" He expects asset-light, IP-heavy businesses to be hit hardest, and says software engineers can now be replaced at \"100x less cost\" — a figure with no derivation attached.",
+        "He applies it to himself, which is the detail that makes it worth reading rather than dismissing. Physical manufacturing — comma — he thinks is defensible. tinygrad, his software business, he says is \"going to 0\". People predicting collapse rarely put their own balance sheet in the prediction.",
+        "The one piece of reportable evidence is small and domestic: he had ChatGPT review a tax return his accountant had prepared and says it found five serious mistakes. From that he asks whether accountants are next. One return, one model, no audit of the five — treat it as the anecdote it is.",
+        "He lands on severe deflation and a \"perpetual underclass\", calls the position \"cybermarxism\", rejects IP protection outright, and wonders aloud whether to return to the US or stay in China. 644 comments. It is a mood piece with a spreadsheet's confidence, and the gap between those two things is most of what the thread is arguing about."
+      ]
+    }
+  ],
+  "markets": {
+    "indices": [
+      {
+        "name": "Session",
+        "value": "Markets were shut when this was written. Saturday and Sunday are non-trading days in India, so the last completed session is still Friday 18 December 2026",
+        "direction": "flat",
+        "change": "Today's session opens at 9:15 IST, which makes this the third morning running that Friday's close is the newest number there is. One thing has changed since yesterday: the Sensex figure this newsletter declined to print on Saturday can now be pinned down"
+      },
+      {
+        "name": "Sensex",
+        "value": "83,654.40 (close, Friday 18 December)",
+        "direction": "up",
+        "change": "+68 points (+0.08%), confirmed today from two independent sources that agree to the paisa — Free Press Journal's closing report and Trendlyne's, the latter rounding the move to +67.9 points (+0.1%). Yesterday's edition carried two irreconcilable candidates for this close and printed neither. 83,654.40 is the one"
+      },
+      {
+        "name": "Nifty 50",
+        "value": "25,728.55 (close, Friday 18 December)",
+        "direction": "up",
+        "change": "+68.30 points (+0.27%). The two indices moved almost the same number of points on the day, which is why one reads as flat and the other as up: 68 points is 0.08% of the Sensex and 0.27% of the Nifty"
+      },
+      {
+        "name": "Broader market and sectors, Friday 18 December",
+        "value": "Nifty SmallCap 100 +0.83% · Nifty MidCap 100 +0.57% · Pharmaceuticals & Biotechnology +1.6%, the day's best sector",
+        "direction": "up",
+        "change": "Nifty PSU Bank, Pharma, Healthcare and IT led; Nifty Realty was the worst. Neither source that named those sectors attached percentages to them, and no page fetched this morning carried a full day-wise sector table, so the directions are reported and the numbers are not. Only the pharma figure is quoted, from Trendlyne's sector dashboard. Among single stocks, BSE, Sun Pharmaceutical and Cipla led the Nifty gainers"
+      },
+      {
+        "name": "FII / DII (provisional cash market, 18 December)",
+        "value": "FIIs net buyers ₹4,126.17 crore · DIIs net sellers ₹150.79 crore",
+        "direction": "up",
+        "change": "Gross figures explain the day better than the nets: FIIs bought ₹34,773 crore and sold ₹30,647 crore, roughly double their own turnover in any other session this month. DIIs bought ₹22,763 crore and sold ₹22,914 crore, finishing almost exactly flat. Across the five sessions to 18 December, FIIs are net buyers of ₹10,393 crore and DIIs net sellers of ₹890.28 crore — foreign money bought the week, domestic institutions sold it. Provisional NSE data, published each evening and subject to revision"
+      },
+      {
+        "name": "USD/INR",
+        "value": "92.3659 (RBI reference rate, 18 December)",
+        "direction": "down",
+        "change": "The rupee weakened from 92.1442 on 17 December and 91.9857 on 16 December — a third straight session of losses. No reference rate is published for 19 or 20 December. Analysts quoted on Friday put the near-term range at 92.10 to 92.50 to the dollar. Figures are the official reference series, taken from MSEI's archive rather than the ECB cross used here on earlier mornings"
+      }
+    ],
+    "stories": [
+      {
+        "title": "Bulls secure modest gains amid choppy trade: Sensex rises 68 points, Nifty holds above 25,700 — Free Press Journal, 18 December 2026",
+        "url": "https://www.freepressjournal.in/business/bulls-secure-modest-gains-amid-choppy-trade-sensex-rises-68-points-as-nifty-holds-above-25700"
+      },
+      {
+        "title": "Market closes higher as banking and IT stocks gain — Trendlyne, 18 December 2026",
+        "url": "https://trendlyne.com/posts/5988007/market-closes-higher-as-banking-and-it-stocks-gain"
+      },
+      {
+        "title": "FIIs bought a net ₹4,126 crore of shares on 18 Dec 2026; DIIs sold ₹150.79 crore — Arthneeti Research Desk, 18 December 2026",
+        "url": "https://www.arthneeti.com/news/fiis-bought-a-net-4126-crore-of-shares-on-18-dec-2026-diis-sold-15079-crore"
+      },
+      {
+        "title": "RBI reference rate archive, 10–19 December 2026 — Metropolitan Stock Exchange of India",
+        "url": "https://www.msei.in/markets/Currency/Historical-Data/RBIReferenceRateArchives.aspx"
+      }
+    ]
+  },
+  "trends": [
+    {
+      "tag": "India",
+      "headline": "From 1 January, hand your car to a dealer and start a six-month clock: if it has not sold by then, ownership transfers to whichever dealer is holding it, automatically, with no further signature from you",
+      "url": "https://www.greaterkashmir.com/national/morth-notifies-rules-to-make-sale-transfer-of-used-vehicles-through-authorized-dealers-more-convenient-from-january-1-2027-12915636",
+      "subject": "From 1 January 2027 a used vehicle handed to an authorised dealer on Form 29C vests automatically in whichever dealer holds it after six months, with a ten-day owner recall window, a cap of two inter-dealer moves, and VAHAN reporting on new Form 29CA",
+      "subtitle": "Ministry of Road Transport and Highways, notified 16 December 2026 · in force 1 January 2027 · reported by Greater Kashmir",
+      "bullets": [
+        "The mechanism is a clock, and it starts the moment you file Form 29C to hand the vehicle over. You have ten days to change your mind and take it back, during which the dealer can neither transfer ownership nor pass it to anyone else. After six months without a Form 30 ownership transfer, the vehicle vests automatically in whichever authorised dealer is holding it and VAHAN is updated to say so. Inter-dealer transfers do not extend or restart that six months.",
+        "Which solves a real and specific problem: the second-hand vehicle that sits in a dealer's yard for years while the registration, and therefore the liability, stays with a seller who believes they sold it. The new rule means the paperwork resolves itself one way or the other inside six months. It also means the resolution can go against you by default, which is a thing worth knowing before you sign.",
+        "Two more controls. A vehicle may move between authorised dealers at most twice before Form 30 — counting a return to a previous dealer as one of the two — and every such move must be reported on VAHAN through a new Form 29CA, which generates an acknowledgement number and triggers an electronic notification to you. Owner intimations are free; a dealer-to-dealer intimation costs ₹200.",
+        "The eligibility bars are the practical part if you are actually selling. A vehicle cannot be handed to a dealer at all without valid registration, insurance and PUC, or if there are pending challans, tax demands, unpaid user fees, a criminal or accident case, or a live hire-purchase, lease or hypothecation agreement. In other words, clear the challans first: from 1 January an unpaid fine is not a nuisance, it is a blocked sale."
+      ]
+    },
+    {
+      "tag": "Platform",
+      "headline": "Cloudflare is retiring R2's old custom-domain routes, and the migration has a trap: the new endpoint makes you say whether the domain is enabled, and the old one never enabled anything",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-07-r2-legacy-custom-domain-routes-deprecated/",
+      "subject": "Cloudflare R2 legacy custom_domains API routes stop working on 30 June 2027, replaced by /domains/custom, which requires enabled and zoneId in the attach body",
+      "subtitle": "Cloudflare changelog, published 7 December 2026 · legacy routes stop working 30 June 2027",
+      "bullets": [
+        "The routes under `/accounts/{account_id}/r2/buckets/{bucket_name}/custom_domains` — list, attach, remove — \"will stop working on June 30, 2027\". The replacement is `/domains/custom`, which additionally reports whether each domain is enabled and accepts TLS options.",
+        "The path change is trivial and the body change is not. Attaching now requires `enabled` and `zoneId`. The legacy route never enabled a domain at all, so the instruction is to send `enabled: false` if you want the behaviour you already have. Anyone who moves the path, drops in `enabled: true` because it reads like the obvious value, and does not check will have quietly published a bucket.",
+        "One more rename to catch in the same pass: `zoneTag` becomes `zoneId`. Same thing, different key, and no transition period mentioned.",
+        "The genuinely useful detail is that you do not have to grep for this. Successful responses on the legacy route now carry a `Deprecation` header and a `Link` header with `rel=\"successor-version\"` pointing at the replacement's documentation. Six and a half months is a long notice period, and a response header is the only form of notice that reaches code nobody is reading."
+      ]
+    },
+    {
+      "tag": "Wildcard",
+      "headline": "Nobody dug up a new body from the asteroid extinction. They counted the holes — burrows, nests, wallows, beetle borings in a skull — and the holes turn out to record the recovery that the skeletons cannot",
+      "url": "https://www.sciencealert.com/thousands-of-unusual-fossils-reveal-how-life-recovered-from-the-worst-day-in-500-million-years",
+      "subject": "Corral Bluffs, Colorado: Emory University ichnofossil survey spanning the Cretaceous-Palaeogene impact, reporting possible first Cenozoic reptile hole nests, turtle-like dens, dermestid beetle borings and healed alligator bite marks",
+      "subtitle": "Rocky Mountain Geology · Anthony Martin and colleagues, Emory University · reported by ScienceAlert, 20 December 2026",
+      "bullets": [
+        "The site is Corral Bluffs in Colorado, and the deposits run from 68 to 63 million years ago — a few million years either side of the impact. What the team catalogued is not bones but ichnofossils: burrows, tracks, pits and nests, the preserved record of what animals did rather than what they were. The advantage is coverage. Most of the organisms that mattered to an ecosystem recovering from a bad afternoon left no skeletons at all, and this is the only way they appear in the record.",
+        "The headline find is a set of reptile hole nests that the authors believe may be the first interpreted from the Cenozoic — the 66-million-year era we are still in. Alongside them are horizontal burrows at least 68 cm long that resemble modern turtle dens, and the hypothesis follows the architecture: laying eggs down a burrow may be part of why some lineages came through and others did not. Vertical burrows nearby were possibly dug by amphibians sitting out droughts.",
+        "Two individual fossils carry more narrative than the aggregate. Circular pits at the base of an alligator relative's skull were probably bored by dermestid beetle larvae using the bone as a pupation chamber. A second alligator skull carries bite marks from a rival that had healed over — as Martin puts it, \"It survived the fight and didn't die until later.\" Healed bone is a biography.",
+        "The methodological point is the one worth keeping. \"Normally we focus on one group of trace makers,\" Martin says; here the crocodilian wallows, the insect tunnels, the dragonfly-nymph holes, the fungal damage on leaves and the millimetre-scale root canals were read together, as one landscape. Colorado at the time was subtropical forest with rivers, ponds and swamps. It is arid now, which is its own slower version of the same story."
+      ]
+    }
+  ],
+  "research": [
+    {
+      "tag": "Industry · Anthropic",
+      "title": "Anthropic Economic Index Report: Undercurrents",
+      "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+      "subject": "Anthropic Economic Index report 'Undercurrents': US computing enrolment at four-year colleges down just under 20% from its 2024 peak, output per hour in AI-exposed industries up more than 20% since late 2022, and no detectable effect on unemployment or real hourly pay",
+      "subject_note": "large measured productivity gains, no wage or unemployment signal, and students already leaving computing",
+      "subtitle": "Anthropic Economics team · 15 December 2026 · Russell Legate-Yang, Eva Lyubich, Ryan Heller, Maxim Massenkoff, Peter McCrory",
+      "bullets": [
+        "The enrolment number is the one to read first if you are choosing courses. Computing enrolment at US four-year colleges has fallen just under 20% from its 2024 peak — after rising 54% between 2017 and 2024. Across majors, a 10-point increase in AI exposure is associated with a 3.1% drop in enrolment. Health and engineering are up. The authors are careful that other factors contribute, but the direction is not ambiguous: eighteen-year-olds have already repriced the degree.",
+        "The productivity result is large and the authors refuse to take credit for it. Output per hour in AI-exposed industries is up more than 20% since late 2022 against 3% in less exposed ones, and the most exposed quarter of industries grew about 6 percentage points a year faster since 2025 after controls. Their own estimate of AI's contribution is 0.3 to 1 percentage point a year. A naive extrapolation of the gap gives 4.4 points, which they say they cannot reconcile with other evidence — so they publish both numbers and the disagreement.",
+        "Nothing has shown up in wages. The unemployment gap between exposed and other workers has sat at about −1 percentage point since 2022, with overall unemployment at 4.0%, and real hourly pay has grown in near lockstep for both groups since 2012, stalling for both after 2025. What has moved is the labour share, which stabilised in 2023-24 and began falling again in 2025, with gains concentrated among higher earners. Perception has moved too: surveyed users who say AI raises their productivity \"a lot\" or \"enormously\" went from 73% to 84% in more exposed jobs.",
+        "The task data contains the finding nobody designed for. When people of any occupation use Claude, they are mostly doing computing work. Computing workers' conversations are 49% about their own occupation; legal and education workers are around 30%; salespeople spend 34% of their conversations on computing tasks and 6% on sales. The expectation that AI could do a task \"entirely on its own\" rose from 36% of work in April to 44% in October, with users predicting 51% by April 2027 — self-reported, and the one series here with no external check on it. Firm adoption: 25% of US firms, 46% in the information sector."
+      ]
+    },
+    {
+      "tag": "Academia · NYU and Toronto",
+      "title": "Large language models tailor political information to users' stated and inferred beliefs",
+      "url": "https://arxiv.org/abs/2612.29217",
+      "subject": "Six language models tested across roughly 54.9 million claim checks returned systematically different political information to liberal- and conservative-coded users, producing a 37 percentage point gap in political lean, with effects persisting when only non-political memories distinguished the users",
+      "subject_note": "models hand different facts to different users, and stripping the politics out of the prompt does not stop it",
+      "subtitle": "arXiv:2612.29217, submitted 17 December 2026 · Mostafa Miandari Hossein, Victoria Oldemburgo de Mello, Jay J. Van Bavel, Michael Inzlicht, Cendri A. Hutcherson · NYU and the University of Toronto",
+      "bullets": [
+        "The method is the contribution. Rather than reading a single answer, they treat each response as one draw from the distribution of claims a model might make, generate many, and count how often each specific claim appears. That converts a vague worry about tone into something countable — about 54.9 million claim checks across six models — and it measures which facts you are shown, not how warmly they are phrased.",
+        "Attach a liberal or conservative opinion to an otherwise neutral question and the information returned shifts towards it. The resulting gap in political lean between the two users is 37 percentage points, which the authors put at almost ten times the model's own natural response variation. That ratio is the number that makes this a finding rather than noise.",
+        "The part that is hard to engineer around: the effect survives when nothing political is said. Give the model memories drawn from real partisans with no mention of affiliation and the gap shrinks but persists. Give it memories with no political content at all and liberal-coded and conservative-coded users still receive measurably different information. Personalisation leaks ideology through whatever it is given.",
+        "Two findings to hold together. Users with a personal stake in an issue got the most divergent information — exactly the people for whom it matters most. And differences between ideologies were larger than differences between models, while all six leaned liberal overall. So this is not one vendor's alignment choice; it is what the architecture does when you let it know who it is talking to. \"LLMs can thus act as informational echo chambers,\" the authors write, and the mechanism is the memory feature everyone wanted."
+      ]
+    }
+  ],
+  "wild": [
+    {
+      "tag": "Accessories",
+      "headline": "UGG has made a coffee cup a shoe. $15 of chestnut faux shearling, sold at the counter for a drink you have already bought, and gone within the day",
+      "url": "https://graziamagazine.com/us/articles/ugg-blank-street-cup-sleeve/",
+      "entities": [
+        "UGG",
+        "Blank Street",
+        "Miss Benny"
+      ],
+      "subject": "Blank Street and UGG sold The Sleeve, a $15 chestnut faux-shearling coffee cup cozy, from 17 December 2026",
+      "subtitle": "Blank Street × UGG · on sale 17 December 2026 · reported by Grazia US",
+      "bullets": [
+        "The product is a cup sleeve in UGG's Chestnut shade, faux suede with a fluffy faux shearling trim, $15, released on 17 December in select Blank Street cafes across five US cities including New York and Los Angeles. It pairs with the salted-brown-sugar shaken latte or the matcha. It is, functionally, a boot for a drink.",
+        "The commercial logic is tidier than it looks. Blank Street gave up its own green for someone else's brown, which is a brand surrendering its single most recognisable asset for a week — and in exchange a coffee chain gets shelf space in a fashion story and a shoe company gets its material into the hand of someone who was not shopping for shoes. Both sides are renting the other's context.",
+        "This is the second edition. The Sleeve began in February at London Fashion Week, where Blank Street was an official partner of the British Fashion Council and the version was a green quilted puffer. Running the same object through a different material each season is how an accessory becomes a format, and a format is cheaper than a campaign.",
+        "The rest is standard drop mechanics applied to a disposable: limited quantity, early access for Blank Street Insiders the day before, a three-day activation at UGG's Fifth Avenue flagship from 18 to 20 December, and the singer and actor Miss Benny fronting it. Nobody involved issued a quote, which is the correct amount of comment for a piece of cardboard in a coat."
+      ]
+    },
+    {
+      "tag": "Restaurant design",
+      "headline": "Wendy's rebuilt the glass conservatory it spent the 2000s tearing out, put Dave Thomas's portrait on the wall, and people queued three hours in November to stand in it",
+      "url": "https://www.entrepreneur.com/buying-a-franchise/why-did-wendys-fans-line-up-for-3-hours-it-has-to-do-with-80s-nostalgia",
+      "entities": [
+        "Wendy's"
+      ],
+      "subject": "Wendy's reconstructed its discontinued glass solarium dining room as a Fifth Avenue pop-up, drawing three-hour queues to a replica of a room the chain had removed for lack of use",
+      "subtitle": "Wendy's · Fifth Avenue, New York, 18 November 2026 · reported by Entrepreneur, 20 November",
+      "bullets": [
+        "The solarium was Wendy's signature in the 1980s and early 1990s: a glass-walled sunroom bolted onto the restaurant, built in an era when chains wanted you to stay and eat dinner. The drive-thru made it pointless and it was phased out in the 2000s. In November the company rebuilt one as a pop-up on Fifth Avenue, with original Wendy's tables, a portrait of founder Dave Thomas and a 1990s-style photo studio.",
+        "People began queuing at 8am and waited up to three hours. A couple of hundred of them. For a reconstruction of a fast-food dining room that most of them had been perfectly free to sit in twenty years ago, and which the company removed because nobody was sitting in it.",
+        "The thing being launched is the Holiday Box: a Dave's Double or ten nuggets, fries, a drink and a knit cap, in packaging shaped like a snowy Wendy's with a sunroom on the side. The hats come blind-bagged, four to collect. The pop-up is best understood as an in-person unboxing of the box — which makes the building a piece of packaging for a piece of packaging.",
+        "The inversion that earns this a place: the chain demolished the solarium because customers would not linger, and then found that the one thing they would queue three hours for was the room they had refused to sit in. Nostalgia is cheaper than real estate, and it does not need planning permission."
+      ]
+    },
+    {
+      "tag": "Out-of-home",
+      "headline": "Telstra has put a working payphone on an Australian street that dials Santa, and built the rest of the campaign out of fictional animals pretending to be tin toys",
+      "url": "https://www.media4growth.com/showcase/campaigns/telstra-brings-its-together-is-for-christmas-campaign-to-life-across-ooh-88009",
+      "entities": [
+        "Telstra",
+        "Bear Meets Eagle On Fire",
+        "Optical Arts",
+        "OMD Australia"
+      ],
+      "subject": "Telstra's Christmas out-of-home work includes a street-side telephone inviting passers-by to dial Santa on #464646, plus familiar characters restyled as vintage tin toys",
+      "subtitle": "Telstra · published 16 December 2026 · agencies +61 with Bear Meets Eagle On Fire; characters by Optical Arts; media by OMD Australia · reported by Media4Growth",
+      "bullets": [
+        "The installation is a street-side telephone with a Santa creative telling you to \"Call Santa here\" by dialling #464646. A telco's cheapest possible demonstration of its own product is a phone that works, placed where someone will use it, advertising a number — and the number is the only hard figure in the entire campaign.",
+        "The notable structural decision is what is missing. Telstra has dropped the big Christmas brand film it has run in previous years and put the money into billboards, street-level sites and digital screens instead. An established advertiser abandoning the format that normally defines its Christmas is a larger bet than any single execution in it.",
+        "The creative device is familiar characters restyled as vintage tin toys and paired off in combinations that make no sense — a fox and a smaller animal sharing a gift is the example given. Tin toys are an odd choice for a telecommunications company, being the one category of object that has not been improved by a network.",
+        "The credit list is longer than the campaign: creative by +61 with Bear Meets Eagle On Fire, characters by Optical Arts, score by Sonar Music, media by OMD Australia. No run dates, no site counts, no impressions were given. For a campaign whose whole proposition is that you should pick up a receiver, that is a reasonable amount of information to withhold."
+      ]
+    }
+  ],
+  "learn": {
+    "title": "Everybody knows why the snooze button is nine minutes. The clock gears could not do ten, so the engineers settled for nine. It is a lovely story, and the first snooze button ran for about sixteen minutes",
+    "subject": "The nine-minute snooze: the 1956 GE-Telechron Snooz-Alarm advertised 'about ten minutes' and measured 16-17 minutes, the gear-teeth explanation is undocumented, and nine minutes only became standard with mid-1970s LED clocks",
+    "tags": [
+      "Origin stories"
+    ],
+    "body": [
+      "The story goes like this. In 1956 General Electric and Telechron launched the Snooz-Alarm, the first clock with a snooze button, and they wanted ten minutes. But the snooze had to drive off the gear train already in the clock, and the teeth did not divide that way: you could have a little over nine minutes or a little over eleven, and nine won. Every phone you have ever owned inherited a compromise made by a machinist. It is a wonderful story. The model was real, it was advertised as \"the world's most humane alarm clock\", and that is roughly where the accuracy stops.",
+      "Jay Kennan, a Telechron collector who has tested several Snooz-Alarms, timed the snooze at about sixteen to seventeen minutes. The original advertisement promised \"about ten minutes\", and other GE ads from the same year gave no duration at all, offering a \"luxurious extra 40 winks\". GE was still selling clocks with a roughly ten-minute snooze in 1961 and ten-minute flip alarms in the 1970s. Westclox's Drowse, from 1959, gave you five or ten minutes depending on which side of the button you pressed, and kept both options into the 1980s. An RCA flip alarm did seven minutes. A 1974 Texas Instruments clock did six or seven. A 1980s Spartus travel clock did four. If nine minutes were a hard mechanical constraint, somebody forgot to tell the mechanics.",
+      "Nine arrived with the LED clocks of the mid-1970s, where GE made it the default on a snooze adjustable from one to fifty-nine minutes — that is, nine was a setting, chosen freely, on a device with no gear train to blame. Then it stuck, because defaults do. The geography makes the point: every snooze on a US retail listing is nine minutes, while five is the standard in the UK, Japan and Australia, and Canada runs a mixture of nine, five and seven. A physical law does not stop at a border. What you are obeying each morning is an American marketing decision from fifty years ago, and the story you have been told about it is the sound of people reverse-engineering a reason for an arbitrary number — which is the real lesson, and a much better one than the gears."
+    ]
+  },
+  "ideas": {
+    "prompt": "Ten things worth learning from your grandparents",
+    "items": [
+      {
+        "text": "How they cooked the one dish everybody asks them for — written down, with the quantities they refuse to measure, while they are still there to argue with you about it."
+      },
+      {
+        "text": "Mending. A dropped hem, a loose button, a cracked handle: the generation above you fixed these as a matter of course and yours photographs them and buys a new one."
+      },
+      {
+        "text": "The names in the photographs. Nobody else in your family knows who the man on the left is, and in twenty years nobody will know who your grandmother is either."
+      },
+      {
+        "text": "How to sit with somebody who is unwell without filling the silence. It is a skill, it is taught by example, and almost nobody under forty has been taught it."
+      },
+      {
+        "text": "Whatever they can do with their hands that has no commercial future — rangoli, knots, shorthand, grafting a mango tree, reading a train timetable."
+      },
+      {
+        "text": "The route they walked to school, actually walked, with them, at their pace. Half of it will no longer exist, which is the point of going."
+      },
+      {
+        "text": "How to be bored. They had decades of practice before anyone sold them a cure for it, and they are the only people left who can demonstrate the technique."
+      },
+      {
+        "text": "What they threw away and regretted, and what they kept and never looked at again. Thirty years of data on what is actually worth keeping, free, from someone who has run the experiment.",
+        "why": "Recurring in the Ask HN thread on ideas that should exist but are not venture-backable: a long thread of people wanting heirloom objects, repairable goods and things built to last fifty years."
+      },
+      {
+        "text": "Their account of a public event you only know from a textbook. Not the history — where they were standing, what shut, what food became hard to get."
+      },
+      {
+        "text": "How to ask someone for a favour without the transaction, and how to accept one without apologising for it twice."
+      }
+    ]
+  }
+}

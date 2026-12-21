@@ -14555,6 +14555,150 @@
         "nrn.com",
         "thenationalnews.com"
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "issue": 1,
+      "quote_text": [
+        "It is curious, how one often mistrusts one’s own opinions if they are stated by someone else."
+      ],
+      "quote_author": [
+        "Douglas R. Hofstadter"
+      ],
+      "idea_text": [
+        "How they cooked the one dish everybody asks them for — written down, with the quantities they refuse to measure, while they are still there to argue with you about it.",
+        "Mending. A dropped hem, a loose button, a cracked handle: the generation above you fixed these as a matter of course and yours photographs them and buys a new one.",
+        "The names in the photographs. Nobody else in your family knows who the man on the left is, and in twenty years nobody will know who your grandmother is either.",
+        "How to sit with somebody who is unwell without filling the silence. It is a skill, it is taught by example, and almost nobody under forty has been taught it.",
+        "Whatever they can do with their hands that has no commercial future — rangoli, knots, shorthand, grafting a mango tree, reading a train timetable.",
+        "The route they walked to school, actually walked, with them, at their pace. Half of it will no longer exist, which is the point of going.",
+        "How to be bored. They had decades of practice before anyone sold them a cure for it, and they are the only people left who can demonstrate the technique.",
+        "What they threw away and regretted, and what they kept and never looked at again. Thirty years of data on what is actually worth keeping, free, from someone who has run the experiment.",
+        "Their account of a public event you only know from a textbook. Not the history — where they were standing, what shut, what food became hard to get.",
+        "How to ask someone for a favour without the transaction, and how to accept one without apologising for it twice."
+      ],
+      "idea_prompt": [
+        "Ten things worth learning from your grandparents"
+      ],
+      "tip_text": [
+        "If you write a `Stop` hook that sends Claude back to work — tests still failing, lint not clean — read `stop_hook_active` before you block. It is `true` when Claude Code is already continuing because of a stop hook, and the docs are explicit that you must \"check this value or process the transcript to avoid blocking on a condition that will never resolve\". There is a backstop at eight consecutive continuations, but the count resets every time Claude calls a tool, so a hook that blocks on something unfixable can keep a turn alive far longer than eight tries."
+      ],
+      "hn_id": [
+        "50976255",
+        "50971112",
+        "50968901",
+        "50960304",
+        "50978627"
+      ],
+      "link": [
+        "https://github.com/LEXUGE/robotic",
+        "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+        "https://news.ycombinator.com/item?id=50968901",
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
+        "https://www.greaterkashmir.com/national/morth-notifies-rules-to-make-sale-transfer-of-used-vehicles-through-authorized-dealers-more-convenient-from-january-1-2027-12915636",
+        "https://developers.cloudflare.com/changelog/post/2026-12-07-r2-legacy-custom-domain-routes-deprecated/",
+        "https://www.sciencealert.com/thousands-of-unusual-fossils-reveal-how-life-recovered-from-the-worst-day-in-500-million-years",
+        "https://graziamagazine.com/us/articles/ugg-blank-street-cup-sleeve/",
+        "https://www.entrepreneur.com/buying-a-franchise/why-did-wendys-fans-line-up-for-3-hours-it-has-to-do-with-80s-nostalgia",
+        "https://www.media4growth.com/showcase/campaigns/telstra-brings-its-together-is-for-christmas-campaign-to-life-across-ooh-88009",
+        "https://www.anthropic.com/research/economic-index-december-2026-report",
+        "https://arxiv.org/abs/2612.29217",
+        "https://www.freepressjournal.in/business/bulls-secure-modest-gains-amid-choppy-trade-sensex-rises-68-points-as-nifty-holds-above-25700",
+        "https://trendlyne.com/posts/5988007/market-closes-higher-as-banking-and-it-stocks-gain",
+        "https://www.arthneeti.com/news/fiis-bought-a-net-4126-crore-of-shares-on-18-dec-2026-diis-sold-15079-crore",
+        "https://www.msei.in/markets/Currency/Historical-Data/RBIReferenceRateArchives.aspx"
+      ],
+      "subject": [
+        "From 1 January 2027 a used vehicle handed to an authorised dealer on Form 29C vests automatically in whichever dealer holds it after six months, with a ten-day owner recall window, a cap of two inter-dealer moves, and VAHAN reporting on new Form 29CA",
+        "Cloudflare R2 legacy custom_domains API routes stop working on 30 June 2027, replaced by /domains/custom, which requires enabled and zoneId in the attach body",
+        "Corral Bluffs, Colorado: Emory University ichnofossil survey spanning the Cretaceous-Palaeogene impact, reporting possible first Cenozoic reptile hole nests, turtle-like dens, dermestid beetle borings and healed alligator bite marks",
+        "Blank Street and UGG sold The Sleeve, a $15 chestnut faux-shearling coffee cup cozy, from 17 December 2026",
+        "Wendy's reconstructed its discontinued glass solarium dining room as a Fifth Avenue pop-up, drawing three-hour queues to a replica of a room the chain had removed for lack of use",
+        "Telstra's Christmas out-of-home work includes a street-side telephone inviting passers-by to dial Santa on #464646, plus familiar characters restyled as vintage tin toys",
+        "Anthropic Economic Index report 'Undercurrents': US computing enrolment at four-year colleges down just under 20% from its 2024 peak, output per hour in AI-exposed industries up more than 20% since late 2022, and no detectable effect on unemployment or real hourly pay",
+        "Six language models tested across roughly 54.9 million claim checks returned systematically different political information to liberal- and conservative-coded users, producing a 37 percentage point gap in political lean, with effects persisting when only non-political memories distinguished the users",
+        "The nine-minute snooze: the 1956 GE-Telechron Snooz-Alarm advertised 'about ten minutes' and measured 16-17 minutes, the gear-teeth explanation is undocumented, and nine minutes only became standard with mid-1970s LED clocks"
+      ],
+      "brand": [
+        "UGG",
+        "Blank Street",
+        "Miss Benny",
+        "Wendy's",
+        "Telstra",
+        "Bear Meets Eagle On Fire",
+        "Optical Arts",
+        "OMD Australia"
+      ],
+      "brand_mention": [
+        "UGG's Chestnut",
+        "Blank Street",
+        "York",
+        "Los Angeles",
+        "Fashion Week",
+        "Fashion Council",
+        "Blank Street Insiders",
+        "UGG's Fifth Avenue",
+        "Miss Benny",
+        "Wendy's",
+        "Fifth Avenue",
+        "Dave Thomas",
+        "Holiday Box",
+        "Dave's Double",
+        "Santa",
+        "Call Santa",
+        "Christmas",
+        "Bear Meets Eagle On Fire",
+        "Optical Arts",
+        "Sonar Music",
+        "OMD Australia"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "From 1 January, hand your car to a dealer and start a six-month clock: if it has not sold by then, ownership transfers to whichever dealer is holding it, automatically, with no further signature from you"
+        ],
+        [
+          "trends",
+          "Cloudflare is retiring R2's old custom-domain routes, and the migration has a trap: the new endpoint makes you say whether the domain is enabled, and the old one never enabled anything"
+        ],
+        [
+          "trends",
+          "Nobody dug up a new body from the asteroid extinction. They counted the holes — burrows, nests, wallows, beetle borings in a skull — and the holes turn out to record the recovery that the skeletons cannot"
+        ],
+        [
+          "wild",
+          "UGG has made a coffee cup a shoe. $15 of chestnut faux shearling, sold at the counter for a drink you have already bought, and gone within the day"
+        ],
+        [
+          "wild",
+          "Wendy's rebuilt the glass conservatory it spent the 2000s tearing out, put Dave Thomas's portrait on the wall, and people queued three hours in November to stand in it"
+        ],
+        [
+          "wild",
+          "Telstra has put a working payphone on an Australian street that dials Santa, and built the rest of the campaign out of fictional animals pretending to be tin toys"
+        ],
+        [
+          "research",
+          "Anthropic Economic Index Report: Undercurrents"
+        ],
+        [
+          "research",
+          "Large language models tailor political information to users' stated and inferred beliefs"
+        ],
+        [
+          "learn",
+          "Everybody knows why the snooze button is nine minutes. The clock gears could not do ten, so the engineers settled for nine. It is a lovely story, and the first snooze button ran for about sixteen minutes"
+        ]
+      ],
+      "editorial_domains": [
+        "developers.cloudflare.com",
+        "entrepreneur.com",
+        "graziamagazine.com",
+        "greaterkashmir.com",
+        "media4growth.com",
+        "sciencealert.com"
+      ]
     }
   ]
 }
