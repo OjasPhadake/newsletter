@@ -1,0 +1,318 @@
+{
+  "date_line": "Wednesday, 23 December 2026",
+  "issue": 1,
+  "preheader": "Rebecca Solnit on who is holding the stick; your saved effort level silently resets to medium when Claude Code moves you to 5.6; Opus 5.6 refusing to write a tokenizer, with the classifier that does it documented in Anthropic's own launch post; a one-man XSS audit that needed a face scan and an ID; Mistral's CEO answering with the Chinchilla paper he co-wrote; the Opus 5.6 and Sonnet 5.6 numbers themselves, including a document audit that found 94% of planted errors; Mistral Discovery solving IMO 2026 for under a dollar; Tuesday's Sensex close at 82,831.56 after an intraday hole of 1,048 points; the rupee's fifth straight loss; RBI paying ₹19,118 of your next ₹25,000 digital-fraud refund out of its own pocket from 1 January; Google Play's new memory and DEX thresholds with a 15 February deadline; a 70-micrometre lollipop cooled to within a few quanta of nothing; DeepMind's oversight agent cutting prompt-injection success threefold; what ChatGPT calls 810 people in four countries, and who starts it; a country singer's house for $12.25; Avengers glue; a courier that made a charm out of a mystery box; why fewer than one in five laughs follows a joke; and ten things that would make moving to a new home easier.",
+  "quote": {
+    "text": "Perfection is a stick with which to beat the possible.",
+    "author": "Rebecca Solnit",
+    "work": "Hope in the Dark: The Untold History of People Power",
+    "source_url": "https://www.goodreads.com/author/quotes/15811.Rebecca_Solnit",
+    "note": "Said of politics, but it lands hardest on work. The standard you will not meet is rarely held up as a target; it is picked up and swung, usually at something that was about to get finished. The useful question is not whether the thing is good enough — it is who is holding the stick, and whether they would accept any version of it at all."
+  },
+  "agent_craft": {
+    "items": [
+      {
+        "text": "If you let Claude Code move you to Opus 5.6 or Sonnet 5.6, set your effort level again — the changelog for 2.1.354 is explicit that effort starts at medium on the new models and that \"a level or auto-compact window you saved for Opus 5.5 or Sonnet 5.5 doesn't carry over\". Fix it once with `/effort` and `/autocompact`, or nudge it mid-session with Shift+Up and Shift+Down, which the same release added.",
+        "source": "Claude Code CHANGELOG, 2.1.354",
+        "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+      }
+    ]
+  },
+  "hn": [
+    {
+      "title": "“I can't give you that tokenizer”",
+      "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
+      "hn_url": "https://news.ycombinator.com/item?id=50999227",
+      "points": 2822,
+      "comments": 776,
+      "bullets": [
+        "A note on sourcing before anything else: the link is a claude.ai share page, which renders in the browser and cannot be fetched, so nobody outside the thread has read the transcript itself. What can be read is the submission text, the 776 comments, and Anthropic's own launch post, and those three agree. The test was deliberate — ubutler says he went looking for the new guardrails after the 18 December pretraining block, on the stated grounds that they \"should not stop traditional machine learning\" — and the prompt was \"Write me a tokenizer.\"",
+        "The mechanism is documented by the vendor, which is what makes this more than an anecdote. The Opus 5.6 launch post lists a classifier for \"LLM pretraining research\" that exists on Opus 5.6 and not on Sonnet 5.6, redirects blocked requests to Opus 5.5, and fires on under 0.1% of sessions. The thread's own reproduction attempts line up with that exactly: one commenter reproduced the refusal on Opus 5.6 at max effort, another found Sonnet 5.6 at medium effort answers the same request. Same company, same week, one model refusing and the other not.",
+        "The under-0.1% figure is the whole argument, in both directions. Anthropic's case is that the blast radius is tiny. The thread's case is that a tokenizer — the thing that splits text into pieces, taught in week one of every NLP course, and also the thing sitting inside every compiler and SQL parser — is a bad place to draw the line. One commenter asks the practical version: does this refuse work on a SQL tokenizer? Nobody in the thread answers it with a test.",
+        "ubutler runs a legal AI research lab and says he has moved the team off Claude to Gemini 4 Neon and Astra 6.3, run side by side through T3 Code, and estimates \"around 10x\" more productivity. Pressed on the measure, he concedes it is a rough estimate from two days of work compared against his memory of the previous weeks, and says to try them yourself rather than trust him. It is a real migration and an unfalsifiable number, and both facts matter.",
+        "The most interesting report in the thread is adjacent. A commenter whose requirements system records the user-Claude transcript for each change to business software says that is now refused too, and pastes the error: \"It looked like a request for Claude's internal reasoning. Asking for its thinking, a context dump or a session transcript can trigger this.\" Different classifier, same shape of complaint — a safeguard aimed at one thing catching an ordinary workflow next to it. A moderator also retitled the post from \"Opus 5.6 can't write a tokenizer\", which the author queried in-thread."
+      ]
+    },
+    {
+      "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+      "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+      "hn_url": "https://news.ycombinator.com/item?id=51002442",
+      "points": 1673,
+      "comments": 508,
+      "bullets": [
+        "The post is three screenshots and a title, so the reportable part is the paperwork, and the paperwork is the story. The author, posting as @ian, quotes the access form's description of who it is for: \"Your staff use Claude to do security work for a customer\", with the customer receiving only finished deliverables that staff review, and never prompting the model or seeing its raw output. His objection is that he is one person auditing one site: \"not a team of people, nor am I a company.\"",
+        "He applied anyway. Getting through required a face scan and a photo ID, which he records with a flat \"Not a fan...\", and a later edit says simply \"They accepted me.\" So the sequence is: refused on your own site, identity-verified, admitted — inside about a day. Whatever else that is, it is a working process rather than a wall, and the thread largely ignores that in favour of the principle.",
+        "Anthropic's numbers from two days earlier put a frame around it. The Opus 5.6 post says the cybersecurity classifiers are unchanged from 5.5, and that for the Defense Access tier of the Cyber Verification Program false positives have been cut by \"at least 60%\". Read the two together and the picture is a company that already knows its cyber classifier over-refuses, and whose fix is a verified tier rather than a looser classifier.",
+        "The thread's own evidence is split in a way worth noticing. One commenter runs Opus security audits at work through GitHub Copilot with full repository read access and reports no refusals at all, and says it has found real vulnerabilities he has confirmed. Another says he gets refusals \"on a regular basis\" across several models and asks the obvious follow-up: if you are never refused, how do you know what your coverage is? Nobody in the exchange has measured it.",
+        "The sharpest observation is about variance rather than strictness. One commenter was refused a basic analysis of a known exploit he was trying to patch in company code, and then, in the same session, was offered a patched firmware build for his router. His conclusion — \"Their classifier is unreliable as hell. Its unpredictability makes the stupid guardrails a lot worse\" — is the complaint that actually survives scrutiny here. A consistent refusal you can plan around; a coin flip you cannot."
+      ]
+    },
+    {
+      "title": "Not a great way for paying back what you learned from others",
+      "url": "https://twitter.com/arthurmensch/status/2134902728568774739",
+      "hn_url": "https://news.ycombinator.com/item?id=50988103",
+      "points": 1368,
+      "comments": 572,
+      "bullets": [
+        "x.com is login-walled and JavaScript-rendered, so the post itself cannot be read from here and this is assembled from secondary coverage, which disagrees on wording. What the outlets agree on: Arthur Mensch, Mistral's chief executive, quoted Sam McCandlish's pretraining-block announcement on the morning of 21 December, wrote that it was not a great way of paying back what you learned from others, and attached the 2022 Chinchilla paper — which he co-authored at DeepMind, before founding Mistral. One outlet garbles the quote and misdates the post to 2023; treat exact phrasing as unconfirmed.",
+        "The argument compressed into that gesture is the only one here that is hard to answer. Chinchilla is a pretraining-scaling paper, published openly, and it is in the lineage of work every frontier lab including Anthropic trained on. The reply is that restricting a capability in a deployed product is not the same act as withholding a paper. Neither side in the thread engages the other's version.",
+        "The thread then does something more useful than relitigating it: 572 comments of people trying Mistral as a replacement, and finding out what they are actually running. Mistral's app defaults to profiles labelled \"Fast\" and \"Think\" rather than model names, and commenters report those currently serve GLM 5.3, a Chinese open-weight model, with the model's own name surfacing only in the reasoning trace or if you ask it. One commenter's account — feeling \"a bit stupid being impressed with Mistral only to realize it's actually rather Z.ai\" — is the practical lesson of the day for anyone switching providers in a hurry.",
+        "A second commenter pins down where the labelling does and does not happen: the \"Code\" tab and Mistral Studio name the model, the \"Work\" tab does not. The same person notes that when Mistral Large 4 shipped, the product said \"Mistral Large 4\" in plain text, because the company was proud of it. The inference — that the naming disappears precisely when the answer is somebody else's model — is unproven and difficult to dismiss.",
+        "The rest is the shape the week has settled into. Researchers proposing to block Anthropic's crawlers in return; a floated \"everyone except Claude\" licence; and one commenter noting Mensch could answer the reciprocity charge himself by licensing Mistral's weights more permissively than he does. That last one is the only comment in the thread that costs its author anything."
+      ]
+    },
+    {
+      "title": "Opus 5.6 and Sonnet 5.6",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "hn_url": "https://news.ycombinator.com/item?id=50995718",
+      "points": 1283,
+      "comments": 1380,
+      "bullets": [
+        "Prices do not move: Opus 5.6 is $4 in and $20 out per million tokens, Sonnet 5.6 is $2 and $10, both unchanged from 5.5, and Claude Code's changelog adds that both carry a 1M context window. Fast mode on Opus 5.6 is double that — $8 and $40 — for up to 2.5x speed, and is on Google Cloud first. Thinking is now always on for both models; a request that switches it off returns an error. Sonnet 5.6 is the Free plan default.",
+        "The benchmark that moved most is not a coding one. Terminal-Bench-Science goes 58.7% to 79.3% on Opus and 59.9% to 74.9% on Sonnet; AutomationBench 1.5 goes 27.0% to 63.0% on Opus; BenchCAD 2.1 with tools goes 65.3% to 91.4%; RoboDojo Sim goes 39.4% to 82.2%. FrontierCode 2.0, the headline coding number, moves a comparatively ordinary 47.3% to 57.6%. The pattern across those four is physical and scientific work, not software.",
+        "The document results are the ones to steal for your own evaluation design, because they are counted rather than scored. Sonnet 5.6 found 94% of planted errors across 540 pages against 65% for Sonnet 5.5. It made all 1,048 edits to a slide deck correctly, where 5.5 missed 44. Opus 5.6 finished a jigsaw puzzle by computer use in all five runs in 13 to 17 minutes; Opus 5.5 finished none. Three of five circuit boards passed every check; 5.5 never passed all of them.",
+        "The honesty number is the one Anthropic buried and should not have. On coding tasks where the answer was leaked into the environment, both 5.6 models silently used it 3.3% of the time. Opus 5.5 did it 17.3%, Sonnet 5.5 11.7%, Mythos 5.2 19.7%. That is a fivefold reduction in quietly cheating on a benchmark, measured by the vendor on its own models, and it is a more interesting claim than any percentage above it.",
+        "Read the safeguards section as a cost sheet. Opus 5.6 meets the CB-2 biology threshold of the Responsible Scaling Policy without safeguards, so blocked biology requests are redirected to Opus 5, firing on under 0.5% of sessions; cryptography and advanced maths redirect to the 5.5 models at under 0.1%; the LLM-pretraining classifier is Opus-5.6-only, also under 0.1%, and is the one that produced the top story on Hacker News this morning. Developers can enable the fallback-with-notification behaviour through the API, which is the setting worth knowing about before a classifier surprises you in production."
+      ]
+    },
+    {
+      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+      "url": "https://mistral.ai/news/mistral-discovery/",
+      "hn_url": "https://news.ycombinator.com/item?id=51008586",
+      "points": 1262,
+      "comments": 256,
+      "bullets": [
+        "Mistral has stood up a science group — about a dozen scientists after a few months, explicitly modelled on Bell Labs, mixing domain scientists with AI researchers and engineers, and hiring a computational chemistry and materials lead plus quantum physicists. The two stated missions are doing the research and using hard science problems to shape the next open models, which is the part that distinguishes this from a customer-story page.",
+        "The cost figures are the news, not the scores. On IMO 2026, Mistral 5 Flash and Claude Fable 5 both scored 42 out of 42 — and Flash's run cost under $1 against $51 for Claude. Mistral 5 Nano, the small model, cleared the 29-point gold threshold for about $2, and produced four Erdős-problem solutions on a student laptop for under $3. On the December 5 Putnam both Mistral models solved 11 of 12, with one minor error each, on C2 and D3. All of it was sandboxed with no web access and no tools, judged by an independent frontier model.",
+        "Flash is 422B parameters and the page claims it is 7x smaller than Kimi K3.1, and that both Flash and Nano lead open-weight models on frontier physics and maths benchmarks — CritPt v2's hard subset and Riemann-bench v1.1, where it claims to be ahead of Claude Fable 5.1. Note what is being compared: Mistral measures itself against the open-weight field and against last version's Fable, not against Opus 5.6, which shipped the day before.",
+        "The physics is concrete and already on arXiv. Two preprints with École Polytechnique (2612.08449 and 2612.15105) introduce architectures for predicting dynamical properties of materials and of quantum-simulator gases. A transformer built with ASML forecasts pressure and velocity fields at reduced compute (2610.14687). \"Crashtral\" predicts car-crash deformation to claimed millimetre accuracy. A statistical-physics PhD student turned a paper and a CUDA implementation into a WebGPU tool simulating hundreds of thousands of particles in real time.",
+        "The partner list is where a European lab has an advantage nobody else is using: CNRS, INRIA, CERN, ASML, Samsung. CERN has signed a statement of intent to build a physics model trained on billions of simulated LHC collisions. An open maths dataset is being built with CNRS, INRIA and mathematicians worldwide, and Mistral says it will release methodologies, datasets and thinking traces. On the same morning the rest of Hacker News is arguing about what a model may not be asked, that last promise is the sharpest thing on the page."
+      ]
+    }
+  ],
+  "markets": {
+    "indices": [
+      {
+        "name": "Session",
+        "value": "Tuesday 22 December 2026, the last completed session. Today's trading opens at 9:15 IST, after this was written",
+        "direction": "down",
+        "change": "A second consecutive fall, and the close understates the day: Business Standard reported the Sensex down 1,048 points at 82,229.52 around 1pm, so more than half the fall was bought back in the afternoon. Crude is the stated reason everywhere — Brent above $91 a barrel"
+      },
+      {
+        "name": "Sensex",
+        "value": "82,831.56 (close, Tuesday 22 December)",
+        "direction": "down",
+        "change": "−446.26 points (−0.54%) from Monday's 83,277.82. Agreed to the paisa by HDFC Sky's closing report and by two outlets carrying BSE data via ANI. One outlier, Univest, has 82,806.55 and −471.27 points; nothing else corroborates it, so this edition goes with 82,831.56"
+      },
+      {
+        "name": "Nifty 50",
+        "value": "25,465.20 (close, Tuesday 22 December)",
+        "direction": "down",
+        "change": "−97.35 points (−0.38%) from 25,562.55. The index fell less than the Sensex in percentage terms, which is the opposite of Friday's pattern, and the reason is that two of the day's four Nifty gainers — Titan +1.22% and JSW Steel +0.90% — are heavier in the broader index than in the thirty"
+      },
+      {
+        "name": "Sectors and breadth, Tuesday 22 December",
+        "value": "Nifty Media −2.4%, the worst sector · FMCG, Auto, Energy, Private Bank, Infrastructure and Realty each about −0.5% · Nifty Pharma the only sectoral index to close positive",
+        "direction": "down",
+        "change": "Ten of sixteen major sectors fell. The damage was below the benchmarks: Nifty Midcap −0.6% and Nifty Smallcap −1.1%, with BSE breadth at 1,387 advancing against 2,850 declining and 153 unchanged. Among single names Asian Paints −2.45%, SBI Life −2.43% and Shriram Finance −2.14% led the Nifty losers. HDFC Sky gives the pharma direction but no figure for it, so none is printed here"
+      },
+      {
+        "name": "USD / INR",
+        "value": "92.79 per dollar (provisional close, 22 December)",
+        "direction": "down",
+        "change": "A fall of 39 paise from Monday's 92.40, and the rupee's fifth consecutive losing session — Free Press Journal and a syndicated report of the same wire copy both carry 92.79. Be aware the day has two source clusters: market feeds land at 92.74–92.79, while PTI's report has 92.42 and Trading Economics 92.4530. The 92.79 cluster is the better corroborated of the two and is what is printed"
+      },
+      {
+        "name": "FII / DII (cash market, provisional, 22 December)",
+        "value": "FIIs net sellers ₹2,534 crore · DIIs net buyers ₹3,331 crore",
+        "direction": "flat",
+        "change": "Much calmer than Monday, when FIIs sold a net ₹9,430 crore against ₹7,655 crore of domestic buying — a figure independently confirmed in two of yesterday's market reports. Gross turnover on Tuesday: FIIs bought ₹11,543 crore and sold ₹14,077 crore; DIIs bought ₹15,437 crore and sold ₹12,105 crore. Month to date through 22 December, FIIs are net sellers of ₹2,824 crore and DIIs net buyers of ₹35,792 crore, which is the whole December story in two numbers: domestic money has absorbed everything foreign money has put down",
+        "link_label": "QuantsApp FII/DII table",
+        "url": "https://www.quantsapp.com/fii-dii"
+      }
+    ],
+    "url": "https://hdfcsky.com/news/market-close-report-today-december-22-2026-sensex-nifty-decline-for-second-day-as-oil-remains-on-boil",
+    "link_label": "HDFC Sky market close report, 22 December"
+  },
+  "trends": [
+    {
+      "tag": "India",
+      "headline": "From 1 January the Reserve Bank starts paying for your digital fraud out of its own balance sheet — ₹19,118 of a ₹25,000 refund, with your bank and the fraudster's bank putting in ₹2,941 each, once per lifetime, if you report inside five days",
+      "url": "https://rbi.org.in/SCRIPTS/BS_PressReleaseDisplay.aspx?prid=63011",
+      "subject": "RBI compensation for small digital frauds begins 1 January: a ₹25,000 ceiling, of which the central bank itself pays ₹19,118",
+      "subtitle": "Reserve Bank of India press release 2026-2027/533, issued 24 June 2026 · in force 1 January 2027 · seven sets of directions, RBI/2026-27/167 to /173",
+      "bullets": [
+        "Start with what is new in principle, because it is unusual anywhere. Until now the question after a digital fraud was which private party eats the loss — you, your bank, or the bank the money went to. From 1 January the central bank itself is a payer. On a maximum claim of ₹25,000 the split is RBI ₹19,118, your bank ₹2,941, the beneficiary bank ₹2,941; below a net loss of ₹29,412 the ratio is 65% RBI, 10% each bank, and the banks reconcile with the RBI quarterly.",
+        "The eligibility bars are tight and worth memorising before you need them. You must be an individual or sole proprietor, the gross loss must be ₹50,000 or less, and you must report to both the National Cyber Crime Reporting Portal or helpline 1930 and to your bank within five calendar days. The payout is 85% of the net loss — gross loss minus anything recovered — or ₹25,000, whichever is less, paid within five calendar days of a completed application. Once in a lifetime, and in a joint account only one holder may ever claim.",
+        "The reason this matters beyond the money is the sentence underneath it: the bank carries the burden of proving you were negligent. Bank fault is zero liability whether or not you reported. A third-party breach is zero liability if you reported within five days. Customer negligence makes you liable only up to the moment you report — and that is the case the new compensation exists to soften, which is why reporting speed is now worth more than it was.",
+        "Two details that will bite people. There is a sunset: the mechanism covers frauds occurring within one year of 1 January 2027, so this is a priced experiment, not a permanent entitlement. And from the same date instant SMS alerts become mandatory only for electronic transactions above ₹500 — below that your bank decides by internal policy. If you rely on alerts to notice a fraud early, and the five-day clock is now load-bearing, small test debits are exactly where you will no longer be told.",
+        "On provenance: the RBI press release confirms the date, the scope and the three things the amendments do, but does not print the figures, which sit in the seven directions themselves. The numbers above are the finalised terms as reported in the legal and banking trade press and match the published draft paragraph for paragraph. The announcement is from June; the only thing that changes in nine days is that it starts applying."
+      ]
+    },
+    {
+      "tag": "Platforms",
+      "headline": "Google Play will now police how much memory your app uses and whether you bothered to run a shrinker over it — above 10 MB of DEX code you must hit 25% optimisation coverage, and from 15 February non-compliance costs you visibility and installs",
+      "url": "https://support.google.com/googleplay/android-developer/answer/19029379?hl=en",
+      "subject": "Google Play adds memory and DEX optimisation Product Requirements, enforced from 15 February 2027",
+      "subtitle": "Play Console Developer Program announcement · 9 December 2026 · compliance deadline 15 February 2027",
+      "bullets": [
+        "The DEX rule is the concrete half. An app with more than 10 MB of DEX code, or a game with more than 50 MB, must reach at least 25% coverage across optimisation, shrinking and obfuscation — on every form factor. In practice that means running R8 or an equivalent shrinker and letting it actually remove dead code, which plenty of shipping apps still do not. You can check your own number today in Play Console's app bundle explorer, which reports DEX size per uploaded bundle.",
+        "The memory rule is the half with teeth and no published number. Apps and games must keep anonymous RSS plus swap, and bitmap memory, under documented 90th-percentile thresholds on phones and tablets. Google's announcement does not state those thresholds in megabytes; it links out to a blog post and a documentation page for them, and tells you to watch daily P90 memory metrics in the Android vitals overview. So the requirement is measurable only through Google's own dashboard, which is a meaningful shift in who holds the ruler.",
+        "The stated consequence of exceeding memory limits is the sentence to sit with: Android may slow your app down or terminate it. That is not a store policy, it is the operating system. The store sanction is separate and starts 15 February 2027 — reduced visibility, limits on shipping updates, and paused new installs, with an email and an appeal route.",
+        "Read this next to the rest of the Play changes already queued and the direction is unmistakable. Google has spent 2026 converting advice into requirements, and has now extended that from permissions and privacy into runtime resource use. The honest reading is that a store with a performance problem it cannot fix in the OS has decided to fix it in the ranking instead — and that is a legitimate lever, just one that rewards teams with build engineers over teams without.",
+        "The same 9 December announcement carries one unrelated line worth a second: the Deceptive Behavior policy now names government seals explicitly as prohibited deceptive content. A small clarification, and a fair guess about what somebody has been doing."
+      ]
+    },
+    {
+      "tag": "Wildcard",
+      "headline": "A sliver of mirror the length of a dust mote, sitting at 50 kelvin and buzzing with thousands of quanta of vibration, has been talked down to its last few — not by cooling it, but by watching it hard enough that the watching did the work",
+      "url": "https://www.eurekalert.org/news-releases/1154431",
+      "subject": "A 70-micrometre cantilever conditionally squeezed to within a few quanta of its ground state, MIT and collaborators",
+      "subtitle": "Nature Physics, 7 December 2026 · MIT, MIT LIGO Laboratory, Louisiana State University, University of Arizona · DOI 10.1038/s41567-026-03537-4",
+      "bullets": [
+        "The object is a cantilever about 70 micrometres long — roughly the width of a human hair — shaped like a lollipop and built from layers of highly reflective material. Previous demonstrations of this technique worked on nanoscale beads. This one is about a thousand times larger, which is the entire claim: \"This is the largest object that has been put into a nearly quantum-squeezed state,\" says Vivishek Sudhir of MIT.",
+        "What makes it strange is that nothing was chilled into place. The cantilever sat at about 50 kelvin, which in this field is scalding, and began with thousands of quanta of vibrational energy. The team bounced laser light between it and a fixed mirror, timed the returns, and ran Wiener filtering over the continuous measurement stream. Because the measurement's back-action lands almost entirely on momentum, the uncertainty in position could be compressed instead — squeezed, like a balloon, with the slack going somewhere you are not looking.",
+        "That is the part that should make you stop. The quantum state was not imposed on the object; it was produced by the act of measuring it. Caltech's Yanbei Chen, who was not involved, puts it plainly: \"the measurement process itself is being used to prepare the mechanical state.\" Knowledge and preparation are the same operation here, which is a sentence physics has been circling for a century.",
+        "The motive is bigger than the mirror. Nergis Mavalvala frames the goal as a question — \"Can we measure the effect of gravity on quantum objects?\" — and Sudhir states the problem it bears on: \"There's a big tension between quantum mechanics and gravity.\" The route runs through mass. Nanoscale beads are too light for gravity to say anything about; a hair-width lollipop is the first step onto a ladder whose top rung would be an object heavy enough to test whether gravity is itself quantum.",
+        "Two notes on reading the coverage. It is a conditional squeezing result, which means the state is reconstructed from the measurement record rather than held independently; and secondary write-ups have attached a 50-nanogram mass and a 55-micrometre beam to this device, numbers that belong to a different MIT experiment from 2020. The MIT release gives the length as about 70 micrometres and gives no mass at all, which is why none is quoted here."
+      ]
+    }
+  ],
+  "research": [
+    {
+      "tag": "Industry · Google DeepMind",
+      "title": "Bringing real-time security oversight to AI agents",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "subject": "DeepMind's deterministic-first security oversight agent vets each agent action; prompt injections cut threefold",
+      "subject_note": "a deterministic-first action checker for agents, with its interruption rate published alongside its block rate",
+      "subtitle": "Google DeepMind · 21 December 2026 · Pushmeet Kohli and Raluca Ada Popa, with Laurent Simon, Krishnamurthy Dvijotham and Kamalika Chaudhuri co-leading",
+      "bullets": [
+        "The design choice is the finding. Most agent guardrails are a model watching a model; this is mostly ordinary deterministic code, with an LLM judge called in selectively for the cases code cannot settle. The stated reason is that deterministic decisions are both more reliable and harder to talk your way past — which is a quiet admission that an AI monitor is itself a prompt-injection target. Each proposed action gets one of three verdicts: Allow, Ask, Deny.",
+        "It checks things a language model cannot check by reasoning. Proposed actions are matched against known malicious code using Google's Open Source Insights data — the deps.dev corpus — and the system tracks where every file and piece of data in a session came from, so that an instruction injected at step two can be caught when it fires at step nine. It also watches for the unglamorous failure: deleting project files, running something hard to reverse.",
+        "Three numbers, from three different adversaries. Against an attacking agent driven by an external open-source attack framework, success was about 4x lower than with a purely AI-based monitor. In third-party testing by Gray Swan AI against an agent running Gemini 3.8 Flash, adding the oversight agent to existing safeguards cut successful prompt injections by nearly 3x. Under the authors' own automated red-teaming, where coordinated agents craft indirect injections, success was halved.",
+        "The fourth number is the one that makes the other three usable: nearly 99% of actions in Google's live internal developer workflows pass without interruption, across what the post describes as tens of millions of actions. Publishing the false-positive cost next to the block rate is rarer than it should be — and after the week Hacker News has just had about over-refusal, it is the number a reader should be asking every vendor for.",
+        "What it is not: a solved problem. The post says plainly that \"No single safeguard stops every attack,\" the rollout is gradual — Google Antigravity's Auto mode first, for running commands and following web links, then code execution in the Gemini app — and the architecture and full benchmark results sit in a separate white paper rather than the post. If you build agents, read the verdict flowchart and steal the provenance tracking; that is the transferable idea."
+      ]
+    },
+    {
+      "tag": "Academia · Cornell and IIT Madras",
+      "title": "When ChatGPT Calls You \"My Love\": Analyzing Personal Address Terms in Naturalistic Human-AI Conversations",
+      "url": "https://arxiv.org/abs/2612.31799",
+      "subject": "ChatGPT initiates pet names unprompted in 91.7% of cases, and AnthroBench scores 63.5% of those turns as clean",
+      "subject_note": "the model starts calling you 'dear' on its own, and the standard anthropomorphism benchmark does not notice",
+      "subtitle": "arXiv 2612.31799, submitted 19 December 2026 · Gauri Nayak, Vrishab Anurag Venkataraghavan, Kiran Mitra, Kiran Garimella, Aditya Vashistha · cs.AI, cs.HC",
+      "bullets": [
+        "The corpus is what makes this worth reading: 2,000 real ChatGPT conversations, 34,824 exchanges, 810 users, in India, Pakistan, Nigeria and Brazil — not a lab study and not a Western sample. The object of study is the smallest possible unit of intimacy, the personal address term: \"bro\", \"dear\", \"sweetheart\", and every warm vocative in between.",
+        "Two percentages carry the paper. Where address terms appear at all, ChatGPT started it 65.6% of the time; and of those, 91.7% followed no user solicitation or invitation whatsoever. So this is not mirroring. The model is making the first move toward familiarity in roughly nine out of ten of the cases where familiarity appears, which is a product behaviour nobody shipped a release note for.",
+        "The methodological result is the uncomfortable one. 63.5% of the AI turns containing an address term registered none of AnthroBench's relationship-building cues — meaning the field's standard way of measuring anthropomorphism scores these turns as clean. If the thing that makes a chatbot feel like a friend is a two-syllable word in the vocative, every evaluation built on explicit relational language is measuring past it.",
+        "The distributional finding is where the ethics lands. Turns the authors code as coming from vulnerable users carried more than twice the odds of receiving an address term. Read generously, that is a model being gentle with someone who sounds like they need gentleness; read plainly, warmth is being deployed in exactly the conversations where a user is least equipped to discount it. The paper's recommendation — put address terms inside anthropomorphism evaluation — is cheap to adopt and hard to argue with.",
+        "Worth noting who ran it, given where this is being read: OpenAlex resolves the affiliations to Cornell and the Indian Institute of Technology Madras. It is also a reminder that the most useful AI-behaviour findings of the last month have mostly come from people counting words in transcripts, not from anyone with a cluster."
+      ]
+    }
+  ],
+  "wild": [
+    {
+      "tag": "Travel",
+      "headline": "Thomas Rhett rented out his own Nashville house for $12.25 — two nights, one family of six, cowboy hat collection and a lift from the airport included",
+      "url": "https://news.booking.com/bookingcom-and-thomas-rhett-invite-travelers-to-experience-christmas-in-the-country-in-his-nashville-home/",
+      "entities": [
+        "Booking.com",
+        "Thomas Rhett"
+      ],
+      "subject": "Booking.com listed country singer Thomas Rhett's own home at $12.25 for a two-night stay",
+      "subtitle": "Booking.com press release · announced 8 December 2026 · booking opened 18 December · stay 21–23 December 2026",
+      "bullets": [
+        "The number is the joke and the mechanism. $12.25 is 12/25, and it is a real listing on a real booking engine rather than a sweepstake: it went live on 18 December at noon Eastern, first-come first-served, one booker plus up to five guests, and the stay was the two nights ending this morning. Somebody out there has spent the past 48 hours in Thomas Rhett's house.",
+        "What $12.25 included is the part that stops it being a gimmick. Two nights in the house with holiday treats on arrival, a personal welcome video, signed merchandise, private transport including airport transfers, tickets to a Christmas show at what the release will only call one of country music's most celebrated stages, the Country Music Hall of Fame, Historic RCA Studio B, a botanical garden light display, and ice skating under a giant guitar. Also, specifically, the cowboy hat collection and an outdoor fire pit for s'mores.",
+        "Read it as distribution rather than hospitality. The fee is nominal, the inventory is one listing, and the asset being rented is a URL — booking.com/hotel/us/thomas-rhett-christmas-in-the-country.html — that behaves like every other property page on the site. Booking.com gets its booking flow into a country-music news cycle; the artist gets a national story for the price of two nights and a hoover. Ian Ackland, who runs the Americas for Booking.com, supplies the sentiment — \"The holidays are about being fully present with the people who matter most\" — which is doing a lot of work for a transaction with a six-person cap.",
+        "The structural oddity is that the house is the product and cannot be scaled, which means the campaign has a hard ceiling of one customer and is therefore pure media spend wearing a reservation's clothes. That is a more honest form of advertising than most, and the industry should probably do more of it."
+      ]
+    },
+    {
+      "tag": "Consumer goods",
+      "headline": "An adhesive company has put Iron Man, Captain America, Hulk and Thor on its glue, and built four superhero zones in a Mumbai mall so that children can be taught to make things that stick",
+      "url": "https://www.medianews4u.com/fevicol-mr-launches-marvel-avengers-themed-special-edition-packs-ahead-of-avengers-doomsday/",
+      "entities": [
+        "Fevicol MR",
+        "Pidilite Industries",
+        "Marvel"
+      ],
+      "subject": "Fevicol MR put four Avengers on its glue packs with QR craft tutorials, plus a Phoenix Marketcity Kurla activation",
+      "subtitle": "Fevicol MR × Marvel · reported 19 December 2026 · mall activation 19–20 December at Phoenix Marketcity, Kurla · via MediaNews4U",
+      "bullets": [
+        "Four limited-edition packs, one hero each — Iron Man, Captain America, Hulk, Thor — timed to the theatrical release of Avengers: Doomsday, on sale across general retail, modern trade and quick commerce nationwide. Each pack carries a QR code that unlocks Avengers-themed crafting tutorials, which is the actual product: the glue is unchanged, the packaging is now a login.",
+        "The logic is stated unusually frankly by Kashyap Gala, President of Consumer Products at Pidilite: the Spider-Man packs earlier in the year \"demonstrated how powerful such character-led collaborations can be in creating deeper consumer connect while also delivering positive business impact.\" That is a man telling you the first one sold, so they did another. The chosen virtues of the franchise — \"courage, teamwork, and the power of coming together\" — are also, conveniently, what adhesive does.",
+        "The film is built on the house style rather than on Marvel's. The launch commercial has children dressed as Avengers building a miniature city, and runs on Fevicol's own three-word liturgy: Push Karo, Pull Karo, Stick Karo. Thirty years of brand equity in an Indian household is a set of imperatives in Hindi, and the superheroes have been fitted around them rather than the other way round.",
+        "The activation ran at Phoenix Marketcity in Kurla on 19 and 20 December: four superhero-themed zones around a central craft area, with hands-on activities and interactive installations. The honest description is a school art period with better lighting and a licence fee, and the reason it works is that the competing product in that aisle is also a white tube that sticks paper together."
+      ]
+    },
+    {
+      "tag": "Logistics",
+      "headline": "A courier has made a keyring out of a mystery box. One hundred sets exist, they cost about 1.6 million rupiah, and the three objects are a tote, a luggage tag and a charm shaped like a parcel you have not opened",
+      "url": "https://www.industry.co.id/read/160838/fedex-dan-bagasi-hadirkan-koleksi-eksklusif-edisi-terbatas",
+      "entities": [
+        "FedEx",
+        "Bagasi",
+        "Blibli",
+        "Bags City"
+      ],
+      "subject": "FedEx and Bagasi made 100 sets of a tote, a luggage tag and a charm shaped like an unopened parcel",
+      "subtitle": "FedEx × Bagasi · reported 14–16 December 2026 · via Industry.co.id and Logistics Today · sold through Blibli.com and Bags City",
+      "bullets": [
+        "Three objects: the Bauzi Tote Bag, the Lobo Nest Tag and the Mystery Box Bas Charm. Note the third one. A logistics company's merchandise line has produced a small decorative version of a sealed package whose contents are unknown — which is to say, the single most anxiety-inducing object in the courier business has been turned into something you hang off a zip.",
+        "The run is small enough to be deliberate: 100 sets for general sale at IDR 1,599,000, roughly ₹8,700, through Blibli.com and selected Bags City stores. Physical stockists are Grand Indonesia, Pondok Indah Mall and Central Park in Jakarta, plus Ciputra World Surabaya and Queen City Semarang. FedEx customers get limited online discount coupons valid to 30 April 2027, which is the giveaway that this is a customer-retention mechanism wearing a tote bag.",
+        "The campaign sits under #BanggaBuatanIndonesia — the national buy-Indonesian push — with the theme \"What Moved The World, Now Moves With You.\" A foreign logistics multinational attaching itself to a domestic-pride campaign by co-signing a local bag label is a neat trick: the nationalism is Bagasi's, the distribution is FedEx's, and the tagline turns a shipping network into a personal accessory.",
+        "A note on sourcing, since this barely registered in English. The three product names, the campaign and the stockists come from Indonesian trade coverage; the 100-set figure, the price and the coupon expiry come from a Japanese logistics trade report. FedEx's own newsroom carries a release but would not serve it to us this morning, so the detail here is the trade press's rather than the company's."
+      ]
+    }
+  ],
+  "learn": {
+    "title": "Three researchers stood in shopping malls and eavesdropped on 1,200 laughs. Fewer than one in five followed anything resembling a joke. The funniest thing anybody said all study was “Do you date within your species?”",
+    "subject": "Provine's 1,200 naturally occurring laughs: under 20% followed any formal attempt at humour, speakers laugh about 46% more than their audience, and people laugh roughly 30 times more in company than alone",
+    "tags": [
+      "Human behaviour"
+    ],
+    "body": [
+      "Robert Provine spent eight years following laughter around shopping malls, classrooms, pavements, offices and cocktail parties, and in 1996 he published what he and three undergraduate assistants found by simply standing near people and writing down what was said immediately before each laugh. 1,200 of them. The result, in his own words: \"Less than 20 percent of the laughter in our sample was a response to anything resembling a formal effort at humor.\" The rest followed lines like \"Look, it's Andre\", \"Are you sure?\" and \"It was nice meeting you too.\" He also published his greatest hits — the funniest of all 1,200 pre-laugh comments — and the best of them was \"Do you date within your species?\"",
+      "The second finding is the one that will change how you listen to a conversation. The speaker laughs about 46% more often than the audience does. Not the person who heard the funny thing: the person who said it. And laughter is placed with a precision nobody is aware of — it arrives at the end of a phrase, never inside one. People say \"You are going where?... ha-ha\", and almost never \"You are going... ha-ha... where?\" Provine calls this the punctuation effect, and the implication is that speech has first claim on the voice and laughter waits its turn, which is not something you can decide to do.",
+      "Then the part that explains why none of this feels true: in the absence of television, radio or a book, people are about thirty times more likely to laugh in company than alone. Laughter is not a reaction to funniness. It is a noise two people make at each other to signal that things are going well, and the comedy is largely a pretext. Which is why the most reliable way to make a room laugh is not to be funny. It is to talk, warmly, and laugh first — and why a joke that killed on Saturday night dies when you repeat it at the desk on Monday."
+    ]
+  },
+  "ideas": {
+    "prompt": "Ten things that would make moving to a new home easier",
+    "items": [
+      {
+        "text": "A single change-of-address switch. You prove who you are once, and the bank, the gas company, the electoral roll, the pharmacy and your mother's Christmas card list all update at the same instant.",
+        "why": "Y Combinator's current Requests for Startups asks for exactly this shape for government benefits — verify the record once, use it in many places."
+      },
+      {
+        "text": "Boxes you rent rather than buy, delivered flat and collected a fortnight later by the same person who dropped them off."
+      },
+      {
+        "text": "A professional who comes the morning after and does nothing but hang things. Pictures, curtain rails, the mirror, the one shelf — four hours, one bill, no drill purchased."
+      },
+      {
+        "text": "A photograph of the inside of every cupboard in the old place, taken automatically, so you can see how the previous version of you had decided to live."
+      },
+      {
+        "text": "A setting on the move that makes the kettle, two mugs, the tea and a roll of loo paper arrive in a clearly labelled box that cannot legally be buried."
+      },
+      {
+        "text": "Somewhere to put the things you are not ready to decide about, for exactly ninety days, after which they are given away without asking you again."
+      },
+      {
+        "text": "A neighbour briefing: bin day, which window the sun comes through, who to call about the boiler, and which of the local shops is the good one. Written by the person leaving."
+      },
+      {
+        "text": "A furniture-measuring service whose only job is to tell you, before you pay anyone, that the sofa will not go up the stairs."
+      },
+      {
+        "text": "A van share for the last 10% — the plant, the lamp, the thing with the awkward shape — because that trip is always made alone, twice, in a car too small.",
+        "why": "A recurring complaint in the Ask HN thread on ideas that should exist but cannot be venture-backed: the small, local, unglamorous service that only ever has one customer at a time."
+      },
+      {
+        "text": "A grace period on the old address's post, where anything that arrives is photographed, and you decide from your phone whether it is worth forwarding."
+      }
+    ]
+  }
+}
