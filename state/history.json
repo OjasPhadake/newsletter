@@ -14870,6 +14870,143 @@
         "rbi.org.in",
         "support.google.com"
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "issue": 1,
+      "quote_text": [
+        "The opposite of talking isn't listening. The opposite of talking is waiting."
+      ],
+      "quote_author": [
+        "Fran Lebowitz"
+      ],
+      "idea_text": [
+        "Follow one river from where it starts to where it ends, however long that takes and whatever is in the way.",
+        "Pick a city you have already been to and go back to exactly one neighbourhood, for the whole trip.",
+        "Spend a week in a town that is famous for making one thing, and go and watch it being made.",
+        "Travel somewhere entirely by the slowest available transport and treat the getting there as the holiday.",
+        "Book a working farm, a bakery or a boatyard and be unpaid labour for five days.",
+        "Swap homes for a week with a stranger in a city you have never thought about, and skip hotels entirely.",
+        "Go somewhere for one specific annual event — a festival, a migration, a tide — and build the dates around it rather than around your leave.",
+        "Take a holiday with a shortlist of twelve restaurants and no other plans at all.",
+        "Spend the week visiting the people you always say you will visit, in whatever order the map suggests.",
+        "Go to a place in bad season on purpose — the hill station in the rain, the coast in the cold — and find out what it is like when it is not performing."
+      ],
+      "idea_prompt": [
+        "Ten holidays worth taking that aren't a beach or a mountain"
+      ],
+      "tip_text": [
+        "When you send a subagent after several web pages, have it fetch and write up one page per step rather than pulling them all at once — and re-check anything a parallel-fetching agent sourced for you before 16 December. The 2.1.349 release notes list a fix for subagents \"mixing up facts between web pages that they fetched at the same time\", which means the agent could attribute the right fact to the wrong page, and a citation that looks correct is the hardest kind of error to notice."
+      ],
+      "hn_id": [
+        "51012156",
+        "51019938",
+        "51002896",
+        "51004044",
+        "51002983"
+      ],
+      "link": [
+        "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt",
+        "https://news.ycombinator.com/item?id=51019938",
+        "https://news.ycombinator.com/item?id=51002896",
+        "https://news.ycombinator.com/item?id=51004044",
+        "https://news.ycombinator.com/item?id=51002983",
+        "https://dailypioneer.com/technology/network-outage-for-24-hours-trai-mandates-free-validity-and-bill-rebates-from-january-2027",
+        "https://cloud.google.com/blog/products/identity-security/deploying-agents-safely-in-your-enterprise",
+        "https://arxiv.org/abs/2612.15026",
+        "https://www.afaqs.com/news/advertising/sebamed-turns-salon-capes-into-scalp-health-explainers-12940315",
+        "https://www.webull.com/news/16013308227904512",
+        "https://www.socialsamosa.com/campaign-spot/child-first-policy-center-asks-if-parents-responded-children-way-ai-does-12907378",
+        "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+        "https://arxiv.org/abs/2612.36122"
+      ],
+      "subject": [
+        "Telecom regulator sets a 24-hour outage threshold at which prepaid validity is extended and postpaid rental rebated, from 1 January 2027",
+        "Workspace AI Tools Addendum: from 1 February 2027 automated callers must use MCP servers or the Workspace CLI instead of Gmail, Drive and Calendar REST endpoints",
+        "Flare detected on a 9.3-Jupiter-mass object in the Orion Nebula Cluster, likely the first from a planetary-mass world",
+        "Sebamed India printed mirror-reversed scalp-health copy on hairdressers' capes at a Mumbai salon so customers read it in the mirror during a haircut",
+        "Crumbl handed four weeks of its rotating cookie menu to Hostess snack cakes, 30 November to 26 December, its first single-brand menu tie-up lasting more than one week",
+        "Utah campaign 'Who's Parenting Your Kids?' puts verbatim AI chatbot replies into the mouths of parents in three films, ahead of the 2027 legislative session",
+        "Reading a molecule off its raw NMR spectrum by simulating what each candidate would look like and letting critic models attack it, 95% top-1 on a 20-item benchmark",
+        "Harvard paper showing predictive accuracy does not certify control: two models with identical held-out error can differ sharply at driving neural responses, and gradient geometry predicts which",
+        "Christmas tree growing: a 6ft Nordmann fir takes about ten years, is sheared by hand annually into its conical form, and has its leading shoot deliberately injured with top-stop pliers to slow it"
+      ],
+      "brand": [
+        "Sebamed",
+        "Famous Innovations",
+        "Karamel Salon",
+        "Crumbl",
+        "Hostess",
+        "Child First Policy Center",
+        "Seismic Foundation",
+        "Team One"
+      ],
+      "brand_mention": [
+        "Different Flakes Two Different Solutions",
+        "Malassezia",
+        "Famous Innovations",
+        "Karamel",
+        "Powai",
+        "Crumbl",
+        "MST",
+        "Handing",
+        "Twinkies",
+        "Sno Balls",
+        "Powdered Donettes",
+        "Ding Dongs",
+        "Co-founder Sawyer Hemsley's",
+        "Hostess",
+        "Ali Brown's",
+        "Am I Old Enough",
+        "Utah",
+        "AIregulation.com"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "From 1 January, a day without a mobile signal buys you a day of validity back — and the definition that matters starts at four hours, not twenty-four"
+        ],
+        [
+          "trends",
+          "From 1 February, an AI agent that touches Gmail or Drive has to go through Google's MCP server — and Google has put that in the contract rather than in the API"
+        ],
+        [
+          "trends",
+          "Something about nine times the mass of Jupiter flared like a star, and nothing that small was supposed to be able to"
+        ],
+        [
+          "wild",
+          "A shampoo brand printed its advertising backwards onto hairdressers' capes, so the only place you can read it is the salon mirror you are already staring into"
+        ],
+        [
+          "wild",
+          "Crumbl has given four straight weeks of its rotating menu to one snack-cake brand, which it has never done for anybody"
+        ],
+        [
+          "wild",
+          "An advertising campaign in which parents say things no parent would say, because every line is something a chatbot actually said to a child"
+        ],
+        [
+          "research",
+          "Transforming raw NMR spectra into precise molecular structures"
+        ],
+        [
+          "research",
+          "When Good Brain Predictors Make Bad Brain Controllers: A Regression Theory of Prediction-Control Dissociation"
+        ],
+        [
+          "learn",
+          "The tree in your living room was planted around 2016, and it is not that shape by nature. Somebody walked down the row every summer with a blade and made it that shape."
+        ]
+      ],
+      "editorial_domains": [
+        "afaqs.com",
+        "arxiv.org",
+        "cloud.google.com",
+        "dailypioneer.com",
+        "socialsamosa.com",
+        "webull.com"
+      ]
     }
   ]
 }

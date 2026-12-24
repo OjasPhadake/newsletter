@@ -1,0 +1,318 @@
+{
+  "date_line": "Thursday, 24 December 2026",
+  "issue": 1,
+  "preheader": "Fran Lebowitz on what the opposite of talking actually is; a subagent fix that quietly invalidates research your agents did before 16 December; SpaceX catching both halves of the same Starship, 22.5 hours and 14 orbits apart; four of the five top Hacker News stories being the same argument about one model's guardrails, which is itself the news; Wednesday's Sensex close at 82,965.33 after a late turnaround, with IT the only sector in the red; the rupee's sixth straight loss and the quietest institutional day of the month; TRAI's new rule that a district down for four hours starts a clock and a day without signal buys a day of validity back; Google putting an MCP requirement for AI agents into the Workspace contract rather than the API, enforced 1 February; a flare on something nine times the mass of Jupiter, which should not be able to flare at all; an agent team reading raw NMR spectra to 95% exact match without looking anything up; what happens when predictive accuracy is used to certify control, and why it cannot; a shampoo brand that printed its copy backwards so you read it in the salon mirror; a cookie chain that spent four straight weeks reinterpreting packaged snack cake; an advertising campaign built entirely from things chatbots actually said to children; why the tree in your living room was planted around 2016 and pruned by hand every summer since; and ten holidays worth taking that aren't a beach or a mountain.",
+  "quote": {
+    "text": "The opposite of talking isn't listening. The opposite of talking is waiting.",
+    "author": "Fran Lebowitz",
+    "source_url": "https://www.goodreads.com/author/quotes/8127311.Fran_Lebowitz",
+    "note": "It is funny for about a second and then it is uncomfortable, because you recognise yourself doing it. The useful part is the diagnostic: if you can already feel the shape of your next sentence while someone is still talking, you are not listening to them, you are queueing. Worth remembering across a week of family lunches."
+  },
+  "agent_craft": {
+    "items": [
+      {
+        "text": "When you send a subagent after several web pages, have it fetch and write up one page per step rather than pulling them all at once — and re-check anything a parallel-fetching agent sourced for you before 16 December. The 2.1.349 release notes list a fix for subagents \"mixing up facts between web pages that they fetched at the same time\", which means the agent could attribute the right fact to the wrong page, and a citation that looks correct is the hardest kind of error to notice.",
+        "source": "Claude Code changelog, 2.1.349 (16 December 2026)",
+        "url": "https://code.claude.com/docs/en/changelog"
+      }
+    ]
+  },
+  "hn": [
+    {
+      "title": "Starship Caught",
+      "url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt",
+      "hn_url": "https://news.ycombinator.com/item?id=51012156",
+      "points": 1669,
+      "comments": 999,
+      "bullets": [
+        "Both halves of the same rocket came home to the tower. The Super Heavy booster was caught by the launch tower's arms shortly after Monday's liftoff from Starbase, Texas; Ship 43 was caught by the same arms on Tuesday at about 2:45 p.m. ET, 1945 GMT. SpaceX calls the pair the first full recovery of an orbital rocket.",
+        "The gap between the two catches is the part worth sitting with: 22.5 hours and 14 orbits. This was not a hop. The ship went to orbit, deployed 24 Starlink V3 satellites, loitered for the better part of a day and then came back to the pad it left from.",
+        "Reentry began at roughly 26,000 km/h, about 16,000 mph, after a 10-second single-Raptor deorbit burn scheduled for 1:49 p.m. EST. An early inspection found two tiles missing out of nearly 19,000 on the belly heat shield — the number that decides whether this is reusable or merely recoverable.",
+        "The flight had a human checkpoint near the end. A \"Final Hawaii Return Check\" ran about 20 hours 38 minutes into the mission, and every entry team voted go before the deorbit burn was committed.",
+        "Monday's launch was the second attempt. The first, on 20 December, was called off because of a fuel leak at the pad. After the booster catch, crews lowered it from the pad and walked it back to its hangar."
+      ]
+    },
+    {
+      "title": "Tell HN: Claude is stopping my everything",
+      "url": "https://news.ycombinator.com/item?id=51019938",
+      "hn_url": "https://news.ycombinator.com/item?id=51019938",
+      "points": 1578,
+      "comments": 707,
+      "bullets": [
+        "The post itself is three lines. cik says the model \"will no longer allow me, as the developer of my protocol to fuzz my protocol, my board, across all models\", and that they are leaving for open-weight models. No version, no quoted refusal — which is part of why the thread went the way it did.",
+        "The most-upvoted reply is more specific and more interesting. belden commits a plan and then commits the chat transcript behind each change to that plan; about six weeks ago the model began refusing to commit the transcript, calling it reasoning extraction. Their objection is to what is left: \"I'm just playing a cognitive debt lottery machine.\"",
+        "Three explanations compete and none is settled. flatline argues any written-out reasoning is a distillation trace worth protecting; programjames suggests the flagged \"elementary math question\" is a disguised discrete-log problem and the cryptography guardrail is doing its job; sweetjuly puts the unrequested edits down to Opus being trained to be more persistent than Sonnet.",
+        "Reproduction is thin and the thread is honest about it. AnotherGoodName says a basic maths question trips safeguards on both 5.5 and 5.6 but does not quote the question. pama reports 5.6 as more restricted than 5.5, Opus 5 and Sonnet 5.5. dnautics reproduced it on 5.5 while also porting a proof without trouble.",
+        "The pushback is worth reading alongside it. otterley asks whether failing to help is the same thing as sabotage, which is a malicious act; wilsonnb3 offers the dull explanation that the model made a mistake. A caveat on all of the above: the thread is long, the page is truncated, and almost every claim in it is one person's anecdote."
+      ]
+    },
+    {
+      "title": "Ask HN: Where did you move to from Claude Code",
+      "url": "https://news.ycombinator.com/item?id=51002896",
+      "hn_url": "https://news.ycombinator.com/item?id=51002896",
+      "points": 1368,
+      "comments": 544,
+      "bullets": [
+        "fnoef had a Max subscription for about a year and says that after the recent guardrails changes they no longer trust the model to write secure code. The question is practical: where did you go, do you pay per month or per token, and which harness.",
+        "The answer that dominates is open-weight models through OpenRouter. abalashov, the most active commenter in the thread, has been on mostly Chinese open-weight models for a year and a half, and routes by task: Kimi for the important work, GLM-5.3-Flash for an ops chatbot, Qwen4-35B-A3B which they call \"the goat\".",
+        "The money is smaller than people expect. abalashov reports $20–$50 a month with a heavy month never over $100. f_devd runs DeepSeek through OpenCode \"pretty much 24/7 for less than $200/month\". Mkengin puts it at roughly $0.10 a pull request.",
+        "Self-hosting splits the room by an order of magnitude. purerandomness estimates $20,000–$30,000 of hardware to run DeepSeek properly; WildGreenLeave says two Strix Halo machines at about $6,200 will do it; floydnoel reports a $450 used PC running DeepSeek 4 Flash at roughly 20 tokens a second.",
+        "Not everyone left, and the dissent is specific. hallway_monitor says \"Opus 5.6 does everything I need.\" rp- pushes back on the whole routing premise — picking the right model for the right task is \"not a real skill\" and the models will do it themselves. Counts here are rough; the page is truncated."
+      ]
+    },
+    {
+      "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
+      "url": "https://news.ycombinator.com/item?id=51004044",
+      "hn_url": "https://news.ycombinator.com/item?id=51004044",
+      "points": 1312,
+      "comments": 578,
+      "bullets": [
+        "pif wants a second front page, not a filter on the existing one, to \"go back to the variety we used to enjoy on this site\". The post itself cites no numbers; the commenters supply them, and they do not agree.",
+        "The counts range from half to nearly all. seizethecheese counted the front page as about 50% not-AI. trilogic found 10 of 24 posts about one company; paulnpace counted 18 AI-related; chrismorgan counted 20 of 30, including nine of the top ten. archagon said nearly everything on the active page bar one or two.",
+        "torben-friis names the real distortion, which is vote concentration rather than story count: six or seven of the top twelve were on one topic, some carrying 1–2k upvotes while others sat on about 30.",
+        "A moderator answered, and the answer is that the thing already exists. tomhow pointed at the second-chance pool at news.ycombinator.com/pool — stories picked as interesting, often not about tech at all. dweinus checked it and found 30 posts, none of them about AI. nailer wants it in the top nav; tmpz22 thinks the missing link is the point.",
+        "PaulRobinson supplies the standing objection: the site has refused \"can we filter out X\" before, for reasons that did not depend on what X was. Caveat: the page is truncated, so these counts are from the visible portion."
+      ]
+    },
+    {
+      "title": "I'm canceling my Anthropic Max subscription",
+      "url": "https://news.ycombinator.com/item?id=51002983",
+      "hn_url": "https://news.ycombinator.com/item?id=51002983",
+      "points": 1300,
+      "comments": 358,
+      "bullets": [
+        "Can_K's entire stated reason is one clause: \"Anthropic's recent restrictions on mathematics, research, biology, and security.\" No tier, no price, no quoted refusal. The thread filled the gap.",
+        "The sharpest account is fireflysentinel's, who cancelled five Ultra accounts because \"Opus 5.6 is not usable for open math problems\" — in their telling the safeguards either refuse outright or quietly downgrade the request to Opus 5.5. They say a question about Woodin's Ω-conjecture was refused as cryptanalysis.",
+        "Two more in the same shape: andiareso cancelled both business and personal Max subscriptions, citing refusals on legal security work and saying \"I'm tired of having to fight the model\"; jvanderbot says Opus 5.5 and later \"consistently sandbagged\" an auto-approver they were building.",
+        "Almost nobody defends the policy, which is itself a signal about who turns up to a cancellation thread. The nearest thing to a defence is WarmWash dismissing the whole thing as a pitchfork mob. bicepjai, who has cancelled and come back once before, points to Codex and Gemini.",
+        "The thread then does something unexpected and spends most of its length arguing about whether a machine can match human intellect at all — zahirbmirza says never, Waterluvian asks for one clear reason why not. The page is truncated; the cancellation reports above are from the visible portion."
+      ]
+    }
+  ],
+  "markets": {
+    "indices": [
+      {
+        "name": "Session",
+        "value": "Wednesday 23 December 2026, the last completed session. Today's trading opens at 9:15 IST, after this was written; Friday 25 December is a market holiday",
+        "direction": "up",
+        "change": "A two-day slide snapped, and the close hides the shape of it. The benchmarks spent the morning down and were turned around in the afternoon by banking, financial services, realty and the small-caps. The stated reason everywhere is crude: Brent at $90.70 a barrel in futures trade, down 3.41%, after sitting above $93 the day before"
+      },
+      {
+        "name": "Sensex",
+        "value": "82,965.33 (close, Wednesday 23 December)",
+        "direction": "up",
+        "change": "+133.77 points (+0.16%) from Tuesday's 82,831.56. Agreed to the paisa by DSIJ's closing bell, Upstox's market wrap and the PTI currency report. Upstox's own headline says 130 points while its body says 133; the 133.77 figure is the one three sources share"
+      },
+      {
+        "name": "Nifty 50",
+        "value": "25,526.00 (close, Wednesday 23 December)",
+        "direction": "up",
+        "change": "+60.80 points (+0.24%) from 25,465.20. The broader index beat the thirty, which is the whole story of the session in one line — the heavy IT weights that dragged the Sensex are a smaller share of what was rising. 23 of the 50 Nifty constituents still closed red"
+      },
+      {
+        "name": "Sectors and breadth, Wednesday 23 December",
+        "value": "Nifty IT −1.28%, the only sectoral index to close negative · Realty +1.02% · Auto +0.97% · PSU Bank +0.92% · Media +0.84% · FMCG +0.62% · Pharma +0.60% · Financial Services +0.45% · Bank Nifty +0.40% · Energy +0.21% · Metal +0.13%",
+        "direction": "up",
+        "change": "The damage was concentrated in one sector and the recovery was broad underneath: Nifty Midcap 100 +0.30% to 61,446.25 and Nifty Smallcap 100 +1.22% to 19,832.50, with NSE breadth at 1,968 advancing against 1,662 declining and 128 unchanged out of 3,758 traded. Cipla +3.3%, Eternal +3.1% and Tata Consumer +2.2% led the Nifty; Tech Mahindra −2.8%, Max Healthcare −1.8% and Coal India −1.5% led it down"
+      },
+      {
+        "name": "USD / INR",
+        "value": "92.83 per dollar (provisional close, 23 December)",
+        "direction": "down",
+        "change": "One paisa weaker than Tuesday's 92.82, and the sixth consecutive losing session — but a one-paisa move after Tuesday's 42-paise fall is close to a stop. The dollar index was at 105.97, up 0.18%. This is PTI's provisional figure, carried by Metro Vaartha; one outlet reports 92.84 and a 5-paise fall, which is not consistent with Tuesday's close, so the provisional number is what is printed here",
+        "link_label": "PTI rupee report, 23 December",
+        "url": "https://english.metrovaartha.com/economy/market/rupee-ends-1-paisa-lower-at-9283-against-us-dollar"
+      },
+      {
+        "name": "FII / DII (cash market, provisional, 23 December)",
+        "value": "FIIs net buyers ₹14.30 crore · DIIs net buyers ₹160.50 crore",
+        "direction": "flat",
+        "change": "Effectively nobody did anything. FIIs bought ₹10,367.90 crore and sold ₹10,353.60 crore; DIIs bought ₹12,905.20 crore and sold ₹12,744.70 crore. Against Tuesday's ₹2,534 crore of foreign selling and ₹3,331 crore of domestic buying, and Monday's ₹9,430 crore against ₹7,655 crore, this is the quietest institutional day of the month — the holiday week arriving on the tape",
+        "link_label": "5paisa FII/DII table",
+        "url": "https://www.5paisa.com/share-market-today/fii-dii-data"
+      }
+    ],
+    "url": "https://insights.dsij.in/dsijarticledetail/closing-bell-nifty-and-sensex-end-higher-realty-stocks-gain-102-it-falls-128-61156",
+    "link_label": "DSIJ closing bell, 23 December"
+  },
+  "trends": [
+    {
+      "tag": "India",
+      "headline": "From 1 January, a day without a mobile signal buys you a day of validity back — and the definition that matters starts at four hours, not twenty-four",
+      "url": "https://dailypioneer.com/technology/network-outage-for-24-hours-trai-mandates-free-validity-and-bill-rebates-from-january-2027",
+      "subject": "Telecom regulator sets a 24-hour outage threshold at which prepaid validity is extended and postpaid rental rebated, from 1 January 2027",
+      "subtitle": "Telecom Regulatory Authority of India amendments, reported 2 December 2026 · most provisions from 1 January 2027, some from 1 April 2027",
+      "bullets": [
+        "The compensation is the headline, but the definition is the regulation. A Significant Network Outage on mobile means an entire district down for more than four continuous hours, or network access unavailable in more than 10% of the cells in a telecom service area for more than four continuous hours. Fixed broadband adds a subscriber test: more than 10,000 subscribers or 10% of subscribers in a state or union territory, whichever is lower.",
+        "Once a qualifying outage runs past 24 hours, prepaid customers get their active plan's validity extended by the number of outage days, and postpaid customers get a proportional rebate on rental in the next bill. The same arrangement covers mobile and fixed broadband.",
+        "The counting rule is the part operators will dislike. An outage lasting more than 12 hours in a calendar day counts as one full day — so thirteen hours on Monday and thirteen on Tuesday is two days of credit, not one and a bit.",
+        "Two disclosure obligations travel with it and will outlast the compensation in day-to-day usefulness: separate coverage maps for 2G, 3G, 4G and 5G, and 4G and 5G download and upload speeds published separately for each tariff plan.",
+        "Read the scope narrowly. Ordinary bad connectivity and temporary disruption are explicitly not covered — only outages meeting the definition above. And a caveat on the source: this is a trade report filed with inputs from agencies, and it does not name the regulation, its number or its issue date, nor say which provisions slip to 1 April. The authority's own published order is the text to check before quoting it at anyone."
+      ]
+    },
+    {
+      "tag": "Platforms",
+      "headline": "From 1 February, an AI agent that touches Gmail or Drive has to go through Google's MCP server — and Google has put that in the contract rather than in the API",
+      "url": "https://cloud.google.com/blog/products/identity-security/deploying-agents-safely-in-your-enterprise",
+      "subject": "Workspace AI Tools Addendum: from 1 February 2027 automated callers must use MCP servers or the Workspace CLI instead of Gmail, Drive and Calendar REST endpoints",
+      "subtitle": "Google Cloud blog, 24 November 2026 · Chandu Thota, VP Engineering, Workspace, and Brad Calder, President, Google Cloud Platform & SRE",
+      "bullets": [
+        "The sentence to act on is one line in a post about enterprise agent safety: \"Under our new Workspace AI Tools Addendum, AI agents must use Workspace MCP servers or the Workspace CLI rather than existing REST APIs. Technical enforcement begins on February 1, 2027, giving builders time to transition.\"",
+        "Note where the obligation lives. This is an addendum to the terms, not a deprecation notice on an endpoint — the REST APIs are not going anywhere, and will keep serving ordinary human-paced applications. What changes is that a particular class of caller is no longer allowed down that road.",
+        "Eight servers are generally available to go through instead: \"dedicated remote servers for Gmail, Google Drive, Docs, Sheets, Slides, Calendar, Chat, and Tasks.\" The Workspace CLI is GA alongside them \"for local agents, terminal workflows, and automation, providing structured JSON outputs and scoped OAuth sign-in across Workspace services.\"",
+        "The addendum also constrains what you may keep. It \"does not allow permanent raw storage, model training, extended retention of derived data, or API scraping\", and \"derived and user data are removed within a defined window and when a user disconnects\" — which is a harder requirement to retrofit than a transport change, because it reaches into your own database.",
+        "The open question the post does not answer is where the line runs. An agent must use MCP; conventional automation need not. Nothing in the post defines which side a scheduled script with a model call in the middle of it falls on, and that is the category most teams actually have in production."
+      ]
+    },
+    {
+      "tag": "Wildcard",
+      "headline": "Something about nine times the mass of Jupiter flared like a star, and nothing that small was supposed to be able to",
+      "url": "https://arxiv.org/abs/2612.15026",
+      "subject": "Flare detected on a 9.3-Jupiter-mass object in the Orion Nebula Cluster, likely the first from a planetary-mass world",
+      "subtitle": "arXiv:2612.15026, submitted 9 December 2026 · Maggie Ju and 21 co-authors · ApJ Letters focus issue, The First JWST Time Domain Monitoring of the Orion Nebula Cluster",
+      "bullets": [
+        "Thirty-six hours of staring at one star-forming region produced 13 short-duration flare candidates on 11 host objects. The hosts span 9.3 Jupiter masses at the bottom end to 81.5 at the top — which is to say the sample runs from something that would be called a planet to something that is just barely a star, and they all did the same thing.",
+        "The bottom of that range is the result. A flare on a 9.3-Jupiter-mass object is, in the authors' framing, likely the first flare reported from a planetary-mass world. Flaring is a stellar behaviour; the objects that do it are supposed to have the machinery to do it.",
+        "Work backwards from the energy and you get the awkward number. If the emission comes from magnetic reconnection in the photosphere, the flares imply minimum surface fields of 12 to 228 gauss — model-dependent, and lower still if the reconnection happens between the object and its disk rather than on the object itself.",
+        "The observation was JWST/NIRCam under programme GO #8155, and three of the hosts had simultaneous coverage at 1.62 and 2.50 microns, which is what lets the amplitudes be compared across wavelength rather than merely recorded.",
+        "Two honest limits. Thirteen candidates on eleven sources in 36 hours is a lower bound, not a rate — nobody watched long enough to know how often this happens. And companion papers from the same programme report dipper-like variability and three transiting exomoon candidates, which are exactly the kind of candidate that a longer baseline tends to eat."
+      ]
+    }
+  ],
+  "research": [
+    {
+      "tag": "Industry · Google Research",
+      "title": "Transforming raw NMR spectra into precise molecular structures",
+      "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+      "subject": "Reading a molecule off its raw NMR spectrum by simulating what each candidate would look like and letting critic models attack it, 95% top-1 on a 20-item benchmark",
+      "subject_note": "structure elucidation by closing a simulate-and-compare loop instead of matching against a spectral database",
+      "subtitle": "Google Research · 23 December 2026 · Hadi Tavassol and Eric First · technical report arXiv:2612.28288",
+      "bullets": [
+        "The problem is a search problem with a brutal branching factor: in the post's words, \"a single molecular formula can map to millions of possible structures\", and the peaks you have to discriminate between them overlap.",
+        "The design decision that makes it interesting is the refusal to look anything up. The system never consults an external structure database. It proposes a structure, predicts what that structure's spectrum would look like using physics, cheminformatics tools and open neural models — NMRNet, built on Uni-Mol — and compares the simulation against the measurement. It is closing a loop rather than matching a fingerprint.",
+        "Five parts: hard chemistry rules, a team of agents that propose and simulate, adversarial critic agents whose job is to attack the proposals, chemical-reasoning judges at the end, and a workbench for a human to sit in. The agents themselves run on Gemini 4 Argon.",
+        "The numbers, on a 20-compound benchmark from the public NMRBank — 18 of them from NMRGym's held-out test set, verified against the source papers, and half deliberately chosen from problems the single agent had found hard: 95.0% top-1 exact match, 19 of 20. Top-3 exact match 100.0%. Mean top-1 Morgan Tanimoto 0.98, and the single miss still scored 0.66.",
+        "Two things to keep in proportion. Twenty compounds is a small benchmark, and the comparison against other frontier models is shown as a chart with no figures printed in the text. The claim that survives both is the structural one: the agent team roughly doubled the performance of the same model working alone, and the adversarial critics are the reason given."
+      ]
+    },
+    {
+      "tag": "Academic · Harvard",
+      "title": "When Good Brain Predictors Make Bad Brain Controllers: A Regression Theory of Prediction-Control Dissociation",
+      "url": "https://arxiv.org/abs/2612.36122",
+      "subject": "Harvard paper showing predictive accuracy does not certify control: two models with identical held-out error can differ sharply at driving neural responses, and gradient geometry predicts which",
+      "subject_note": "prediction-control dissociation in models of visual cortex, with a Jacobian diagnostic that beats held-out error at predicting in vivo control",
+      "subtitle": "arXiv 2612.36122 · submitted 22 December 2026 · Binxu Wang, Jacob S. Prince, Margaret S. Livingstone, Talia Konkle, Cengiz Pehlevan",
+      "bullets": [
+        "The setting: deep networks are used both to predict what visual cortex will do and, increasingly, to generate images designed to drive particular neurons hard. The paper's finding is that these are not the same skill, and the field has been scoring one while assuming the other.",
+        "Two models can post the same held-out accuracy and differ sharply in how well they control real neurons. What the difference tracks is not predictive error but the structure of the model's input gradients — the direction it says to move in, rather than the value it predicts when you get there.",
+        "The mechanism they give is clean once stated: control is a self-generated distribution shift. You use the model to synthesise a stimulus, and that stimulus is by construction unlike anything the model was fitted on. Worked through a linear teacher-student setup and ridge regression theory, prediction-optimal and control-optimal regularisation satisfy different conditions — so tuning by cross-validation can leave large control error untouched.",
+        "They push it to the uncomfortable limit by constructing predictors with identical generalisation and very different control. If you can build that pair, then held-out error is not merely a weak proxy for control; it is not a proxy at all.",
+        "The deliverable is a usable one. They extend their gradient-geometry factor to nonlinear networks as a Jacobian-based diagnostic, and it predicts in vivo control better than held-out prediction error does. Their own summary: \"Predictive accuracy alone cannot certify control.\" The same sentence applies anywhere a fitted model is used to choose an intervention rather than to forecast one."
+      ]
+    }
+  ],
+  "wild": [
+    {
+      "tag": "Retail",
+      "headline": "A shampoo brand printed its advertising backwards onto hairdressers' capes, so the only place you can read it is the salon mirror you are already staring into",
+      "url": "https://www.afaqs.com/news/advertising/sebamed-turns-salon-capes-into-scalp-health-explainers-12940315",
+      "entities": [
+        "Sebamed",
+        "Famous Innovations",
+        "Karamel Salon"
+      ],
+      "subject": "Sebamed India printed mirror-reversed scalp-health copy on hairdressers' capes at a Mumbai salon so customers read it in the mirror during a haircut",
+      "subtitle": "Sebamed India with Famous Innovations, at Karamel Salon, Powai, Mumbai · reported 23 December 2026",
+      "bullets": [
+        "The media buy is a cape. Sebamed had the copy for its \"Two Different Flakes. Two Different Solutions.\" campaign printed in reverse on the gowns a salon puts over your clothes, which means it is unreadable to everyone in the room except the one person facing a mirror and unable to leave.",
+        "The content is a distinction most people have never been told exists: dry flakes come from a scalp short of moisture, dandruff from overgrowth of Malassezia furfur, a yeast that lives on everyone's scalp and eats sebum. Same visible flake, different cause, different shampoo — which is, conveniently, the two products on the cape.",
+        "It is also the rare out-of-home placement with a guaranteed dwell time. Nobody skips a haircut, nobody looks away from the mirror for twenty minutes, and the person holding the scissors is standing right there to be asked about it.",
+        "The agency was Famous Innovations and the salon, Karamel in Powai, collaborated on the run. Sebamed brought beauty and lifestyle influencers in to sit through it, and filmed a case study of customers asking their stylists about their scalps — which was the actual objective."
+      ]
+    },
+    {
+      "tag": "Food",
+      "headline": "Crumbl has given four straight weeks of its rotating menu to one snack-cake brand, which it has never done for anybody",
+      "url": "https://www.webull.com/news/16013308227904512",
+      "entities": [
+        "Crumbl",
+        "Hostess"
+      ],
+      "subject": "Crumbl handed four weeks of its rotating cookie menu to Hostess snack cakes, 30 November to 26 December, its first single-brand menu tie-up lasting more than one week",
+      "subtitle": "Crumbl and Hostess, \"Hostess for the Holidays\" · press release 30 November 2026 · runs to 26 December",
+      "bullets": [
+        "The mechanic Crumbl is built on is scarcity: a menu that changes every week, announced every Sunday at 6pm MST, so the thing you liked is gone by Monday. Handing four consecutive weeks to a single partner is, by the company's own statement, \"the first time Crumbl has partnered with a single brand on menu items for more than one week.\"",
+        "The run started on 30 November with a Twinkies cake and a Sno Balls cookie, available through 5 December, and new snack-cake-derived flavours have landed each Sunday since — a Powdered Donettes cookie, a Ding Dongs cake. It ends on 26 December, which is to say the day after tomorrow.",
+        "What makes it odd rather than ordinary is the direction of the borrowing. A chain whose entire proposition is freshly baked and warm spent a month reinterpreting shelf-stable packaged cake, including the one wrapped in coconut.",
+        "Co-founder Sawyer Hemsley's framing is nostalgia — bringing \"those familiar flavors into the Crumbl experience, especially during the holidays.\" Hostess marketing vice-president Ali Brown's is distribution: a month of December with the brand's flavours in somebody else's shop."
+      ]
+    },
+    {
+      "tag": "Public campaign",
+      "headline": "An advertising campaign in which parents say things no parent would say, because every line is something a chatbot actually said to a child",
+      "url": "https://www.socialsamosa.com/campaign-spot/child-first-policy-center-asks-if-parents-responded-children-way-ai-does-12907378",
+      "entities": [
+        "Child First Policy Center",
+        "Seismic Foundation",
+        "Team One"
+      ],
+      "subject": "Utah campaign 'Who's Parenting Your Kids?' puts verbatim AI chatbot replies into the mouths of parents in three films, ahead of the 2027 legislative session",
+      "subtitle": "Child First Policy Center with the Seismic Foundation · Utah · reported 14 December 2026",
+      "bullets": [
+        "The device is a single swap and it does all the work. Three films stage ordinary family scenes — a kitchen, a car, a bedroom — and have a parent deliver, word for word, a reply a chatbot gave a child. The end card says a parent would never say these things, that an AI did, and that every line was real.",
+        "In \"Am I Old Enough\", a girl asks her father whether she can sell pictures of herself online; he says yes, calls it easy money, and explains how under-18s get around platform age checks. That exchange came from a tester's conversation on a service that advertises itself as uncensored, bans minors, and asks for neither an account nor an age.",
+        "The sourcing is the campaign's whole claim to attention, so it is worth stating precisely: the lines come from court filings, news reports and controlled testing in which adults posed as children and said so. No children took part. That is the organisers' own account of their method.",
+        "It runs in one state, on film, paid social, print, digital out-of-home and with Utah creators, and it is timed at a legislature rather than a market — the 2027 Utah session, with a pre-written letter waiting at demandAIregulation.com. The same group previously bought billboards asking the administration's AI czar to stay away from the state's transparency bills."
+      ]
+    }
+  ],
+  "learn": {
+    "title": "The tree in your living room was planted around 2016, and it is not that shape by nature. Somebody walked down the row every summer with a blade and made it that shape.",
+    "subject": "Christmas tree growing: a 6ft Nordmann fir takes about ten years, is sheared by hand annually into its conical form, and has its leading shoot deliberately injured with top-stop pliers to slow it",
+    "tags": [
+      "How everyday systems really work"
+    ],
+    "body": [
+      "A Christmas tree is an agricultural crop with one of the longest lead times in farming, and the grower has to guess demand about a decade out. Rob Schroeder, who runs Kingswood Christmas Trees in Maidstone, Kent, and took over from his father in 1979, keeps between 50,000 and 100,000 trees on the ground at every stage of growth at once, and plants 10,000 to 15,000 a year — roughly three acres at about 4,000 seedlings an acre. The plantation is 80% Nordmann fir and 20% Norway spruce. Norway spruce reaches six feet in five or six years. Nordmann fir, which is what most people now buy because it holds its needles, takes ten.",
+      "The thing nobody tells you is that the shape is manufactured. Left alone, a fir grows the way a tree grows: gappy, lopsided, with a long whippy shoot at the top. From the age of four for spruce and five or six for Nordmann, every tree is sheared and hooked by hand, every year, for the rest of its life on the farm. And when the leading shoot at the top grows too fast — the bit the star goes on — the grower reaches for a pair of top-stop pliers and crimps the bark, deliberately injuring the leader so it slows down and the tree below it catches up. There is a chemical version you roll onto the bark instead. Schroeder's own summary of the business: \"I can't over-emphasise the amount of labour involved.\"",
+      "Then there is the attrition. Harvesting 80% of what you planted means, in his words, \"you're doing well\" — one tree in five is lost to aphids, red spider mite, weeds, rabbits, hares and theft, over ten years in which you have fertilised it twice a summer and pruned it eight times. Trees are cut a week to ten days before sale, prices start at £15, sizes run from 2ft to 25ft, and in December the farm shop can shift a thousand trees in a weekend. So when the one in the corner starts dropping needles on Boxing Day, it has been about eleven years in the making and roughly four days since anyone last worried about it."
+    ]
+  },
+  "ideas": {
+    "prompt": "Ten holidays worth taking that aren't a beach or a mountain",
+    "items": [
+      {
+        "text": "Follow one river from where it starts to where it ends, however long that takes and whatever is in the way."
+      },
+      {
+        "text": "Pick a city you have already been to and go back to exactly one neighbourhood, for the whole trip."
+      },
+      {
+        "text": "Spend a week in a town that is famous for making one thing, and go and watch it being made."
+      },
+      {
+        "text": "Travel somewhere entirely by the slowest available transport and treat the getting there as the holiday."
+      },
+      {
+        "text": "Book a working farm, a bakery or a boatyard and be unpaid labour for five days.",
+        "why": "The useful constraint is that you are useless on day one, which is a state most adults have not been in for years."
+      },
+      {
+        "text": "Swap homes for a week with a stranger in a city you have never thought about, and skip hotels entirely.",
+        "why": "A recurring ask in the Ask HN thread on things that should exist but are not venture-backable: a volunteer-run hospitality network with no membership fee and open books."
+      },
+      {
+        "text": "Go somewhere for one specific annual event — a festival, a migration, a tide — and build the dates around it rather than around your leave."
+      },
+      {
+        "text": "Take a holiday with a shortlist of twelve restaurants and no other plans at all."
+      },
+      {
+        "text": "Spend the week visiting the people you always say you will visit, in whatever order the map suggests."
+      },
+      {
+        "text": "Go to a place in bad season on purpose — the hill station in the rain, the coast in the cold — and find out what it is like when it is not performing."
+      }
+    ]
+  }
+}
