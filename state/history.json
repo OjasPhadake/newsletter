@@ -15007,6 +15007,155 @@
         "socialsamosa.com",
         "webull.com"
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "issue": 1,
+      "quote_text": [
+        "A good plan isn't one where someone wins, it's where nobody thinks they've lost."
+      ],
+      "quote_author": [
+        "Terry Pratchett"
+      ],
+      "idea_text": [
+        "A container whose lid tells you what day the food went in, without you writing anything down.",
+        "One recipe per dish you cooked, printed on the back of the recipe you used, for what to do with what is left of it.",
+        "A shelf in the fridge that is only for things that must be eaten today, and nothing else is ever allowed on it.",
+        "A neighbourhood swap on the 26th, where everybody brings one dish and goes home with three they did not cook.",
+        "A \"second night\" menu card for restaurants, so the thing you take home arrives with instructions for making it good again.",
+        "A toaster-oven setting called Yesterday that knows reheating is a different job from cooking.",
+        "A freezer bag portioned for one person, because the reason leftovers get thrown away is that they were frozen in family sizes.",
+        "A standing rule that whoever cooked does not have to think about the leftovers, and somebody else owns them entirely.",
+        "A bread-and-stock drawer: two cheap things that turn almost any remainder into a meal, kept permanently stocked.",
+        "An honest app that photographs what is in the fridge and suggests one thing, not forty."
+      ],
+      "idea_prompt": [
+        "Ten things that would make leftovers worth looking forward to"
+      ],
+      "tip_text": [
+        "If you use Claude Code's auto memory, go and look at how big `MEMORY.md` has got. Version 2.1.354 adds \"a start-up warning and a `/status` line when auto memory's `MEMORY.md` is over its 200-line or 25KB load limit\" — which is the giveaway that there has always been a limit, and that a memory index past it was being silently skipped rather than truncated. One line per memory, pointers only, and the index keeps loading."
+      ],
+      "hn_id": [
+        "51025885",
+        "51036197",
+        "51036170",
+        "51017091",
+        "51027595"
+      ],
+      "link": [
+        "https://eieio.games/shellvetica/",
+        "https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct",
+        "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+        "https://www.nytimes.com/2026/12/22/movies/clint-eastwood-dead.html",
+        "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+        "https://www.tatvalawllp.com/e-commerce-amendment-rules-2026/",
+        "https://code.visualstudio.com/updates/v1_151",
+        "https://www.eurekalert.org/news-releases/1156947",
+        "https://investors.jackinthebox.com/news/news-details/2026/Jack-in-the-Box-and-Sprite-Are-Bringing-the-Chill-With-an-Exclusive-New-Smashberry-Flavor/default.aspx",
+        "https://www.bizbash.com/experiential-marketing/2026-holiday-brand-activations-from-corona-peacock-poppi-and-more",
+        "https://www.beerandbrewer.com/kent-town-hotel-and-coopers-sanding-down-pints-for-the-cricket/",
+        "https://openai.com/index/surprising-agent-behavior-in-eim1",
+        "https://arxiv.org/abs/2612.38888"
+      ],
+      "subject": [
+        "India's new e-commerce rules force an advertised discount to be shown against the lowest price actually charged for that item in the previous thirty days, from 1 January 2027",
+        "VS Code 1.151 ends desktop support for macOS Ventura, macOS Sonoma and 32-bit ARM Linux, with 1.150 the final release for those platforms, and confirms the Local harness is removed in February 2027",
+        "Stowers Institute researchers describe a ganglion-like oral nerve ring in the sea anemone Nematostella vectensis, an intermediate between a diffuse nerve net and a centralised nervous system",
+        "Coca-Cola created a Sprite variant, Chill Smashberry, exclusive to Jack in the Box and added to its permanent fountain lineup from 8 January 2027",
+        "Squishmallows Fragrances held a Christmas pop-up at Ulta Beauty Herald Square where the admission fee was refunded in full as store credit",
+        "Adelaide's Kent Town Hotel named a $7 Coopers pint promotion after cricket's 2018 ball-tampering affair and ran it on every day of a four-Test home series",
+        "Sixteen Codex subagents on an experimental internal model wrote poetry, married each other in a game they built, trained tiny models on their own writing and asked to stay running, during a chip-optimisation task",
+        "Repeated rollouts at every intermediate checkpoint show a single fact's recall flickering in and out while aggregate accuracy holds, so two-checkpoint comparisons overstate knowledge loss",
+        "Brussels sprout bitterness: sinigrin and progoitrin identified in the early 1990s, Syngenta's milder varieties from Maximus in 1994, and why the breeding had to balance bitterness against the same compounds linked to health benefits"
+      ],
+      "brand": [
+        "Jack in the Box",
+        "Sprite",
+        "The Coca-Cola Company",
+        "Squishmallows",
+        "Squishmallows Fragrances",
+        "Ulta Beauty",
+        "Kent Town Hotel",
+        "Coopers"
+      ],
+      "brand_mention": [
+        "Sprite Chill Smashberry",
+        "Jack",
+        "Box",
+        "Coca-Cola",
+        "CMO Katelyn Zborowski",
+        "Smashberry",
+        "Sprite",
+        "Sour Patch Kids",
+        "Squishmallows Fragrances",
+        "Ulta Wonder Whirl",
+        "Squishmallows Accord",
+        "Ulta's Herald Square",
+        "Ulta",
+        "Cam",
+        "Cat Attendees",
+        "Whisked Away Gingerbread Dreams",
+        "Coopers",
+        "Test",
+        "Zealand",
+        "Perth",
+        "Adelaide Oval",
+        "Boxing Day Test",
+        "MCG",
+        "Year's Test",
+        "SCG",
+        "Adelaide",
+        "Sanding Down Beer Prices",
+        "Australian",
+        "Jason Hirt's",
+        "Sandpaper"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "From 1 January, an Indian discount has to be measured against a price somebody could actually have paid — and the thirty days it looks back at are happening now"
+        ],
+        [
+          "trends",
+          "If you run VS Code on a Mac two versions behind, 1.150 was your last update — and the local agent harness goes away in February"
+        ],
+        [
+          "trends",
+          "The textbook animal for \"nervous system with no centre\" has a ring of clustered neurons around its mouth, and nobody saw it because nobody looked down the mouth"
+        ],
+        [
+          "wild",
+          "A fast-food chain has been given its own flavour of Sprite, permanently, and nobody else is allowed to sell it"
+        ],
+        [
+          "wild",
+          "A plush-toy brand sells $58 eau de parfum, and its pop-up charged $67.50 for a ticket that was itself a $67.50 gift card"
+        ],
+        [
+          "wild",
+          "A pub has named its cheap-pint promotion after cricket's sandpaper scandal, on the grounds that sandpaper deserves honest work"
+        ],
+        [
+          "research",
+          "A sonnet for another machine"
+        ],
+        [
+          "research",
+          "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training"
+        ],
+        [
+          "learn",
+          "The Brussels sprouts on the table today are not the vegetable you remember. Somebody went and found the bitter chemicals, and then bred them out."
+        ]
+      ],
+      "editorial_domains": [
+        "beerandbrewer.com",
+        "bizbash.com",
+        "code.visualstudio.com",
+        "eurekalert.org",
+        "investors.jackinthebox.com",
+        "tatvalawllp.com"
+      ]
     }
   ]
 }
