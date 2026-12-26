@@ -15156,6 +15156,155 @@
         "investors.jackinthebox.com",
         "tatvalawllp.com"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "issue": 1,
+      "quote_text": [
+        "Most of our assumptions have outlived their uselessness."
+      ],
+      "quote_author": [
+        "Marshall McLuhan"
+      ],
+      "idea_text": [
+        "A kettle you can see inside, so descaling stops being a thing you do on a calendar and starts being a thing you do when it looks bad.",
+        "A water bottle with a mouth wide enough for a human hand, sold on that fact rather than on the colour.",
+        "Oven racks that come out of the oven and go into the dishwasher, which is the only part of oven cleaning anybody actually dreads.",
+        "A hob where the knobs lift off. Every hob is easy to clean except for the eight square centimetres around each knob.",
+        "A washing machine whose rubber door seal is a replaceable part you can buy for a few hundred rupees, rather than the reason people replace machines.",
+        "A chopping board with no groove. The groove catches the juice and then the groove is the hardest bit to get clean.",
+        "Blender blades that unscrew without tools, so the gasket can be taken out and dried instead of slowly becoming a science experiment.",
+        "A keyboard where the keycaps come off in one piece as a mat, rinse, and go back on.",
+        "A standard reusable food container that is actually standard — same shape, same lid, every brand — so a commercial washer could handle them and a deposit-return scheme would have something to return.",
+        "A shower screen that is one flat pane with no track at the bottom, because the track is the entire problem and the pane never was."
+      ],
+      "idea_prompt": [
+        "Ten things that should be easier to clean"
+      ],
+      "tip_text": [
+        "Compaction does not preserve your instructions — it preserves a summary of the conversation, and the non-negotiables at the top are exactly what a summary drops. Anthropic's own power-user page lists the fix as a one-liner: use a `PostCompact` hook to re-inject critical instructions after context compression, so the rules survive the squeeze instead of quietly expiring mid-session.",
+        "Stop accepting \"done\" as evidence. The same page's sharpest prompt is \"Prove to me this works\" — have Claude diff the actual behaviour between `main` and the feature branch rather than describe the diff. A model that has to run both sides cannot summarise its way past a regression."
+      ],
+      "hn_id": [
+        "51039205",
+        "51046440",
+        "51033885",
+        "51041924",
+        "51052051"
+      ],
+      "link": [
+        "https://news.ycombinator.com/item?id=51039205",
+        "https://twitter.com/wufang40615703/status/2136311263143874671",
+        "https://www.fermionresearch.com/research/neutrino-2/",
+        "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+        "https://freenet.org/about/news/freenet-1-0/",
+        "https://taxguru.in/rbi/reserve-bank-india-payment-systems-miscellaneous-directions-2026.html",
+        "https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys",
+        "https://www.qmul.ac.uk/news/latest-news/2026/science-and-engineering/se/dune-sandworms-real-life-counterparts-are-amazing-genetic-vaults.html",
+        "https://www.aldipresscentre.co.uk/product-news/introducing-pib-mix-aldi-gives-away-free-pigs-in-blankets-in-first-of-its-kind-pick-mix-inspired-tourable-stand/",
+        "https://www.amny.com/lifestyle/holidays/soho-museum-of-questionable-gifts-stanley-1913-gifting/",
+        "https://mymodernmet.com/kunstpalast-gym-fit-with-art/",
+        "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+        "https://arxiv.org/abs/2612.40583"
+      ],
+      "subject": [
+        "RBI/DPSS/2026-27/485 folds ten older payment notifications into one instrument and stops the launch of any new proprietary QR code in India, while capping offline transactions at ₹500 and UPI Lite at ₹1,000",
+        "Supabase retires the legacy anon and service_role keys in early 2027; the publishable and secret replacements are deliberately not JWTs, which breaks any code that validates a credential by parsing it",
+        "First chromosome-scale genomes of two priapulid worms, Halicryptus spinulosus and Priapulus caudatus, show eight chromosomes matching one-to-one after 450 million years of separate evolution, and a whole-genome duplication that produced no diversification",
+        "Aldi UK toured a free sweet-shop-style pick-and-mix stand dispensing eight varieties of pigs in blankets through London, Birmingham and Manchester in early December 2026",
+        "Stanley 1913 ran a free SoHo gallery of badly-chosen presents, each captioned like a museum exhibit with a quote from the recipient, leading into a Stanley gift shop",
+        "Kunstpalast in Dusseldorf put 23 fitness stations and 70 pieces of gym equipment among 800 artworks for the exhibition GYM. Fit mit Kunst, marking the centenary of the 1926 GeSoLei health fair its building was built to house",
+        "Google Research's Model Specializer lets a domain expert fine-tune an LLM on their own data, with an Auditor that re-reads the sandbox execution records to verify every claimed metric and can veto a run",
+        "LeanRetarget turns human demonstrations into robot manipulation using kinematic and actuator-aware references instead of dynamics curricula, reaching 100% on 50 DexRetargetBench sequences at ten times the speed of reinforcement-learning baselines",
+        "The coffee ring effect: contact-line pinning and evaporation-driven capillary flow (Deegan et al., Nature 1997) and its suppression by ellipsoidal particles (Yunker, Durian and Yodh)"
+      ],
+      "brand": [
+        "Aldi UK",
+        "Taylor Herring",
+        "Stanley 1913",
+        "Starch Creative",
+        "Kunstpalast",
+        "Rubens"
+      ],
+      "brand_mention": [
+        "MIX",
+        "Specially Selected Double Wrapped",
+        "Ultimate Pork",
+        "Truffle Flavour",
+        "Spiced Cranberry",
+        "Hash Browns",
+        "Blankets",
+        "Cumberland Pork Chipolatas",
+        "Ultimate",
+        "Cheese",
+        "Britons",
+        "Christmas",
+        "Only 7",
+        "Christmas Day",
+        "ONS",
+        "YouGov",
+        "Chief Commercial Officer Julie Ashfield",
+        "Lafayette Street",
+        "Stanley",
+        "Wintergreen Peppermint Stripe",
+        "Popsicle Plaid",
+        "Salt Gingerbread",
+        "SoHo",
+        "York",
+        "Rubens's Venus",
+        "Adonis",
+        "GeSoLei",
+        "Dusseldorf",
+        "Weimar Republic",
+        "Ehrenhof",
+        "Kunstpalast"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "The Reserve Bank has closed the door on the proprietary QR code — one sentence inside a housekeeping circular that consolidates ten years of payment rules"
+        ],
+        [
+          "trends",
+          "Supabase is retiring the two keys everybody has hard-coded, and the replacements are deliberately not JWTs"
+        ],
+        [
+          "trends",
+          "Two marine worms spent 450 million years evolving apart and eight of their chromosomes still line up one to one"
+        ],
+        [
+          "wild",
+          "A supermarket built a pick-and-mix counter and filled it with pigs in blankets, eight varieties, free, and toured it round the country"
+        ],
+        [
+          "wild",
+          "A flask company built a museum of bad presents, gave each one a museum card, and put the wall quote from the person who received it next to it"
+        ],
+        [
+          "wild",
+          "A museum moved 70 pieces of gym equipment into its permanent collection, and put an abdominal station in front of the Rubens"
+        ],
+        [
+          "research",
+          "Beyond the bottleneck: Rapid AI prototyping with Model Specializer"
+        ],
+        [
+          "research",
+          "LeanRetarget: Are We Overcomplicating Physics-Based Dexterous Retargeting?"
+        ],
+        [
+          "learn",
+          "Spill coffee, let it dry, and you get a ring rather than a spot. The reason is that the edge of the drop gets stuck, and then the whole drop has to feed it."
+        ]
+      ],
+      "editorial_domains": [
+        "aldipresscentre.co.uk",
+        "amny.com",
+        "mymodernmet.com",
+        "qmul.ac.uk",
+        "supabase.com",
+        "taxguru.in"
+      ]
     }
   ]
 }
