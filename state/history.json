@@ -15305,6 +15305,159 @@
         "supabase.com",
         "taxguru.in"
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "issue": 1,
+      "quote_text": [
+        "The purpose of abstracting is not to be vague, but to create a new semantic level in which one can be absolutely precise."
+      ],
+      "quote_author": [
+        "Edsger W. Dijkstra"
+      ],
+      "idea_text": [
+        "Book one thing for the third week of January now, while you still have the goodwill to book things. The point is not the thing, it is having a date in the flattest week of the year.",
+        "Keep the lights up. The tree can go; the small warm lights in the corner of the room are doing a completely different job and nobody made a rule about those.",
+        "Declare one evening a week where you cook something that takes two hours. January has the one resource December did not: nothing else on.",
+        "Pick a thing in your city you have walked past for three years and go inside it. Once a week, for four weeks. It is a cheap month to be a tourist at home.",
+        "Ring one person a month who you only ever message. Start in January, when everyone else has gone quiet and a phone call is a genuine event.",
+        "Swap the resolution for an inventory: a list of everything you did last year that you had forgotten you did. It is always longer than you expect, and it ruins the premise of January.",
+        "Put a standing Saturday breakfast in the diary with whoever is nearest. Breakfast is the only meal nobody is too busy for and nobody overthinks.",
+        "Start something you will be visibly bad at in public — a class, a league, a choir. Being a beginner is the one experience that makes a month feel long in the good way.",
+        "Move the furniture. Not metaphorically. You spend January indoors looking at the same wall, and rearranging a room costs nothing and resets the whole feeling of it.",
+        "Plan the summer trip in January rather than June. Choosing it is most of the pleasure, and it is worth more to you now than it will be when the weather has already done the job."
+      ],
+      "idea_prompt": [
+        "Ten ways to make January feel less like January"
+      ],
+      "tip_text": [
+        "Go and prune your CLAUDE.md, and do not do it by eye. Run `/context` to see what the file is costing you in tokens, then `/doctor prompt-audit`, which checks your CLAUDE.md and skills against the model you are actually running and reports what that model no longer needs — it changes nothing until you say so. The things it usually finds: descriptions of your folder structure, \"think hard\", all-caps IMPORTANT, and fixes for a mistake a different model made months ago. Worth re-running every time you switch models, because that is the moment instructions go stale."
+      ],
+      "hn_id": [
+        "51061881",
+        "51054158",
+        "51048937",
+        "51049398",
+        "51062875"
+      ],
+      "link": [
+        "https://news.ycombinator.com/item?id=51061881",
+        "https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era",
+        "https://twitter.com/ky__zo/status/2136193907243286847",
+        "https://grugbrain.dev/",
+        "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+        "https://www.transiqueadvisors.com/insights-sebi-board-approves-sme-ipo-framework-2026/",
+        "https://developer.chrome.com/blog/cws-updates-dec-2026?hl=en",
+        "https://archaeology.org/news/2026/12/22/pebble-mosaic-floor-unearthed-in-northern-greece/",
+        "https://www.parismatch.be/lifestyle/tendances-et-loisirs/2026/12/11/le-louveteau-de-la-nouvelle-pub-dintermarche-va-avoir-droit-a-sa-propre-peluche-mais-tout-le-monde-ne-pourra-pas-lacheter-Q3OAHUW6EBGOTMLU4FLHHTDBDE/",
+        "https://soranews24.com/2026/12/15/shinkansen-sneakers-from-balun-and-ishowspeed-let-you-wear-a-japanese-bullet-train-on-your-feet/",
+        "https://peopleofprint.com/editorial/features/royal-mails-new-campaign-puts-its-510-year-old-typeface-centre-stage/",
+        "https://www.anthropic.com/research/tools-for-a-golden-library",
+        "https://arxiv.org/abs/2612.40340"
+      ],
+      "subject": [
+        "SEBI's board on 22 December 2026 approved a rebuilt SME IPO framework: minimum application cut from ₹2 lakh to ₹1 lakh in four ₹25,000 lots, minimum allottees raised from 200 to 500, mandatory market making and 100% underwriting discontinued, trading lot cut to one share, and platform eligibility set by post-issue market capitalisation",
+        "Chrome Web Store sunsets its v1 extension API in three stages, ending 30 June 2027",
+        "A 150 square metre pebble mosaic found at the Mieza gymnasium in Macedonia, where Aristotle taught Alexander",
+        "Intermarché is giving away random golden tickets at the till for the right to buy one of 150,000 wolf cub plush toys, rather than selling them",
+        "JR East and Balun made 300 SPD-01 HAYABUSA trainers in the livery of the E5 Series Shinkansen",
+        "Royal Mail's 'We Deliver' posters use nothing but Colin Banks's double-line alphabet and crimson red",
+        "Anthropic and mathematician David Jordan formalised essentially all of quantum topology in Lean — 421 pinnacle results, 24,957 definitions, about 77 million lines — using a four-tool pipeline of cataloger, author, referee and auditor, with a faithfulness score and a three-judge tribunal for disputed definitions",
+        "Stanford's spacecraft rendezvous trajectory designer distils its own failures into reusable rules, solving up to 87.5% more hard held-out requests",
+        "Steffen and Hotchkiss's 2011 experimental test of airplane boarding methods: back-to-front 6:11, four-row blocks 6:54, Wilma 4:13, Steffen 3:36, random 4:44 on a mock 757 fuselage at Air Hollywood"
+      ],
+      "brand": [
+        "Intermarché",
+        "JR East",
+        "Balun",
+        "Royal Mail"
+      ],
+      "brand_mention": [
+        "Intermarché's 2026 Christmas",
+        "Romance",
+        "WIZZ",
+        "Illogic",
+        "Thierry Cotillard",
+        "RTL",
+        "Distribution",
+        "Intermarché",
+        "Christmas",
+        "SPD-01 HAYABUSA",
+        "Tokiwa Green",
+        "Hiun White",
+        "Hayate Pink",
+        "E5 Series Hayabusa",
+        "Tohoku Shinkansen",
+        "JR",
+        "Lightweight EVA",
+        "Mita Sneakers",
+        "NewDays",
+        "Ueno Central Gate",
+        "NewDays Harajuku",
+        "IShowSpeed",
+        "Colin Banks",
+        "Royal Mail",
+        "Joy",
+        "Air",
+        "Pole",
+        "Presents Courtesy",
+        "Dasher",
+        "Prancer",
+        "Dave",
+        "Mike Richmond",
+        "Deliver",
+        "Nils Leonard",
+        "Uncommon",
+        "Our",
+        "Gav Thompson",
+        "Running"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "SEBI has halved the price of getting into an SME IPO and abolished compulsory market making, and the number that decides who can list where is no longer paid-up capital"
+        ],
+        [
+          "trends",
+          "Chrome Web Store API v1 is now on a three-stage countdown, and the middle stage is the one that breaks you: from 6 April your calls must say out loud that they know it is deprecated"
+        ],
+        [
+          "trends",
+          "The hall where Aristotle taught Alexander had a floor, and it turns out to be 150 square metres of coloured pebbles — the largest classical pebble mosaic anyone has found"
+        ],
+        [
+          "wild",
+          "A supermarket will not sell you the plush toy from its own festive advert. It made 150,000 and is handing out random golden tickets at the till instead, because selling them would take an hour"
+        ],
+        [
+          "wild",
+          "A national railway has made 300 pairs of trainers in the livery of one specific bullet train, with a twenty-three-year-old streamer, and sold them in a four-day window"
+        ],
+        [
+          "wild",
+          "A 510-year-old postal service has run its festive advertising with no parcels, no postboxes and no photographs in it — only a double-line alphabet drawn in the early 1970s, and red"
+        ],
+        [
+          "research",
+          "Tools for building a golden library for all of mathematics"
+        ],
+        [
+          "research",
+          "Recursive Self-Improvement of Agentic Systems for Spacecraft Rendezvous Trajectory Design"
+        ],
+        [
+          "learn",
+          "Boarding a plane back-to-front is slower than boarding it at random. Somebody built a fake fuselage in Hollywood, hired 72 people and timed all five methods."
+        ]
+      ],
+      "editorial_domains": [
+        "archaeology.org",
+        "developer.chrome.com",
+        "parismatch.be",
+        "peopleofprint.com",
+        "soranews24.com",
+        "transiqueadvisors.com"
+      ]
     }
   ]
 }
