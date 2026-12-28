@@ -15458,6 +15458,155 @@
         "soranews24.com",
         "transiqueadvisors.com"
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "issue": 1,
+      "quote_text": [
+        "There is no absurdity so palpable but that it may be firmly planted in the human head if you only begin to inculcate it before the age of five, by constantly repeating it with an air of great solemnity."
+      ],
+      "quote_author": [
+        "Arthur Schopenhauer"
+      ],
+      "idea_text": [
+        "Put the thing you most want to listen to behind the exercise. One podcast, one audiobook, allowed only while moving. The craving does the work that discipline was failing to do.",
+        "Pick a sport with a ball in it. Nobody needs motivation to chase a ball; they need four other people and a court booking.",
+        "Walk to somewhere that sells breakfast, rather than walking for the walk. The distance stops being the point and becomes the price.",
+        "Train for one specific embarrassing thing in six months — a 10K, a trek, a match against someone ten years younger. A deadline you told people about beats an intention you did not.",
+        "Make it the only hour nobody can reach you. Leave the phone in the locker and the hour turns from a cost into the best part of the day.",
+        "Exercise with one friend who is slightly worse than you at it and slightly better at showing up.",
+        "Keep a log of what you did, not what you weighed. Three months of entries is the single most motivating object you can own, and the scale is the least.",
+        "Pick the gym or pool you pass anyway, not the good one that requires a detour. Convenience outlasts enthusiasm by about eleven months.",
+        "Learn something with your body that has nothing to do with fitness — climbing, swimming properly, a martial art, a dance. Skill acquisition is enjoyable in a way that repetition never is.",
+        "Give yourself permission to do a bad version. Fifteen minutes counts, half the set counts, and the day you let it count is the day the streak stops breaking."
+      ],
+      "idea_prompt": [
+        "Ten ways to make exercise something you look forward to"
+      ],
+      "tip_text": [
+        "Stop re-explaining how to test your repo and write it down once as a skill. Boris Cherny's version is a `verify` skill in `.claude/skills/` that says how to check one area — the command to run, what a pass actually looks like — and nested `verify` skills in subdirectories get picked up on their own, so an agent working in `api/` finds the API one without being told. Flavio Copes, who argues with half the rest of Cherny's list, calls this the single most useful habit on it: the agent that can check its own work is the only one you can safely give a big task to."
+      ],
+      "hn_id": [
+        "51074546",
+        "51065904",
+        "51072633",
+        "51072023",
+        "51072336"
+      ],
+      "link": [
+        "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+        "https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/",
+        "https://eprint.iacr.org/2026/3595",
+        "https://www.nippon.com/en/articles/-/58275",
+        "https://asahilinux.org/2026/12/progress-report-7-4/",
+        "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13524",
+        "https://docs.slack.dev/changelog/2026/12/16/static-select-search-input",
+        "https://www.electronicsforu.com/news/superconductivity-near-270-k-reported-in-lanthanum-scandium-hydrides",
+        "https://www.medianews4u.com/chupa-chups-collaborates-with-sneaker-artist-shoesyourdaddy-to-launch-limited-edition-sneaker-at-isf-2026/",
+        "https://creative.salon/articles/work/the-dearest-collection-barnardo-s-leo-uk",
+        "https://www.webdisclosure.com/press-release/spiceology-and-garage-beer-take-seasoning-out-of-the-kitchen-and-into-your-back-pocket-with-a-new-dip-IHlWW5z4yWq",
+        "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+        "https://arxiv.org/abs/2612.40275"
+      ],
+      "subject": [
+        "RBI Kisan Credit Card Directions 2026 make the KCC a six-year composite facility for loans sanctioned from 1 January 2027",
+        "Slack static_select menus stop rendering a search input from 13 January 2027 unless the app sets show_search_input",
+        "LaSc2H24 superconducts above 270 K inside a diamond anvil cell",
+        "Chupa Chups had a sneaker artist hand-paint a life-size shoe at the Indian Sneaker Festival in Gurugram",
+        "A charity built a Soho gift shop where each toy carried a second tag naming what a parent gave up",
+        "Spiceology and Garage Beer sold a chile lime seasoning packaged as a tobacco dip tin",
+        "A Claude-designed axion detector costs about half the leading published design",
+        "The sharpest Hessian direction rotates by up to 79.2 degrees per step during large-learning-rate LLM pretraining",
+        "Ariely's Economist subscription decoy experiment: 16/84 with the print-only option present, 68/32 with it removed"
+      ],
+      "brand": [
+        "Chupa Chups",
+        "Perfetti Van Melle",
+        "ShoesYourDaddy",
+        "Sugandha Tyagi",
+        "Barnardo's",
+        "Leo UK",
+        "Spiceology",
+        "Garage Beer"
+      ],
+      "brand_mention": [
+        "Chupa Chups",
+        "Perfetti Van Melle",
+        "Sneaker Festival",
+        "Sugandha Tyagi",
+        "ShoesYourDaddy",
+        "Lionel Messi",
+        "Dearest Collection",
+        "Christmas",
+        "Telegraph",
+        "Times",
+        "Channel 4",
+        "Sky VOD",
+        "Meta None",
+        "Soho",
+        "Barnardo's",
+        "Lynn Perry",
+        "Parents",
+        "Leo UK's Andy Long",
+        "Everyday Dip Carry",
+        "Spiceology.com",
+        "Garage Beer",
+        "ABV",
+        "Jason",
+        "Travis Kelce",
+        "Classic",
+        "Lime The Lime",
+        "Andy Sauer",
+        "Darby McLean",
+        "Spiceology's",
+        "White Elephant"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "From Thursday, a Kisan Credit Card is a six-year facility rather than an annual renewal, and the RBI has standardised what 'crop season' means so the repayment date stops being a local argument"
+        ],
+        [
+          "trends",
+          "On 13 January every Slack dropdown your app draws loses its search box, unless you add one field before then"
+        ],
+        [
+          "trends",
+          "Superconductivity above the freezing point of water, confirmed three times on the same day, at pressures of about two million atmospheres"
+        ],
+        [
+          "wild",
+          "A lollipop brand turned up at a sneaker festival with a life-size shoe and had an artist hand-paint it in front of 30,000 people over two days"
+        ],
+        [
+          "wild",
+          "Every toy in this children's gift shop carries a second price tag saying what a parent went without to buy it, and none of them are for sale"
+        ],
+        [
+          "wild",
+          "A spice company and a beer brand put chile lime seasoning in a tobacco dip can, so you can rim your beer with it in a car park"
+        ],
+        [
+          "research",
+          "Will Claude discover dark matter?"
+        ],
+        [
+          "research",
+          "The Limits of Quadratic Intuition: Hessian Rotation in Large-Step LLM Optimization"
+        ],
+        [
+          "learn",
+          "The Economist once sold a subscription nobody bought, and that was the point. Removing it cut sales of the expensive option from 84% to 32%."
+        ]
+      ],
+      "editorial_domains": [
+        "creative.salon",
+        "docs.slack.dev",
+        "electronicsforu.com",
+        "medianews4u.com",
+        "rbi.org.in",
+        "webdisclosure.com"
+      ]
     }
   ]
 }
