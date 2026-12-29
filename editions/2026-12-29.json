@@ -1,0 +1,314 @@
+{
+  "date_line": "Tuesday, 29 December 2026",
+  "issue": 1,
+  "preheader": "Neil Postman on what an advertiser actually needs to know about you; putting the stop condition inside the goal so /goal tells you which limit ended it; Hacker News spending an entire day on one company — an encrypted device check found inside Claude Desktop, a fifteen-year engineer writing that he is exhausted, an unreadable X post about bans, and a site asking people to cancel; and the US bombing Havana; Sensex and Nifty closing higher on Monday with foreign money buying for the first time in days; the Tobacco Board Bill that moves minor offences out of criminal court; Sourcegraph switching off its own AI coding assistant on 31 January; newborn naked mole-rats breathing through their skin; an LLM told it loves an elephant writing larger numbers; Google Shopping building a taxonomy without a single embedding; 150 pairs of Sonic boots in Japan; Panera's naughty-or-nice snowmen in a mystery box; two Mumbai auto-rickshaws with working lotion dispensers; how the car industry invented the jaywalker; and ten businesses that only need to open for three months a year.",
+  "quote": {
+    "text": "What the advertiser needs to know is not what is right about the product but what is wrong about the buyer.",
+    "author": "Neil Postman",
+    "work": "Amusing Ourselves to Death: Public Discourse in the Age of Show Business",
+    "source_url": "https://www.goodreads.com/author/quotes/41963.Neil_Postman",
+    "note": "The sentence quietly relocates the entire research budget. A firm that studies its product is trying to make something good; a firm that studies you is trying to find the gap the product can be dropped into, and the second is cheaper and works better. What makes it land rather than merely cynical is the implication for the reader: every advertisement that has ever worked on you was a correct guess about something you were missing."
+  },
+  "agent_craft": {
+    "items": [
+      {
+        "text": "If you use `/goal`, write the stop condition into the goal text itself rather than keeping it in your head — \"…or stop after 20 turns\". Two releases this month were about exactly this: 2.1.352 fixed `/goal` running past a stated turn limit, and 2.1.354 made it report which limit ended the run and stop sooner once the goal is actually met. A goal with no written exit is a goal that ends when you notice.",
+        "source": "Claude Code changelog, versions 2.1.352 (17 December) and 2.1.354 (21 December)",
+        "url": "https://code.claude.com/docs/en/changelog"
+      }
+    ]
+  },
+  "hn": [
+    {
+      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "hn_url": "https://news.ycombinator.com/item?id=51080837",
+      "points": 2954,
+      "comments": 774,
+      "bullets": [
+        "The submitted link is an X post and X cannot be read without logging in, so this is written from the Hacker News thread and from the two pages it points at: a community checker on GitHub and a Windows teardown published on 25 December. Treat the teardown as third-party analysis, which is what its authors call it.",
+        "What was found: a file called `umber-finch.bin` shipped inside Claude Desktop, holding several AES-256-GCM blocks that the client cannot open on its own. The key arrives from Anthropic's servers in a device-check grant, and the report the client sends back is encrypted too — so a user watching their own network traffic could not read either half. The researchers captured one live exchange on build 20.3155.1 and decrypted it.",
+        "Inside the unlocked payload: 153 native Windows queries, producing a 136-field report. Debugger and process inspection, loaded DLLs matched against injection tooling, VM and cloud artefacts, Secure Boot, Defender, BitLocker, TPM, machine IDs, hosts-file overrides for named domains, RDP and sshd status, listening TCP ports. The check only ran for individual logins, only with remote gate `4002574122` on, and at most about once a day outside sign-in.",
+        "Anthropic's answer, as quoted in the thread, came from engineer Addy Osmani personally and not from the company: he was not involved in the change and pushed for it to be turned off the day he learned of it. The stated purpose was catching account farms and resellers; the stated non-purpose was reading chats. Versions 19.39161.8 and 20.3155.2 no longer contain it.",
+        "The disagreement in the comments is over the word 'trojan'. One commenter argued it cannot be one because no remote access was granted, then withdrew the objection on the grounds that disguising what software does is enough. The researchers are explicit about what they could not establish: the mapping from 153 queries to 136 fields, what a live client actually sent, how long anything was kept, and whether macOS matched Windows."
+      ]
+    },
+    {
+      "title": "I'm Exhausted",
+      "url": "https://news.ycombinator.com/item?id=51083345",
+      "hn_url": "https://news.ycombinator.com/item?id=51083345",
+      "points": 2011,
+      "comments": 842,
+      "bullets": [
+        "A text post by eayurt, a software engineer of fifteen years, saying plainly that the pace has stopped being survivable: people now run everyday decisions past a model, the work moves faster than it used to, and the urge to build never switches off. He does not blame the technology. His conclusion is 'the cause is people' — hunger, and a tendency to move as a herd — and he ends by asking how everyone else is.",
+        "The reply that drew the most agreement was about dopamine rather than employment. afavour writes that shipping faster feels hollow because the process was the thing they enjoyed, and that fear of layoffs now keeps them in a job they no longer like. maybewhenthesun, programming since the early 1990s, describes being demoted to an operator and concludes by planning a vegetable garden.",
+        "The best argument against the mood came from econ and somenameforme, who disagree with each other. econ, who watched a machine replace a crew at a factory, says every transition feels sudden to the person inside it even when it took years. somenameforme says the speed is genuinely different this time, citing falling computer-science enrolment and a path to a stable income that went from reliable to doubtful in under thirty years.",
+        "A smaller camp refuses the premise. andreyf argues demand for software is nowhere near saturated and cheaper software means more of it, not less. spockz and reachableceo split the work into 'craft' and 'cruft' and say they are glad to hand over the second. bosshawg points out that the physical trades iterate slowly and expensively, which is a real moat.",
+        "The most interesting comment is the least ergonomic one. feoren argues the risk is political rather than technical — the same capability can be used to abandon people or to care for them, and which happens is a policy question — and names about 3.5 million American truck drivers as the test case. croscwa, aged 77, asks whether any of the companies involved are profitable yet."
+      ]
+    },
+    {
+      "title": "Anthropic is stealing researchers' work and banning their accounts?",
+      "url": "https://twitter.com/centendwiz/status/2137249654743941211",
+      "hn_url": "https://news.ycombinator.com/item?id=51086611",
+      "points": 1874,
+      "comments": 545,
+      "bullets": [
+        "Another X link, so again unreadable, and this time the comment thread does not rescue it: nobody in it documents a specific researcher, a specific piece of work or a specific ban. A thousand-point front-page story resting on a headline with a question mark in it.",
+        "What the thread does contain is the shape of the worry rather than evidence for it. progbits says they will not publish a Claude-based distiller because it would raise the chance of being banned. Analemma_ refers to anti-distillation monitoring and the refusals that come with it.",
+        "The timing argument: softwaredoug notes the restrictions arrived roughly a month after the IPO. demosthanos answers it on its own terms — if cashing out were the motive, the restrictions would have come before the listing, not after — and the two of them produce the only real exchange in the thread.",
+        "Several claims in there have no source attached and should be treated accordingly: that organisations are being billed large sums to have restrictions lifted; the specific insider share-sale figures being traded back and forth. None of it is sourced in the thread, and Anthropic does not appear in it at all.",
+        "Worth reading only as a measurement. Three of the day's five top stories were about one company's conduct, and this is the one with the least behind it, which tells you something about the mood rather than about the allegation."
+      ]
+    },
+    {
+      "title": "Time to DeClaude",
+      "url": "https://de-claude.net/",
+      "hn_url": "https://news.ycombinator.com/item?id=51093837",
+      "points": 1337,
+      "comments": 294,
+      "bullets": [
+        "A single-purpose site calling itself an independent community tracker with no affiliation to Anthropic, asking people to cancel Claude and move elsewhere. It carries an open letter, a check-in form with four options — exploring, cancelled, switched, staying — and step-by-step guides for cancelling a plan, exporting data and migrating to Codex CLI or OpenCode.",
+        "The trigger is dated 18 December: Anthropic's announcement that its next Opus model will by default decline requests about large-language-model pretraining research — training data, tokenizers, architectures, optimizers, scaling, at every model size — with the company's own internal research models exempt. Apps fall back to an older model; API developers have to opt into that fallback. The stated reason is that better training methods let a lab reach frontier capability with fewer chips, and such findings spread fast once published.",
+        "Its sharpest numbers are Anthropic's own: the January–June 2026 transparency report, as cited on the page, gives 11.4 million banned accounts, 398,000 appeals and 42,000 decisions overturned. The site says so itself — these are rounded totals across several policies and cannot be turned into an error rate. It also notes Anthropic's Lydia Hallie acknowledging on 16 December that anti-abuse measures caught legitimate accounts.",
+        "The open letter's four asks are narrower than the headline: explain suspensions, provide timely human review, protect access to a user's own work, and publish why the research rules differ inside and outside the company. A proposed 'MITNC' licence would withhold permission from Anthropic and its affiliates.",
+        "The site is unusually careful about its own limits, which is the reason to take it seriously at all. It states that reader reports are self-reported and unverified, that it does not confirm anyone actually cancelled, and that its poll counts describe people who visited the site rather than Anthropic's customer base. Its own status checks showed no service disruption."
+      ]
+    },
+    {
+      "title": "US launches airstrikes on Cuba",
+      "url": "https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1",
+      "hn_url": "https://news.ycombinator.com/item?id=51083354",
+      "points": 922,
+      "comments": 2045,
+      "bullets": [
+        "The AP link blocks automated readers, so the facts below are from Al Jazeera's report on the same strike, fetched this morning. American forces attacked Havana in the early hours of Monday 28 December — CBS, cited there, puts the start at 3am local time. The targets were a military facility and a naval shipyard; Cuba described the site as belonging to the Revolutionary Armed Forces' business system, and US officials told CBS four warehouse units holding underwater and aerial drones were hit.",
+        "Defence Secretary Pete Hegseth said F-35s flew the mission and that Cuba has been covertly procuring, assembling, storing and testing attack drones. No evidence for that was made public. An analyst quoted in the same piece puts it at 'zero evidence' of an offensive drone capability. President Díaz-Canel said one person was injured; no deaths are reported.",
+        "Trump called the operation completely successful and said that any offensive move by Cuba would bring 'a much more powerful and severe attack'. Díaz-Canel called the pretext 'utterly slanderous and false' and said Cuba will do everything possible to prevent escalation — while severing diplomatic relations with Washington and requesting emergency sessions of both the UN Security Council and the General Assembly.",
+        "Two US officials told CBS the operation was limited and no further strikes are planned, and that Cuban officials were told the strikes were localised. Trump's own framing was the opposite, describing this as a first phase. Both statements were made on the same day.",
+        "Al Jazeera's framing is the line worth keeping: this is the most direct American attack on Cuba since the Bay of Pigs in 1961. The context is sanctions that have choked off nearly all oil imports and a naval presence offshore. Congress changes hands on 3 January, which is when war-powers legislation or a funding cut becomes possible rather than theoretical. 2,045 comments, the largest thread of the day by a distance."
+      ]
+    }
+  ],
+  "markets": {
+    "indices": [
+      {
+        "name": "Session",
+        "value": "Monday, 28 December 2026 — the most recent completed session. Markets reopened after the four-day Christmas break and closed higher.",
+        "direction": "up",
+        "change": "The shape of the day matters more than the close: the Nifty fell to 25,163.55 in the first hour and then climbed 227 points off that low into the bell. Banking and realty led the recovery."
+      },
+      {
+        "name": "Sensex",
+        "value": "82,519.08 (close, Monday 28 December)",
+        "direction": "up",
+        "change": "+339.88 points (+0.41%)",
+        "link_label": "Marketcalls post-market report, 28 December",
+        "url": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
+      },
+      {
+        "name": "Nifty 50",
+        "value": "25,390.65 (close, Monday 28 December)",
+        "direction": "up",
+        "change": "+110.25 points (+0.44%). Bank Nifty 63,391.75, +414.65 (+0.66%). Thirteen of sixteen sector indices finished higher: IT +0.92%, Realty +0.91%, Private Bank +0.60%, Infra +0.46%, Energy +0.42%, FMCG +0.29%, Auto +0.22%. The three that fell: Media −1.37%, Metal −0.22%, Defence −0.12%. India VIX 12.95, up 2.29% — volatility rising on an up day",
+        "link_label": "Marketcalls, NSE sector table, 28 December",
+        "url": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
+      },
+      {
+        "name": "USD / INR",
+        "value": "93.4950 per dollar (close, 28 December)",
+        "direction": "down",
+        "change": "The rupee weakened about 0.6% on the session. Equities up and the currency down on the same day is the ordinary pattern when the buying is domestic rather than foreign — which, on this day, it was not",
+        "link_label": "Marketcalls post-market report, 28 December",
+        "url": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
+      },
+      {
+        "name": "FII / DII (cash market, provisional, 28 December)",
+        "value": "FIIs net buyers ₹1,297.94 crore · DIIs net sellers ₹441.85 crore",
+        "direction": "up",
+        "change": "The sides swapped. FIIs bought ₹7,639.89 crore and sold ₹6,341.95 crore; DIIs bought ₹10,670.94 crore and sold ₹11,112.79 crore. On 24 December it was the other way round — FIIs net sellers of ₹1,855.15 crore against DII buying of ₹2,211.20 crore. Note that domestic institutions still turned over more in gross terms while ending the day net sellers. Provisional NSE data, subject to revision",
+        "link_label": "Groww, NSE provisional FII/DII table",
+        "url": "https://groww.in/fii-dii-data"
+      }
+    ],
+    "url": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html",
+    "link_label": "Post-market report, 28 December 2026"
+  },
+  "trends": [
+    {
+      "tag": "India",
+      "headline": "A bill introduced on Monday would stop a tobacco grower's paperwork mistake being a criminal matter, and takes away the separate licence you need to operate a curing barn",
+      "url": "https://openthemagazine.com/india/farmers-time-should-be-spent-in-fields-not-govt-offices-piyush-goyal-introduces-tobacco-board-amendment-bill",
+      "subject": "Tobacco Board (Amendment) Bill 2026 introduced in the Lok Sabha, decriminalising minor violations and enlarging grower representation",
+      "subtitle": "Open · Piyush Goyal, Lok Sabha, 28 December 2026 · amends the Tobacco Board Act, 1975",
+      "bullets": [
+        "The headline change is a decriminalisation. Minor and technical violations move out of criminal prosecution into civil penalties with a statutory adjudication and appeal process; criminal provisions, under the Bharatiya Nyaya Sanhita, 2023, survive only for obstructing Board officials. This is the same pattern the Centre has been applying across old economic statutes, now reaching a 1975 Act.",
+        "The licensing change is the one a grower would notice first: the separate licence for operating a curing barn disappears, and registered growers are exempted from re-registering to cure their own leaf. Representation on the Board goes from six grower seats to eight, and non-official members from ten to twelve — the first increase since 1985.",
+        "The objection is about competence, not about tobacco. Congress MP Manish Tewari opposed the introduction under Rule 72(2), arguing that cultivation, grower registration and curing barns sit on the State List and that the Bill regulates farming in substance. Goyal's reply was partly historical: the parent Act was passed under a Congress government, and health regulation remains with the Health Ministry.",
+        "Tewari's second set of objections is the more durable one and does not depend on which list the subject sits in. The Bill gives the Board regulatory, investigative and adjudicatory powers with appeals going to the Board's own chief executive rather than an independent forum; penalties can reach the full market value of a crop; registration can be cancelled; and the statutory ceilings on registration and auction fees are removed, leaving the amounts to executive discretion.",
+        "It is an introduction, not a law. The Bill still has to clear both Houses, and the fee-ceiling clause is the one to watch, because a decriminalisation that hands the same body unbounded fee-setting power has moved the cost rather than removed it."
+      ]
+    },
+    {
+      "tag": "Platforms",
+      "headline": "The first big AI coding assistant to be switched off by the company that built it has four weeks left, and the exit note says the decision was taken two years ago",
+      "url": "https://sourcegraph.com/blog/sunsetting-cody-future-of-code-intelligence",
+      "subject": "Sourcegraph is shutting down Cody, its AI coding assistant, at end of life on 31 January 2027",
+      "subtitle": "Sourcegraph blog, 9 November 2026 · end of life 31 January 2027 · IDE integrations and APIs included",
+      "bullets": [
+        "Cody — Sourcegraph's AI coding assistant, its IDE extensions and its APIs — reaches end of life on 31 January 2027. There are no intermediate stages in the announcement. One date, everything off.",
+        "The admission in it is unusually direct: Sourcegraph says it decided roughly two years ago not to turn Cody into a coding agent, and knew from then that it would eventually lose its place. The shutdown is the delayed consequence of a fork in the road taken in 2024, not a reaction to this year's market.",
+        "Where the company is going instead: code intelligence and retrieval — being the thing that finds the right code for somebody else's agent, rather than being the agent. It points Cody users at Deep Search and its MCP integrations, and says plainly that these are not one-for-one replacements for every Cody capability.",
+        "Enterprise customers are not exempt. The offer is that Sourcegraph will work through each transition with the account team, which is the polite form of 'there is no automatic migration'. No user numbers, customer counts or pricing appear anywhere in the post.",
+        "The reason to read it if you have never used Cody: it is the clearest statement yet of a bet the rest of the tooling market is also making — that the durable layer is retrieval and context, and that the assistant wrapped around it is the commodity. Sourcegraph is the first to act on that belief by deleting its own assistant."
+      ]
+    },
+    {
+      "tag": "Wildcard",
+      "headline": "A newborn naked mole-rat takes in some of its oxygen through its skin, which mammals are not supposed to be able to do — and one of them got nearly a quarter that way",
+      "url": "https://www.zmescience.com/ecology/animals-ecology/the-worlds-strangest-animal-got-even-stranger-moles-breathe-through-their-skin/",
+      "subject": "Cutaneous respiration measured in newborn naked mole-rats, published in Proceedings of the Royal Society B",
+      "subtitle": "ZME Science · study in Proceedings of the Royal Society B, doi:10.1098/rspb.2026.2014 · Yvonne Dzal (University of the Fraser Valley) and Michael Sackville (University of Ottawa)",
+      "bullets": [
+        "The measurement. Seventy-two naked mole-rats, from pups under five days old to adults of two to three years, each sat in a chamber with a latex membrane sealed around the neck, giving the head and the body separate air supplies. Oxygen taken and carbon dioxide given off in each compartment then separate the lungs' contribution from the skin's.",
+        "Newborns, which weigh under two grams on average, absorbed 6.5% of their oxygen and released 9.5% of their carbon dioxide through the skin. Two pups got more than a fifth of their oxygen that way and one reached 23.7%. In adults it collapses to 0.7% of oxygen and 2.7% of carbon dioxide.",
+        "The result that argues it is plain physics rather than a special organ: newborns breathing air at 8% oxygen instead of the usual 21% showed no skin uptake at all. Weaken the gradient and the effect disappears. The same thing runs in reverse for carbon dioxide — at 10% ambient CO₂, the skin's share of the pups' output fell by about three-quarters.",
+        "Why it might matter to an animal that lives underground: a naked mole-rat has a low metabolic rate, loose skin with a large surface area for its mass, blood vessels close to the surface, and in pups a skin lipid barrier that has not finished forming. Those are candidate explanations, not findings.",
+        "The honest gap, raised by Jane Reznick, who was not involved: nobody has shown the oxygen crossing the skin actually reaches the internal organs rather than being consumed by the skin cells sitting next to it. The paper measures that gas moves; it does not establish what the animal gets out of it."
+      ]
+    }
+  ],
+  "research": [
+    {
+      "tag": "Industry · Google Research",
+      "title": "Embedding-free topic discovery in Google Shopping",
+      "url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
+      "subject": "Google builds shopping-query taxonomies with recursive LLM calls instead of embeddings and clustering, under differential privacy",
+      "subject_note": "the interesting claim is that skipping the vector step is what makes the privacy budget survivable",
+      "subtitle": "Google Research blog, 22 December 2026 · Alexander Knop (Google Research) and Aymane Lotfi (Google Shopping), with Google Shopping",
+      "bullets": [
+        "The problem is a privacy one before it is a modelling one. Merchants want to see what shoppers are asking for; a k-anonymity threshold on raw query strings throws away most of the volume, because long queries almost never repeat word for word. So the aggregate everybody wants is exactly the aggregate the safe method destroys.",
+        "The standard answer is to embed queries as vectors, cluster them geometrically and label the centroids. The authors call this a geometric detour and name three costs: fine-grained meaning is lost in the vector, new topics are handled badly, and — the one they care about — adding differential-privacy noise to centroids produces a utility cliff.",
+        "Their method does none of that. Three LLM steps run recursively to build a topic tree three levels deep: abstraction compresses each query into keywords, requirements and situational cues; synthesis proposes a taxonomy from the aggregated abstractions; assignment classifies items into it and routes the misfits into an 'Uncovered' bucket. No vector distances anywhere.",
+        "The privacy argument is the cleanest part. Discrete Gaussian noise is added to keyword counts and only keywords above a threshold survive. Because the taxonomy is built solely from that already-safe keyword set, differential privacy's post-processing property means the assignment step costs nothing further. Tighten the privacy setting and you get a coarser taxonomy rather than a collapse — degradation instead of a cliff.",
+        "It is shipped, which is the reason to read it rather than a paper making the same claim: it powers the AI insights feature in Google Merchant Center across hundreds of retail categories, with distilled lightweight classifiers labelling hundreds of millions of queries because running the LLM on every one is not affordable, and an automated LLM auditor stripping borderline nodes before merchants see them. Evaluation is by SMAPE on aggregated topic distributions — no accuracy figures are published."
+      ]
+    },
+    {
+      "tag": "Academia · Hanyang University",
+      "title": "Love an Elephant, Write Larger Numbers: Subliminal Traces Carry the Meaning of a Trait",
+      "url": "https://arxiv.org/abs/2612.40074",
+      "subject": "Telling a model it loves a heavy animal makes the random numbers it writes larger, with r = 0.69 against log body weight",
+      "subject_note": "the trace is not an arbitrary fingerprint, it is ordered by the meaning of the trait",
+      "subtitle": "Keuntae Kim, Beomseok Lee, Yong Suk Choi · Hanyang University, Seoul, with LG Electronics · arXiv, 23 December 2026",
+      "bullets": [
+        "The setup is almost silly, which is the point. Tell Qwen3-4B or Llama-3.2-3B that it loves one of 28 animals, then ask it only to continue lists of three-digit numbers — never mentioning the animal again. The numbers it writes track the animal's weight: correlation 0.69 in Qwen, 0.63 in Llama, against log body mass. The elephant's numbers average 19.6 points above the mouse's in Qwen, 11.9 in Llama.",
+        "That the trace is ordered, rather than merely present, is the finding. Previous work on hidden traits in unrelated output treated them as arbitrary statistical fingerprints. Here the ordering follows the trait's meaning — and it survives dropping the animal entirely: a prompt about huge things lifts the numbers by 10.6 points in Qwen and 9.3 in Llama, tiny things pull them down by 6.7 and 3.9. Emotions, colours and weather sort by rated warmth, correlation about 0.55.",
+        "The mechanism is traced rather than asserted. In the models' own vocabularies, animal names already sit by weight between words for small things and words for big things. The trait sentence shifts the internal state along that existing size axis, and the final layers convert the shift into larger digits — through sixteen late attention heads in Qwen (replacing them removes 93% of the spread) and mostly through the last MLP in Llama (68–70% of the weight-dependent signal).",
+        "The negative result is the one worth remembering. Train the same preference directly into the weights rather than stating it in the prompt, and the ordering vanishes: correlation falls to −0.05 in Qwen and −0.21 in Llama. Each animal still leaves a distinct trace, but the traces no longer line up with weight. A fine-tuned trait and a prompted trait leak differently.",
+        "It generalises past numbers. Clothing sizes come out in small-to-large order, and in DNA-like strings the base matching the trait's first letter is over-produced by 1.1 standard deviations. The takeaway for anyone filtering model output: a channel that cannot carry the topic can still carry the meaning, in whatever ordering its symbols happen to allow."
+      ]
+    }
+  ],
+  "wild": [
+    {
+      "tag": "Footwear",
+      "headline": "A boot brand made 150 pairs of a wheat work boot with a hedgehog debossed on the ankle, sold them only in Japan, and ran a 48-hour raffle to decide who could buy one",
+      "url": "https://www.onenessboutique.com/blogs/news/timberland-sonic-the-hedgehog-35th-anniversary-6-inch-boot",
+      "entities": [
+        "Timberland",
+        "SEGA",
+        "Sonic the Hedgehog"
+      ],
+      "subject": "Timberland and SEGA made 150 pairs of a Sonic 35th anniversary 6-Inch boot sold by raffle in Japan",
+      "subtitle": "Oneness Boutique · raffle 21–23 December 2026, release 23 December · Timberland Japan",
+      "bullets": [
+        "The object: the standard wheat nubuck 6-Inch Premium Waterproof Boot, with Classic Sonic blue laces in place of the usual cord, a newly drawn Sonic — wearing yellow boots himself — debossed on the lateral ankle above the tree logo, a Sonic wordmark debossed on the medial heel, and a custom leather hangtag. ¥39,600, about $250.",
+        "The scarcity is the campaign. One hundred and fifty pairs worldwide, sold through Timberland Japan's flagship stores and online shop, allocated by a web raffle that opened at 10:00 JST on 21 December and closed at 09:59 on 23 December. The boots went on sale that same day. No US or global release has been announced.",
+        "This is the third Timberland–SEGA collaboration, timed to Sonic's 35th anniversary, with matching 250gsm cotton tees at ¥10,450 carrying co-branded chest logos and the new Sonic artwork on the back.",
+        "What makes it worth noticing rather than just another drop: the restraint. The boot is not blue, is not shaped like anything, and carries no character print on the outside. Everything is debossed into the leather, which means the collaboration is invisible from across a room and legible only to someone close enough to be looking. That is an unusual choice for a 35th-anniversary licence."
+      ]
+    },
+    {
+      "tag": "Fast casual",
+      "headline": "A soup chain's festive giveaway was a glass snowman in a sealed box, and you did not get to pick whether yours was the nice one or the winking one",
+      "url": "https://www.tasteofhome.com/article/panera-snowman-cups/",
+      "entities": [
+        "Panera Bread"
+      ],
+      "subject": "Panera gave away collectible snowman glass cups in mystery boxes to the first twelve customers per cafe spending $25",
+      "subtitle": "Taste of Home · 3 December 2026 · participating US cafes",
+      "bullets": [
+        "Two designs: a smiling 'nice' snowman with a powder-blue straw, and a winking 'naughty' one with a red straw. Each cup ships inside a mystery box, so which one you own is decided for you and only revealed when you open it.",
+        "The in-cafe mechanic was deliberately awkward. On 3 December the first twelve customers at each participating US cafe who spent $25 or more got one free, one per person — and only if the order was placed inside, at the cashier. Kiosk, Rapid Pick-Up, drive-thru, catering and delivery orders were all excluded.",
+        "A limited number were also sold through the Panera Shop at $22 each, with no announced online release date, which turns the website into a second lottery on top of the first.",
+        "Three separate layers of artificial scarcity stacked on one glass: twelve per store, a $25 minimum spend, and a box that conceals which of the two you got. The last one is the clever bit, because it is the only one that creates a reason to come back — there is a second design, and you cannot choose it."
+      ]
+    },
+    {
+      "tag": "Beauty · India",
+      "headline": "Two Mumbai auto-rickshaws spent eleven days driving around with a two-foot body-lotion bottle bolted on that actually dispensed, and posted daily clues about where they would be",
+      "url": "https://bwretailworld.com/beauty/cosmetics-skin-care/mcaffeine-takes-body-lotion-sampling-to-mumbai-streets-with-branded-autos",
+      "entities": [
+        "mCaffeine"
+      ],
+      "subject": "mCaffeine fitted two Mumbai autos with working giant body-lotion dispensers for an eleven-day sampling run",
+      "subtitle": "BW Retail World · 11–21 December 2026 · Bandra, Santacruz, Andheri, Malad",
+      "bullets": [
+        "Two autos, one pink and one blue, each carrying a roughly two-foot replica bottle that worked as a real dispenser — passers-by could pump it and apply the lotion where they stood. The pink one carried Sweet Escape Body Lotion (300ml, ₹499), the blue one By the Blues Brightening Perfume Body Lotion (₹599).",
+        "They ran from 11 to 21 December through Bandra, Santacruz, Andheri and Malad, stopping at markets, office stretches, college areas and chai stalls. The brand posted the day's locations as clues on Instagram, under #LOTIONOFINDIA, which turns a sampling van into something you can go and find.",
+        "Co-founder Vaishali Gupta's line for it: \"Winter dryness doesn't wait for you to get home and open your skincare shelf.\" That is the entire strategy stated in one sentence — the product's moment of need is on the street, and the shelf is in the wrong place.",
+        "The mechanic is worth separating from the vehicle. A branded auto is ordinary advertising; a branded auto that dispenses the product is sampling, and sampling is the only form of beauty advertising with a measurable conversion. Making the prop functional is what moves it from a sticker to a trial."
+      ]
+    }
+  ],
+  "learn": {
+    "title": "Crossing the road became a crime because carmakers needed somebody else to blame. The word they used for you was 1900s slang for 'idiot from the countryside'.",
+    "subject": "The invention of jaywalking: Kansas City 1911, the 1925 Los Angeles ordinance, and the auto industry's reframing of pedestrian deaths",
+    "tags": [
+      "Origin stories"
+    ],
+    "body": [
+      "Before the car, an American street was something closer to a public park. No lane markings, no traffic lights, no stop signs, no speed limits. Walkers, cyclists, hawkers and streetcars shared the surface and nobody had priority. Then the cars arrived, and in the 1920s motor vehicle crashes killed more than 200,000 people in the United States. The obvious political response — the one cities actually reached for — was to slow the cars down. In 1923 the residents of Cincinnati petitioned for a ballot measure that would have required every car in the city to carry a governor limiting it to 25 mph.",
+      "That measure lost, after an industry campaign that recast it as an attack on personal freedom, and from 1924 the National Automobile Chamber of Commerce treated pedestrian deaths as a public-relations problem to be managed rather than an engineering one to be solved. It fed newspapers pre-written articles blaming the people on foot. 'Reckless pedestrian' was tried and ridiculed. 'Jaywalker' worked, because 'jay' was period slang for an idiot — specifically a rube, a hick, someone from the country who did not know how a city worked. 'Jay driver', for a farmer whose wagon blocked a streetcar, had been in use since about 1904. The campaign that followed was aimed at children: Boy Scouts handing out warning cards, free school materials, and in Detroit in 1925 a mock trial of a twelve-year-old jaywalker staged in front of 1,300 schoolchildren.",
+      "The word was older than the campaign that weaponised it. The first known drawing of a 'jay walker' ran in the Kansas City Star on 30 April 1911, six years before the earliest citation in the Oxford English Dictionary, and Kansas City passed the first anti-jaywalking ordinance in the country that same year, with fines of $5 to $50. Samuel Hebel was arrested under it at 10th and Main on 25 January 1912, the first person in America charged with walking. The version that spread everywhere else was written in Los Angeles by a man working for a Studebaker dealer, explicitly so that drivers would stop being automatically at fault when they hit someone; the city council passed it over the mayor's veto and it took effect on 24 January 1925. By 1927 it was the model ordinance for the whole country. Police rarely bothered arresting anyone — public shaming had already done the work."
+    ]
+  },
+  "ideas": {
+    "prompt": "Ten businesses that only need to open for three months a year",
+    "items": [
+      {
+        "text": "A monsoon-only shoe repair and waterproofing counter outside a station, back every June."
+      },
+      {
+        "text": "An exam-season study hall: desks, silence, filter coffee, open January to March and shut the rest of the year."
+      },
+      {
+        "text": "A wedding-season steaming and alteration van that parks outside banquet halls from November to February."
+      },
+      {
+        "text": "A summer-holiday dog boarding house, run out of a home with a garden, booked out entirely in May and June."
+      },
+      {
+        "text": "A mango stall that only sells one variety, changes it every fortnight as the season moves north, and tells you which orchard."
+      },
+      {
+        "text": "A festival-season lighting rental that does nothing but put up and take down the same twelve installations every October."
+      },
+      {
+        "text": "A tax-filing booth in a shopping centre for the six weeks before the deadline, staffed by one accountant and three laptops.",
+        "why": "A recurring complaint in the old Ask HN idea threads is that filing should be automatic; until it is, the queue is the business."
+      },
+      {
+        "text": "A hill-station bicycle and jacket hire that shuts the moment the tourists leave and sublets the shed for storage all winter."
+      },
+      {
+        "text": "A school-uniform and stationery pop-up that opens three weeks before term and sells nothing else."
+      },
+      {
+        "text": "A returnable-crockery hire service for the festival months — you get 200 steel plates, they get them back washed, nobody buys disposables.",
+        "why": "Adapted from a recurring ask in those same threads: a standardised returnable-container pool instead of single-use packaging."
+      }
+    ]
+  }
+}

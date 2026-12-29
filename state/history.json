@@ -15607,6 +15607,141 @@
         "rbi.org.in",
         "webdisclosure.com"
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "issue": 1,
+      "quote_text": [
+        "What the advertiser needs to know is not what is right about the product but what is wrong about the buyer."
+      ],
+      "quote_author": [
+        "Neil Postman"
+      ],
+      "idea_text": [
+        "A monsoon-only shoe repair and waterproofing counter outside a station, back every June.",
+        "An exam-season study hall: desks, silence, filter coffee, open January to March and shut the rest of the year.",
+        "A wedding-season steaming and alteration van that parks outside banquet halls from November to February.",
+        "A summer-holiday dog boarding house, run out of a home with a garden, booked out entirely in May and June.",
+        "A mango stall that only sells one variety, changes it every fortnight as the season moves north, and tells you which orchard.",
+        "A festival-season lighting rental that does nothing but put up and take down the same twelve installations every October.",
+        "A tax-filing booth in a shopping centre for the six weeks before the deadline, staffed by one accountant and three laptops.",
+        "A hill-station bicycle and jacket hire that shuts the moment the tourists leave and sublets the shed for storage all winter.",
+        "A school-uniform and stationery pop-up that opens three weeks before term and sells nothing else.",
+        "A returnable-crockery hire service for the festival months — you get 200 steel plates, they get them back washed, nobody buys disposables."
+      ],
+      "idea_prompt": [
+        "Ten businesses that only need to open for three months a year"
+      ],
+      "tip_text": [
+        "If you use `/goal`, write the stop condition into the goal text itself rather than keeping it in your head — \"…or stop after 20 turns\". Two releases this month were about exactly this: 2.1.352 fixed `/goal` running past a stated turn limit, and 2.1.354 made it report which limit ended the run and stop sooner once the goal is actually met. A goal with no written exit is a goal that ends when you notice."
+      ],
+      "hn_id": [
+        "51080837",
+        "51083345",
+        "51086611",
+        "51093837",
+        "51083354"
+      ],
+      "link": [
+        "https://twitter.com/addyosmani/status/2137276318526148657",
+        "https://news.ycombinator.com/item?id=51083345",
+        "https://twitter.com/centendwiz/status/2137249654743941211",
+        "https://de-claude.net/",
+        "https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1",
+        "https://openthemagazine.com/india/farmers-time-should-be-spent-in-fields-not-govt-offices-piyush-goyal-introduces-tobacco-board-amendment-bill",
+        "https://sourcegraph.com/blog/sunsetting-cody-future-of-code-intelligence",
+        "https://www.zmescience.com/ecology/animals-ecology/the-worlds-strangest-animal-got-even-stranger-moles-breathe-through-their-skin/",
+        "https://www.onenessboutique.com/blogs/news/timberland-sonic-the-hedgehog-35th-anniversary-6-inch-boot",
+        "https://www.tasteofhome.com/article/panera-snowman-cups/",
+        "https://bwretailworld.com/beauty/cosmetics-skin-care/mcaffeine-takes-body-lotion-sampling-to-mumbai-streets-with-branded-autos",
+        "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
+        "https://arxiv.org/abs/2612.40074"
+      ],
+      "subject": [
+        "Tobacco Board (Amendment) Bill 2026 introduced in the Lok Sabha, decriminalising minor violations and enlarging grower representation",
+        "Sourcegraph is shutting down Cody, its AI coding assistant, at end of life on 31 January 2027",
+        "Cutaneous respiration measured in newborn naked mole-rats, published in Proceedings of the Royal Society B",
+        "Timberland and SEGA made 150 pairs of a Sonic 35th anniversary 6-Inch boot sold by raffle in Japan",
+        "Panera gave away collectible snowman glass cups in mystery boxes to the first twelve customers per cafe spending $25",
+        "mCaffeine fitted two Mumbai autos with working giant body-lotion dispensers for an eleven-day sampling run",
+        "Google builds shopping-query taxonomies with recursive LLM calls instead of embeddings and clustering, under differential privacy",
+        "Telling a model it loves a heavy animal makes the random numbers it writes larger, with r = 0.69 against log body weight",
+        "The invention of jaywalking: Kansas City 1911, the 1925 Los Angeles ordinance, and the auto industry's reframing of pedestrian deaths"
+      ],
+      "brand": [
+        "Timberland",
+        "SEGA",
+        "Sonic the Hedgehog",
+        "Panera Bread",
+        "mCaffeine"
+      ],
+      "brand_mention": [
+        "Inch Premium Waterproof Boot",
+        "Classic Sonic",
+        "Sonic",
+        "Timberland Japan's",
+        "JST",
+        "Timberland",
+        "SEGA",
+        "Sonic's 35",
+        "Rapid Pick-Up",
+        "Panera Shop",
+        "Sweet Escape Body Lotion",
+        "Blues Brightening Perfume Body Lotion",
+        "Bandra",
+        "Santacruz",
+        "Andheri",
+        "Malad",
+        "LOTIONOFINDIA",
+        "Co-founder Vaishali Gupta's",
+        "Winter"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "A bill introduced on Monday would stop a tobacco grower's paperwork mistake being a criminal matter, and takes away the separate licence you need to operate a curing barn"
+        ],
+        [
+          "trends",
+          "The first big AI coding assistant to be switched off by the company that built it has four weeks left, and the exit note says the decision was taken two years ago"
+        ],
+        [
+          "trends",
+          "A newborn naked mole-rat takes in some of its oxygen through its skin, which mammals are not supposed to be able to do — and one of them got nearly a quarter that way"
+        ],
+        [
+          "wild",
+          "A boot brand made 150 pairs of a wheat work boot with a hedgehog debossed on the ankle, sold them only in Japan, and ran a 48-hour raffle to decide who could buy one"
+        ],
+        [
+          "wild",
+          "A soup chain's festive giveaway was a glass snowman in a sealed box, and you did not get to pick whether yours was the nice one or the winking one"
+        ],
+        [
+          "wild",
+          "Two Mumbai auto-rickshaws spent eleven days driving around with a two-foot body-lotion bottle bolted on that actually dispensed, and posted daily clues about where they would be"
+        ],
+        [
+          "research",
+          "Embedding-free topic discovery in Google Shopping"
+        ],
+        [
+          "research",
+          "Love an Elephant, Write Larger Numbers: Subliminal Traces Carry the Meaning of a Trait"
+        ],
+        [
+          "learn",
+          "Crossing the road became a crime because carmakers needed somebody else to blame. The word they used for you was 1900s slang for 'idiot from the countryside'."
+        ]
+      ],
+      "editorial_domains": [
+        "bwretailworld.com",
+        "onenessboutique.com",
+        "openthemagazine.com",
+        "sourcegraph.com",
+        "tasteofhome.com",
+        "zmescience.com"
+      ]
     }
   ]
 }
