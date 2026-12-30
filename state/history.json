@@ -15742,6 +15742,120 @@
         "tasteofhome.com",
         "zmescience.com"
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "issue": 1,
+      "quote_text": [
+        "Imaginary evil is romantic and varied; real evil is gloomy, monotonous, barren, boring. Imaginary good is boring; real good is always new, marvelous, intoxicating."
+      ],
+      "quote_author": [
+        "Simone Weil"
+      ],
+      "idea_text": [
+        "The 'check engine' light, which reports a loose fuel cap and a dying engine with exactly the same face.",
+        "'Best before', which every household in the world reads as 'poison after'.",
+        "Peanuts, which are not nuts, along with most of the rest of the tin.",
+        "'Unlimited' data, with the limit written four screens deep.",
+        "'Final' as a filename, and its descendants final2, final_FINAL and final_use_this_one.",
+        "'Economy Plus', which is economy.",
+        "'Open plan', named after the walls that were removed rather than the noise that arrived.",
+        "The 'guest' wifi network, which is what the entire family is actually on.",
+        "'Quick settings', a menu containing fifty-one things.",
+        "'Light' mayonnaise, 'light' beer and 'light' roast, which are three entirely unrelated lights."
+      ],
+      "idea_prompt": [
+        "Ten things that should be renamed"
+      ],
+      "tip_text": [
+        "When the model cannot take the input you have, make it render one it can look at. Simon Willison's agent could not feed audio to Claude Opus 5.6, so it generated waveform images and read those as vision instead, and both models used ffmpeg to build grids of frames to work out a video's layout quickly. Convert, then look — it beats describing the file to the model in prose."
+      ],
+      "hn_id": [
+        "51104011",
+        "51093851",
+        "51097445",
+        "51093501",
+        "51090336"
+      ],
+      "link": [
+        "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+        "https://github.com/LayoutXML/Umber-Finch-check",
+        "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+        "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+        "https://github.com/fournarin/claymation",
+        "https://www.thehansindia.com/business/banks-gross-npas-declines-to-multi-decadal-low-of-15-pc-at-end-sep-2026-rbi-1156865",
+        "https://docs.leancloud.cn/en/sdk/announcements/sunset-announcement/",
+        "https://archaeology.org/news/2026/12/29/unusual-double-doored-temple-unearthed-in-greece/",
+        "https://www.actransit.org/press-release/ac-transit-unwraps-fare-free-holiday-bus-rides-for-december",
+        "https://www.media4growth.com/showcase/campaigns/exo-liquid-turns-metro-commuters-into-part-of-its-ooh-campaign-with-mirror-led-creative-88167",
+        "https://research.google/blog/building-planetary-resilience-against-disease-outbreaks/",
+        "https://arxiv.org/abs/2612.42034"
+      ],
+      "subject": [
+        "Scheduled commercial banks' gross NPA ratio fell to 1.5% by September 2026, a multi-decadal low",
+        "LeanCloud shuts down all public services on 12 January 2027 and will then destroy retained user data",
+        "An Archaic temple with twin doorways on its main facade, found at ancient Tenea in the Corinthia",
+        "AC Transit's 63rd Holiday Bus rides free all December, tracked by a gingerbread icon",
+        "Exo Liquid puts a mirror-finish utensil into metro coach panels in Bengaluru and Chennai",
+        "Outbreak Resilience: Google flags newly affected Ebola health zones at 83.3% Recall@10",
+        "Audit of eighteen commercial web agents finds bundled permissions and unclear revocation",
+        "Dimethyl sulfide is the smell of the seaside, and storm petrels hunt by following it"
+      ],
+      "brand": [
+        "AC Transit",
+        "Exo Liquid"
+      ],
+      "brand_mention": [
+        "AC Transit",
+        "Holiday Bus",
+        "API",
+        "Mirror-like",
+        "Exo Liquid",
+        "Placement",
+        "Chennai Metro",
+        "ExoLiquidShineMoment"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "Indian banks are carrying the cleanest loan book in living memory — 1.5% gross bad loans — and the report saying so landed two days ago"
+        ],
+        [
+          "trends",
+          "A backend-as-a-service that thousands of small apps were built on switches off on 12 January, and then destroys the data"
+        ],
+        [
+          "trends",
+          "Somebody has found a Greek temple with two front doors, and nearly every other Greek temple has one"
+        ],
+        [
+          "wild",
+          "A bus agency has one free bus somewhere in its network all December, and the way you find it is a gingerbread man moving across the app"
+        ],
+        [
+          "wild",
+          "A dishwashing liquid bought space inside metro coaches and put a mirror where the product shot goes, so the before-and-after is your own face"
+        ],
+        [
+          "research",
+          "Building planetary resilience against disease outbreaks"
+        ],
+        [
+          "research",
+          "From Permission Grants to Agent Delegation: How Users Understand and Manage AI Agent Authorization"
+        ],
+        [
+          "learn",
+          "The smell of the seaside is not salt and it is not fresh air. It is one gas, given off hardest when the plankton are being eaten — and some seabirds navigate by it while others cannot smell it at all."
+        ]
+      ],
+      "editorial_domains": [
+        "actransit.org",
+        "archaeology.org",
+        "docs.leancloud.cn",
+        "media4growth.com",
+        "thehansindia.com"
+      ]
     }
   ]
 }

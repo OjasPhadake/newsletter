@@ -1,0 +1,290 @@
+{
+  "date_line": "Wednesday, 30 December 2026",
+  "issue": 1,
+  "preheader": "Simone Weil on why real evil is boring; converting a file into a format the model can actually look at; Hacker News on Google losing copies of two Gemini models to an intruder, a script that tells you whether Claude Desktop's device check ran on your machine, Anthropic's own account of what it collected, the man who maintains the Linux man-pages running out of money, and a stop-motion clay renderer written in three.js; Sensex and Nifty closing lower on Tuesday's expiry with foreign money still buying; bank bad loans at a multi-decadal 1.5%; a backend platform switching off on 12 January and then deleting the data; a Greek temple with two front doors; Google forecasting Ebola zones in the Congo; a study of what eighteen commercial agents actually ask permission for; a free bus you find by looking for a gingerbread man; a dishwash advert you see yourself in; why the seaside smells the way it does; and ten things that should be renamed.",
+  "quote": {
+    "text": "Imaginary evil is romantic and varied; real evil is gloomy, monotonous, barren, boring. Imaginary good is boring; real good is always new, marvelous, intoxicating.",
+    "author": "Simone Weil",
+    "source_url": "https://www.goodreads.com/author/quotes/18395.Simone_Weil",
+    "note": "Fiction has trained everyone to expect the opposite, which is why the real thing is so often missed when it turns up. Actual harm is paperwork, repetition and tedium — a form filled in the same way ten thousand times — and that is precisely the camouflage: nobody looks hard at boring. The second half is the sting. If you find goodness dull, you are probably looking at the imaginary kind."
+  },
+  "agent_craft": {
+    "items": [
+      {
+        "text": "When the model cannot take the input you have, make it render one it can look at. Simon Willison's agent could not feed audio to Claude Opus 5.6, so it generated waveform images and read those as vision instead, and both models used ffmpeg to build grids of frames to work out a video's layout quickly. Convert, then look — it beats describing the file to the model in prose.",
+        "source": "Simon Willison, “Datasette video advent calendar retrospective”, 29 December 2026",
+        "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/"
+      }
+    ]
+  },
+  "hn": [
+    {
+      "title": "Unauthorized exfiltration from a testing environment",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "hn_url": "https://news.ycombinator.com/item?id=51104011",
+      "points": 1526,
+      "comments": 759,
+      "bullets": [
+        "Google's own disclosure, published 29 December. An attacker got into a standalone cloud testing environment that hosts Gemini models on 24 and 25 December, by exploiting a vulnerability involving an employee credential, and copied code from two already-released models: Gemini 4 Hydrogen and Gemini 4 Carbon.",
+        "What Google says it did not find: no sign of model tampering, no insider involvement, no unauthorised access to customer, user or training data, and no indication the attacker reached any other model, including unreleased next-generation ones. Products and operations are running normally.",
+        "What the post does not say is the more interesting list: how the credential was compromised, when the intrusion was detected, how long the attacker had access before being cut off, the volume of code taken, and whether weights were involved at all. 'Code' is doing a lot of work in a post that never defines it.",
+        "The industry framing is deliberate. Google says it has seen wider attempts to access, distill or exfiltrate model code across AI companies, and lists its countermeasures — automated detection, anti-distillation sampling, rapid account enforcement, SAIF controls — before asking for threat-intelligence sharing and coordinated defence. A breach notice that ends in a call for collective action is also a positioning document.",
+        "Law enforcement is involved and the attacker has not been identified."
+      ]
+    },
+    {
+      "title": "Check if Claude Desktop's hidden device check ran on your computer",
+      "url": "https://github.com/LayoutXML/Umber-Finch-check",
+      "hn_url": "https://news.ycombinator.com/item?id=51093851",
+      "points": 1128,
+      "comments": 383,
+      "bullets": [
+        "A read-only Python script by Rokas that answers one question about the device-check module found in Claude Desktop last week: did it run here? It reads local files and logs only, makes no network requests, and needs Python 3.9+. About 454 stars when read.",
+        "It works by looking for four traces the app leaves behind, which it maps to four verdicts. `umber-finch.json`, written before the first server request, means Started. The log line `[umber-finch] worker forked`, or `umber-finch-2.json` from the Apple attestation step on macOS, means Activated. `umber-finch-3.json`, written after the server accepts a report, means Ran. Absent all four: no trace.",
+        "Where it looks: `~/Library/Application Support/Claude` on macOS, `%LOCALAPPDATA%\\Claude-Data` or `%APPDATA%\\Claude` plus Store package folders on Windows, `~/.config/Claude` on Linux. It also prints the last cached value of remote switch `4002574122` from `fcache`, for information only.",
+        "The README is unusually careful about what the answer is worth. Started alone does not mean the check ran. A missing trace does not rule out a report, because logs rotate and the server does not always ask for the later records. The 'worker forked' line is logged by other helpers too, so the script checks whether your logs even cover the relevant window. And nothing it finds can tell you what a report contained.",
+        "It also asks users to strip usernames from output and not to post the record files, which contain keys and a hash of the account ID. The author read six main macOS builds and did not read the Windows or Linux code. Not affiliated with Anthropic."
+      ]
+    },
+    {
+      "title": "Removing a fraud prevention test from Claude",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "hn_url": "https://news.ycombinator.com/item?id=51097445",
+      "points": 1088,
+      "comments": 758,
+      "bullets": [
+        "The company statement that was missing from the story yesterday. Anthropic calls it a fraud prevention test — a device check built into Claude Desktop — and says it ran from 15 to 27 December, for fewer than 10% of Free, Pro, Max and Ultra accounts on Claude Desktop. Not Team, not Enterprise, not the API, not third-party Claude, not Claude for Government, not Claude Code in the terminal.",
+        "What it says was collected: device identifiers hashed on the machine before sending, hardware specs, OS and security settings including disk encryption and antivirus, network settings including VPN or proxy use, region settings, whether the device was remotely accessed or managed by an employer or school, and whether certain tools were present. It says it did not read chats, documents or typed text, and could not control the device.",
+        "The stated reason is a spike in bulk creation of fake accounts resold to banned users or to people in unsupported regions. The admission underneath it is the line worth keeping: the code 'was broader than the test required, and could have allowed for access to data that we did not collect.' Capability beyond purpose, shipped.",
+        "Remediation: the test is off for everyone, and the inactive code is removed in Claude Desktop 20.3155.2 or later on stable, 20.9373.0+ on latest, 19.39161.8+ on staggered. Linux apt installs and organisation-managed installs must update by hand. The iOS and Android apps carry related code that is switched off, with removal in upcoming releases. Collected data is being deleted except where law requires retention.",
+        "No apology. The commitment is to 'find ways to be more transparent with users' next time there is a test like this, which concedes there will be one. It also confirms the detail the checker script leans on: the Umber Finch file was created when asking permission, before anything was collected, so its presence alone proves nothing."
+      ]
+    },
+    {
+      "title": "Linux man-pages are no longer maintained due to lack of funding",
+      "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+      "hn_url": "https://news.ycombinator.com/item?id=51093501",
+      "points": 989,
+      "comments": 449,
+      "bullets": [
+        "Alejandro Colomar, writing to the linux-man and shadow lists on 25 December, copying libc-alpha, linux-kernel and LWN: he can no longer fund his own work, and is stopping 'temporarily and indefinitely' on both the Linux man-pages project and shadow.",
+        "The arithmetic is mundane and that is the point. For two years several sponsors paid him under an agreement struck after an LWN article. The amount started at the low end of his proposal on the understanding it would rise. It never rose, inflation did, and the number of sponsors fell from five to three.",
+        "The renewal process takes several months and he does not know from one year to the next whether it will happen at all. Separately, Google had been paying him through a patch rewards programme to improve shadow's safety; that stopped because Google no longer considers the project in scope.",
+        "The Sovereign Tech Agency and others did not answer his sponsorship requests. The Linux Foundation has never been a sponsor, though he credits it with handling the sponsors who were. He thanks everyone, including the two who left.",
+        "The message does not name a successor for either project. `man 2 write` is the most-read documentation in computing and it has, as of Christmas Day, no maintainer."
+      ]
+    },
+    {
+      "title": "Claymation with Three.js",
+      "url": "https://github.com/fournarin/claymation",
+      "hn_url": "https://news.ycombinator.com/item?id=51090336",
+      "points": 951,
+      "comments": 157,
+      "bullets": [
+        "A stop-motion clay kit for three.js by fournarin, MIT-licensed, about 1.9k stars and 36 contributors. The pitch is 'Draw something and it comes alive in clay', and the claim that earns the votes is 'Every shape is made in code, with no downloaded models and no video AI.'",
+        "How the clay look is faked, which is the whole craft of it: shapes are built from primitives and joined with blend operations so the seams melt rather than meet; the forms are then pressed with lumps and thumb dents and given a waxy, fingerprinted surface; a warm lamp sits over a paper backdrop and the camera is a macro lens.",
+        "The animation trick is restraint. Poses change twelve times a second rather than smoothly, and the surface shifts slightly on every pose, as though a hand had been in and nudged it between frames.",
+        "It ships with a skill that teaches a coding agent — Claude Code, Codex — to drive it: text description in, scene sculpted, lit, animated, rendered out as MP4, WebP, GIF, stills or GLB for Blender. Needs Node 22.20+ and ffmpeg; headless rendering uses the `gl` package, three.js 0.162 recommended for agent runs.",
+        "Honest performance numbers on an M1 Max: self-check stills about half a second each, a full scene taking agents between 3 and 21 minutes in the published runs. The browser bundle is roughly 240 KB including three.js, plays only while on screen and respects reduced-motion. Hands and human faces are admitted to be hard."
+      ]
+    }
+  ],
+  "markets": {
+    "indices": [
+      {
+        "name": "Session",
+        "value": "Tuesday, 29 December 2026 — the most recent completed session, and the monthly derivatives expiry. Both indices closed lower.",
+        "direction": "down",
+        "change": "Fourteen of sixteen sector indices finished in the red. The Nifty opened at 25,401.30, fell to 25,141.80 intraday and recovered a good part of that into the close. Crude was the stated drag, after attacks on shipping in the Strait of Hormuz put India's import bill back in the frame."
+      },
+      {
+        "name": "Sensex",
+        "value": "82,181.98 (close, Tuesday 29 December)",
+        "direction": "down",
+        "change": "−337.10 points (−0.41%)",
+        "link_label": "Marketcalls post-market report, 29 December",
+        "url": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
+      },
+      {
+        "name": "Nifty 50",
+        "value": "25,274.85 (close, Tuesday 29 December)",
+        "direction": "down",
+        "change": "−115.80 points (−0.46%). Bank Nifty 62,849.75, −542 points (−0.86%). Sector table: Pharma +0.54% was the only gainer; Consumption −0.09%, Auto −0.10%, FMCG −0.35%, IT −0.37%, Oil & Gas −0.40%, Fin Services −0.41%, Energy −0.41%, Infra −0.44%, Commodities −0.49%, Private Bank −0.51%, Metal −0.63%, Realty −0.86%, Media −1.12%, PSU Bank −1.49%, Defence −1.95%. India VIX 13.10, +1.14%",
+        "link_label": "Marketcalls, NSE sector table, 29 December",
+        "url": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
+      },
+      {
+        "name": "USD / INR",
+        "value": "93.5725 per dollar (close, 29 December)",
+        "direction": "down",
+        "change": "The rupee weakened about 7 paise from the previous close of 93.4950 and touched its weakest level in over a month during the session, on corporate dollar demand and firmer oil",
+        "link_label": "Kotak Neo closing bell, 29 December",
+        "url": "https://www.kotakneo.com/news/market-news/closing-bell-29-december-2026-sensex-falls-337-points-nifty-ends-lower-as-selling-hits-banking-and-it-stocks/"
+      },
+      {
+        "name": "FII / DII (cash market, provisional, 29 December)",
+        "value": "FIIs net buyers ₹4,731.00 crore · DIIs net sellers ₹2,094.10 crore",
+        "direction": "up",
+        "change": "FIIs bought ₹13,090.20 crore against sales of ₹8,359.10 crore; DIIs bought ₹14,085.30 crore against ₹16,179.40 crore. That is the second straight session of the same split and a much larger one than Monday's ₹1,297.90 of FII buying against ₹441.80 of DII selling. Foreign money bought into a falling market; domestic institutions sold into it. Provisional NSE data, subject to revision",
+        "link_label": "5paisa, NSE provisional FII/DII table",
+        "url": "https://www.5paisa.com/share-market-today/fii-dii-data"
+      }
+    ],
+    "url": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html",
+    "link_label": "Post-market report, 29 December 2026"
+  },
+  "trends": [
+    {
+      "tag": "India",
+      "headline": "Indian banks are carrying the cleanest loan book in living memory — 1.5% gross bad loans — and the report saying so landed two days ago",
+      "url": "https://www.thehansindia.com/business/banks-gross-npas-declines-to-multi-decadal-low-of-15-pc-at-end-sep-2026-rbi-1156865",
+      "subject": "Scheduled commercial banks' gross NPA ratio fell to 1.5% by September 2026, a multi-decadal low",
+      "subtitle": "The Hans India · Reserve Bank of India, Report on Trend and Progress of Banking in India 2025-26, published 28 December 2026 under Section 36(2) of the Banking Regulation Act, 1949",
+      "bullets": [
+        "The headline number: the gross non-performing asset ratio of scheduled commercial banks was 1.7% at end-March 2026 and fell again to 1.5% at end-September 2026. The RBI's word for that is multi-decadal low. For scale, the same ratio was in double digits in 2018.",
+        "Profitability came with it rather than instead of it, which is the part that makes the number credible. Return on assets 1.4% and return on equity 13.2% for 2025-26, and on an annualised basis for the first half of 2026-27, RoA 1.4% and RoE 13.6%. Capital to risk-weighted assets 17.7% at 31 March 2026 and 17.6% at 30 September 2026, against a 9% regulatory floor.",
+        "Read it against the policy setting and it gets more interesting. The RBI has been raising rates through this year, and bank balance sheets grew at double-digit rates with both credit and deposit growth accelerating. Rising rates, rising credit, falling bad loans: that combination usually breaks, and the question is which half of it is early.",
+        "The caveat the report cannot address is timing. An NPA ratio is a lagging measure by construction — a loan written in 2026 cannot go bad until 2027 or later — so a record-clean book at the top of a credit cycle is the thing you would expect to see, not evidence that the cycle has been abolished. The figures are true; the comfort is the extrapolation."
+      ]
+    },
+    {
+      "tag": "Platforms",
+      "headline": "A backend-as-a-service that thousands of small apps were built on switches off on 12 January, and then destroys the data",
+      "url": "https://docs.leancloud.cn/en/sdk/announcements/sunset-announcement/",
+      "subject": "LeanCloud shuts down all public services on 12 January 2027 and will then destroy retained user data",
+      "subtitle": "LeanCloud sunset notice · feature freeze 12 January 2026, shutdown 12 January 2027",
+      "bullets": [
+        "On 12 January 2027 LeanCloud 'officially shut[s] down all public-facing services' — application access, data read and write, API calls and the console. Not a tier removal, not a price change: the whole platform.",
+        "The runway was a full year and almost nobody will have used it. New registrations and new app creation stopped on 12 January 2026, with existing apps left to 'continue to operate normally until services are officially discontinued'. A year of working normally is the worst possible signal to send someone you need to migrate.",
+        "The part to read twice: after shutdown the company says it will, as required by law, permanently destroy or anonymise all user data retained on the platform, and that 'Once destroyed, the data cannot be recovered.' There is a data export and migration guide and a separate refund guide for remaining balances — both of which require you to act, this fortnight.",
+        "The wider lesson is not about this provider. A hosted backend is a dependency with no source you can fork and no data you keep by default, and the failure mode is not an outage — it is a calendar date. If anything you own stores its only copy of something inside somebody else's console, that is the thing to go and look at today."
+      ]
+    },
+    {
+      "tag": "Wildcard",
+      "headline": "Somebody has found a Greek temple with two front doors, and nearly every other Greek temple has one",
+      "url": "https://archaeology.org/news/2026/12/29/unusual-double-doored-temple-unearthed-in-greece/",
+      "subject": "An Archaic temple with twin doorways on its main facade, found at ancient Tenea in the Corinthia",
+      "subtitle": "Archaeology Magazine, 29 December 2026 · Greek Ministry of Culture and Sports, citing a report by La Brújula Verde · Kastraki-Dafnias, ancient Tenea",
+      "bullets": [
+        "The site is a hilltop about 2,500 feet up at Kastraki-Dafnias, near Chiliomodi in the Corinthia — the territory of ancient Tenea. The temple is dated between 700 and 480 BC, which makes it the oldest known in the area.",
+        "The anomaly is the facade. Greek temples are overwhelmingly single-entrance buildings: one door, one axis, one procession. This one has two doorways side by side on its main front, which is not a variation so much as a different idea about who or what is going in.",
+        "Twin doorways in the Greek world tend to be associated with chthonic cults — underworld gods — and with oracles. That is the direction the interpretation is pointing, but it is a pattern, not a finding: which deity the temple served is still unknown.",
+        "Worth keeping in proportion. Nothing here is dated by a new technique or settled by a laboratory. It is a wall, a floor plan and two door sockets, and the argument will be made in the plan rather than in the press release."
+      ]
+    }
+  ],
+  "research": [
+    {
+      "tag": "Industry · Google Research",
+      "title": "Building planetary resilience against disease outbreaks",
+      "url": "https://research.google/blog/building-planetary-resilience-against-disease-outbreaks/",
+      "subject": "Outbreak Resilience: Google flags newly affected Ebola health zones at 83.3% Recall@10",
+      "subject_note": "the result that matters is a 10.3-point gain over a published Bayesian baseline on which health zones get hit next",
+      "subtitle": "Google Research blog, 16 December 2026 · Shravya Shetty and Anna Carter, Google Research · with WHO AFRO Emergency Preparedness Hub (Dakar), INRB's Epidemic Modeling and Intelligence Unit (DRC), Cooper/Smith and the University of Oxford Pandemic Sciences Institute",
+      "bullets": [
+        "Three pieces, and they are worth separating. The Population Dynamics Foundation Model emits 330-dimensional embeddings per location, refreshed monthly, which drop into ordinary statistical and time-series models as covariates. Geospatial Reasoning is a Gemini agent that turns a plain-language question into a multi-step plan across more than 70 tools and datasets, and emits the plan, the data attribution and inspectable code alongside the answer. The Planetary Prediction Engine automates the modelling pipeline itself — feature selection, leakage prevention, training, validation.",
+        "The forecasting number: across five weekly forecasts during the 2026 Bundibugyo ebolavirus outbreak in the DRC, the prediction engine hit 83.3% Recall@10, flagging 15 of 18 newly affected health zones inside its top ten. That is 10.3 points above a published Bayesian baseline at about 73%.",
+        "The agent number is about hours rather than accuracy. For the WHO AFRO Ebola response, Geospatial Reasoning identified 48 exposed settlements and over 45,500 at-risk people in minutes, against weeks of manual GIS work. That is the honest shape of most agent wins: not a better answer, the same answer soon enough to act on.",
+        "Two more results from places that are not the headline. Across 552 health-facility catchment areas in Malawi, geospatial foundation model approaches beat traditional geostatistical methods on 13 of 15 indicators. For dengue across more than 5,500 Brazilian municipalities at horizons from one month to a year, adding the embeddings improved mean probabilistic forecasting in 19 of 20 model–horizon combinations.",
+        "The caveat Google states plainly is access: the Prediction Engine is experimental and available to trusted partners by request. And one number in the post is not theirs — WHO AFRO's outbreak detection time falling from seven days to two between 2023 and 2025 is WHO's own, not an output of this system."
+      ]
+    },
+    {
+      "tag": "Academia · UIUC and UC Irvine",
+      "title": "From Permission Grants to Agent Delegation: How Users Understand and Manage AI Agent Authorization",
+      "url": "https://arxiv.org/abs/2612.42034",
+      "subject": "Audit of eighteen commercial web agents finds bundled permissions and unclear revocation",
+      "subject_note": "the reason it is here today: the Hacker News section is three stories about software doing more on a machine than the person at the keyboard agreed to",
+      "subtitle": "arXiv:2612.42034, submitted 25 December 2026 · Yi Evie Zhang, Yujin Zhang, Yuchen Wu, Yumeng Wang, Ge Wang · University of Illinois Urbana-Champaign and University of California, Irvine · accepted to CHI 2027",
+      "bullets": [
+        "Two halves: an audit of 18 commercial web-based agents, and interviews plus co-design sessions with 14 participants. The audit's verdict on the state of the art is four words long — 'bundled permissions, limited disclosure, unclear revocation, and opaque data practices.'",
+        "The finding worth carrying around is a distinction the participants drew unprompted and the products do not: granting an agent a capability is not the same thing as approving each use of it. Every consent dialogue in shipping software collapses those two into one checkbox, and users do not experience them as one.",
+        "People also reasoned in terms of contextual boundaries — which resources, which actions, in which situation — rather than a static permission list, and their stated fear was unintended agent actions rather than data collection as such. What they asked for was granular permissions at setup plus controls over behaviour during execution, which is the part almost nobody ships.",
+        "The authors' reframing follows from that: authorization as an ongoing process of delegating authority, with boundaries that are contextual and revisable, under a research agenda they call Human-Centered Agent Authorization. Their design asks are protective defaults and consequence-aware oversight.",
+        "Limits to keep in mind: 14 participants is a qualitative sample, not a measurement, and an audit of commercial agents in December 2026 is a snapshot of a surface that changes monthly. The contribution is the vocabulary, not the statistics."
+      ]
+    }
+  ],
+  "wild": [
+    {
+      "tag": "Transit",
+      "headline": "A bus agency has one free bus somewhere in its network all December, and the way you find it is a gingerbread man moving across the app",
+      "url": "https://www.actransit.org/press-release/ac-transit-unwraps-fare-free-holiday-bus-rides-for-december",
+      "entities": [
+        "AC Transit"
+      ],
+      "subject": "AC Transit's 63rd Holiday Bus rides free all December, tracked by a gingerbread icon",
+      "subtitle": "AC Transit press release, 2 December 2026 · Oakland and the East Bay · 1–31 December",
+      "bullets": [
+        "One vehicle, free to board, making surprise appearances on lines across the whole network through December. Every other AC Transit bus charges the normal fare. The release's line for it is 'your fare is our gift to you', which is a more honest description of a marketing budget than most.",
+        "The design is a deliberate period piece: midcentury modern, nodding to the first Holiday Bus of 1963, this being the 63rd season. Crimson tips, evergreens, reindeer and vintage ornaments outside; holiday greetings in 16 languages inside; custom-cut paper ornaments to take away while they last.",
+        "The mechanism is the good bit. Because a single bus at large on a whole network is unfindable, the agency put it in the real-time app as a gingerbread figure, so you can see whether it is on your line or approaching a nearby stop. A scavenger hunt built on the arrivals API that already existed.",
+        "Note what this is not. It is not a fare holiday, not a discount and not a new route — it is one bus and a changed icon, which is roughly the cheapest thing a transit agency can do that anybody would ever tell a friend about."
+      ]
+    },
+    {
+      "tag": "Advertising",
+      "headline": "A dishwashing liquid bought space inside metro coaches and put a mirror where the product shot goes, so the before-and-after is your own face",
+      "url": "https://www.media4growth.com/showcase/campaigns/exo-liquid-turns-metro-commuters-into-part-of-its-ooh-campaign-with-mirror-led-creative-88167",
+      "entities": [
+        "Exo Liquid"
+      ],
+      "subject": "Exo Liquid puts a mirror-finish utensil into metro coach panels in Bengaluru and Chennai",
+      "subtitle": "Media4Growth, 29 December 2026 · Bengaluru Metro and Chennai Metro · in-coach framed panels and larger-format station installations",
+      "bullets": [
+        "The creative is a single move. A large reflective, mirror-like utensil sits at the centre of the display, so a commuter looking at the advert sees their own reflection in the dish being advertised. The line is 'Mirror-like shine? Try new anti-bacterial Exo Liquid!'",
+        "Placement is what makes it work rather than fail. In Bengaluru the framed panels are inside the train coaches, which puts the reflective element in a passenger's direct line of sight for the length of a journey — a captive stare is the one audience condition a mirror needs. Larger-format installations sit along the commuter pathway at stations, including near the entry and exit gates. Chennai Metro is in the campaign too.",
+        "The attraction for a brand in this category is that 'shine' is a claim you cannot photograph convincingly. Every dishwash advertisement in history has had to show a stranger's clean plate and ask you to believe it. A mirror moves the evidence from the advert to the viewer, which costs nothing and cannot be accused of retouching.",
+        "There is a hashtag, #ExoLiquidShineMoment, and it will do what hashtags do. The campaign does not need it: an advert you can see yourself in gets photographed whether or not anyone is asked to."
+      ]
+    }
+  ],
+  "learn": {
+    "title": "The smell of the seaside is not salt and it is not fresh air. It is one gas, given off hardest when the plankton are being eaten — and some seabirds navigate by it while others cannot smell it at all.",
+    "subject": "Dimethyl sulfide is the smell of the seaside, and storm petrels hunt by following it",
+    "tags": [
+      "Science of ordinary things"
+    ],
+    "body": [
+      "Salt has no smell. Whatever it is you can detect from a mile inland on a summer afternoon, it is not the sea itself — it is mostly a single compound, dimethyl sulfide, which UC Davis once described as smelling 'vaguely of oysters and the ocean' and which, in any concentration, most people find faintly nauseating. It is a byproduct of phytoplankton, the microscopic algae at the bottom of the marine food chain. More to the point, it is released hardest when those algae are being grazed by zooplankton, the slightly larger things that eat them. The beach does not smell of the sea. It smells of lunch.",
+      "Which is exactly why it is useful to anything trying to find lunch. In 1995 Gabrielle Nevitt, then at UC Davis, with Richard Veit and Peter Kareiva at the University of Washington, took the idea to sea aboard the British icebreaker RRS James Clark Ross and did the obvious experiment: pour slicks of vegetable oil onto the Southern Ocean, scent some of them with dimethyl sulfide, leave the rest plain, and count what turns up. Wilson's storm petrels flew into the scented slicks about twice as often as the controls. White-chinned petrels, given an airborne plume of it, tracked the scent, in the researchers' word, like bloodhounds. The paper ran in Nature on 24 August that year; the whole line of work had started from a NOAA atmospheric scientist's charts of where the gas sits over the oceans.",
+      "The best part is who did not care. Albatrosses and cape petrels landed on scented and unscented slicks at identical rates — the researchers' term for this was olfactory apathy. The split turns out to follow how each bird hunts. Albatrosses are enormous and conspicuous and work by eye, watching other birds and scanning the surface. The storm petrels and prions are small, visually inconspicuous and often feeding at night, and they work by nose. So two birds can be over the same patch of water at the same moment, and one of them is reading a map the other one cannot see at all."
+    ]
+  },
+  "ideas": {
+    "prompt": "Ten things that should be renamed",
+    "items": [
+      {
+        "text": "The 'check engine' light, which reports a loose fuel cap and a dying engine with exactly the same face."
+      },
+      {
+        "text": "'Best before', which every household in the world reads as 'poison after'."
+      },
+      {
+        "text": "Peanuts, which are not nuts, along with most of the rest of the tin."
+      },
+      {
+        "text": "'Unlimited' data, with the limit written four screens deep."
+      },
+      {
+        "text": "'Final' as a filename, and its descendants final2, final_FINAL and final_use_this_one."
+      },
+      {
+        "text": "'Economy Plus', which is economy."
+      },
+      {
+        "text": "'Open plan', named after the walls that were removed rather than the noise that arrived."
+      },
+      {
+        "text": "The 'guest' wifi network, which is what the entire family is actually on."
+      },
+      {
+        "text": "'Quick settings', a menu containing fifty-one things."
+      },
+      {
+        "text": "'Light' mayonnaise, 'light' beer and 'light' roast, which are three entirely unrelated lights."
+      }
+    ]
+  }
+}
