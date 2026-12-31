@@ -15856,6 +15856,153 @@
         "media4growth.com",
         "thehansindia.com"
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "issue": 1,
+      "quote_text": [
+        "I would never die for my beliefs because I might be wrong."
+      ],
+      "quote_author": [
+        "Bertrand Russell"
+      ],
+      "idea_text": [
+        "A map of your own city with a pin in every neighbourhood you have actually walked through, which is always fewer than you think.",
+        "The doorframe height marks, except for adults — one mark a year, at New Year, for everyone who comes to the house.",
+        "A single shelf at eye level by the door, holding only the things you forget: keys, pass, the umbrella.",
+        "The first thing you ever made badly, framed properly, so the frame does the arguing.",
+        "A whiteboard calendar with nothing on it but the five things actually happening this month.",
+        "Your grandparents' handwriting — a recipe card, a letter, a shopping list. The list is usually better than the letter.",
+        "A hook for the bag you take everywhere, at the exact height you drop it, so it stops living on a chair.",
+        "A printed photograph of someone who is still alive, which is a surprisingly uncommon thing to own.",
+        "A corkboard for tickets and stubs that you empty every January and photograph before you do.",
+        "One thing you cannot explain to visitors and refuse to take down."
+      ],
+      "idea_prompt": [
+        "Ten things worth putting on your wall"
+      ],
+      "tip_text": [
+        "Go and read the rules your agent has written for itself and delete the stale ones, then check whether it is over-complying with a constraint you only mentioned in passing. Sholto Douglas of Anthropic gives both as standing advice for Opus 5.6, which he calls “too paranoid about rules, laws and guardrails” and a real drag on his own team’s productivity."
+      ],
+      "hn_id": [
+        "51109070",
+        "51114459",
+        "51104148",
+        "51106419",
+        "51120999"
+      ],
+      "link": [
+        "https://wakefield.co/research/glibc-local-privilege-escalation",
+        "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
+        "https://twitter.com/dennisivy11/status/2137618379943084101",
+        "https://380kv.eu/",
+        "https://ladybird.org/posts/windows-alpha/",
+        "https://www.biometricupdate.com/202612/uidai-orders-post-quantum-cryptography-upgrade-for-aadhaar-authentication-infrastructure",
+        "https://www.playstation.com/en-us/legal/privacy-policy/",
+        "https://www.eurekalert.org/news-releases/1156104",
+        "https://www.campaignindia.in/article/britannia-invites-india-to-rename-its-treat-croissant/4dcd33z8eswac6xpax8vmf8xdd",
+        "https://www.nrn.com/quick-service/panda-express-partners-with-ghirardelli-chocolate-on-new-dessert-rangoon",
+        "https://www.foodrepublic.com/2332213/olive-garden-launched-new-dessert-apple-breadstick-pudding/",
+        "https://www.anthropic.com/research/aligning-claude",
+        "https://arxiv.org/abs/2612.46119"
+      ],
+      "subject": [
+        "UIDAI Circular 12 of 2026 orders Aadhaar Authentication Service Agencies to move to ML-KEM over TLS 1.3 by 15 January 2027",
+        "Sony's PlayStation global privacy policy, Version 10 (08.2026), lists developing and training AI among its purposes, and none of the seven privacy toggles it offers covers that use",
+        "Nature Metabolism paper finds adult brown fat is replenished by Myl1-marked progenitors after Pdgfra-marked ones go quiet",
+        "Britannia runs Croissant Internship 2.0, inviting India to suggest an Indian name for its Treat Croissant for a 5 lakh rupee stipend",
+        "Panda Express launches Triple Chocolate Rangoons, its first dessert rangoon, with Ghirardelli, as a ten-market regional test",
+        "Olive Garden launches Apple Breadstick Pudding, a bread pudding made from its own breadsticks",
+        "Anthropic publishes two technical reports on its alignment training and alignment evaluations, and says it has scaled back inoculation prompting",
+        "arXiv 2612.46119: prompt format and token limit reverse the sign of OLMo 2 7B's measured tendency to repeat a false candidate answer present in a supplied passage",
+        "Offline battery-powered hotel door locks match a rotating sequence code written on the card, so a freshly issued card silently retires the one before it at first use, and a mislaid master key forces a manual rekey of the whole building"
+      ],
+      "brand": [
+        "Britannia",
+        "Britannia Treat Croissant",
+        "Panda Express",
+        "Ghirardelli Chocolate Company",
+        "Olive Garden"
+      ],
+      "brand_mention": [
+        "Britannia Treat Croissant",
+        "India's",
+        "Britannia's",
+        "Prashant",
+        "Croissant Naming Intern",
+        "Croissant Internship 2",
+        "Navjot Singh Sidhu",
+        "Bandra Pali Hill Road",
+        "Kurla",
+        "Shekhar Agarwal",
+        "Britannia's GM",
+        "Our",
+        "Ghirardelli",
+        "Ghirardelli Black Label",
+        "Adrian Lok",
+        "Rangoons",
+        "Lok",
+        "Chicago",
+        "Dallas",
+        "Indianapolis",
+        "Los Angeles",
+        "Miami",
+        "Phoenix",
+        "Salt Lake City",
+        "San Diego",
+        "San Francisco Bay Area",
+        "Palm Beach",
+        "Asian",
+        "Breadstick Pudding",
+        "Chicken Lombardy",
+        "Olive Garden's"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "The Aadhaar backbone has been given a fortnight to move to post-quantum keys, and the deadline is 15 January"
+        ],
+        [
+          "trends",
+          "Sony added AI training to the PlayStation privacy policy in August, told people about it on Christmas Eve, and has no switch to turn it off"
+        ],
+        [
+          "trends",
+          "The cells that rebuild your brown fat are not the ones that built it. The originals retire, and the replacements are flagged by a muscle gene"
+        ],
+        [
+          "wild",
+          "Britannia will pay ₹5 lakh to whoever renames its croissant, because India keeps calling it Prashant"
+        ],
+        [
+          "wild",
+          "Panda Express has put a brownie inside a crab rangoon, with Ghirardelli, in ten cities only"
+        ],
+        [
+          "wild",
+          "Olive Garden's unlimited breadsticks now come back as a $8.99 dessert"
+        ],
+        [
+          "research",
+          "Sharing our current approach to aligning Claude"
+        ],
+        [
+          "research",
+          "Same Checkpoints, Opposite Conclusions: How Evaluation Choices Shape Measured Evidence Use Across Post-Training"
+        ],
+        [
+          "learn",
+          "The lock on a hotel room door has never heard of you, is not connected to anything, and does not know you have checked in. Your card simply carries a number one higher than the last guest's."
+        ]
+      ],
+      "editorial_domains": [
+        "biometricupdate.com",
+        "campaignindia.in",
+        "eurekalert.org",
+        "foodrepublic.com",
+        "nrn.com",
+        "playstation.com"
+      ]
     }
   ]
 }
