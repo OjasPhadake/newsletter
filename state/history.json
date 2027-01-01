@@ -16003,6 +16003,150 @@
         "nrn.com",
         "playstation.com"
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "issue": 1,
+      "quote_text": [
+        "Reality is not always probable, or likely."
+      ],
+      "quote_author": [
+        "Jorge Luis Borges"
+      ],
+      "idea_text": [
+        "A photo taken from exactly the same spot on the first morning of every year, so the changes are in the people and not the frame.",
+        "One meal a month cooked by whoever in the house cooks least, with no help offered and no comment afterwards.",
+        "A standing Tuesday call with one friend who lives far away — same time, no agenda, allowed to be five minutes.",
+        "The annual re-read: one book you pick this year and then read again every year, to find out what changed in you.",
+        "A letter written each December to whoever you are in twelve months, sealed and handed to somebody else for safekeeping.",
+        "A walk on the first Sunday of every month down a street in your own city you have never been down.",
+        "A jar by the door for one line a week about something that went well, emptied and read aloud on New Year's Eve.",
+        "An annual day of doing the thing you are worst at, badly, in front of people — the low-stakes version of a birthday.",
+        "A family dish that nobody has written down, cooked once a year with the person who knows it, while you write it down.",
+        "A yearly repair day: one broken thing fixed rather than replaced, which is a recurring wish across the idea threads on Hacker News about what ought to exist but cannot be funded."
+      ],
+      "idea_prompt": [
+        "Ten small traditions worth starting this year"
+      ],
+      "tip_text": [
+        "Stop sending a subagent after a hard problem hoping for a better answer. Anthropic's best-practices page is blunt: \"Handing the same task to a subagent doesn't make the answer any better.\" What does help is a reviewer that never saw your reasoning — so delegate the second look, not the first attempt."
+      ],
+      "hn_id": [
+        "51130170",
+        "51133672",
+        "51120884",
+        "51130763",
+        "51120843"
+      ],
+      "link": [
+        "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+        "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+        "https://www.jonathanlhuang.com/llms/",
+        "https://news.ycombinator.com/item?id=51130763",
+        "https://github.com/xraymemory/shrooms.md",
+        "https://www.corplawupdates.in/updates/rbi-amendment-directions-recovery-agents-loan-dues-2026",
+        "https://developer.atlassian.com/platform/adopting-forge-from-connect/connect-end-of-support-private-apps/",
+        "https://interestingengineering.com/science/sealing-china-ancient-dunhuang-library-cave",
+        "https://soranews24.com/2026/12/29/japan-puts-a-new-spin-on-lucky-underwear-with-traditional-good-luck-symbols/",
+        "https://www.medianews4u.com/kren-enters-indias-personal-care-market-with-underarm-even-tone-tint-invests-%e2%82%b920-lakh-in-brand-development/",
+        "https://en.traicy.com/posts/2026120343000/",
+        "https://www.anthropic.com/news/piloting-a-speed-limit",
+        "https://arxiv.org/abs/2612.48092"
+      ],
+      "subject": [
+        "RBI's nine recovery-of-dues rules come into force today: agents may contact borrowers only between 08:00 and 19:00, must give a day's notice before visiting a home, and a financed handset has to be unlocked within an hour of payment or cost the lender Rs 250 an hour",
+        "Atlassian Connect is unsupported from 31 January 2027; only critical security vulnerabilities will be fixed thereafter, and Forge replaces it",
+        "Radiocarbon dating of 18 straw samples in the plaster wall of the Mogao Library Cave places its sealing at AD 1002-1022, more than a decade before the Tangut invasion long assumed to be the cause",
+        "Peach John's Fuku New Year range puts maneki-neko, crane-and-turtle and Seven Lucky Gods motifs on three bras with mizuhiki ribbons, sold with a yuzu-and-salt purification mist",
+        "KREN launches the Underarm Even Tone Tint, a 15 ml pigmented stick in three shades for covering underarm skin tone, founded by Niyati Mehta and Yash Modhave on about 20 lakh rupees of their own capital",
+        "British Airways wrapped a 12-car Gatwick Express train in its own livery and put uniformed cabin crew aboard to serve refreshments, tied to the rollout of free Starlink Wi-Fi",
+        "Anthropic barred its staff for 14 days from applying a newly finished frontier system to capabilities work, then measured the result: 0.3% of that system's compute, against about 12% for its predecessor over the same first fortnight",
+        "A robot manipulation suite that charges every language-model call its measured GPU latency while the simulation clock keeps ticking, and finds that acting immediately outperforms deliberating first within one minute",
+        "Van Baaren and colleagues' 2003 field experiments in a Dutch restaurant found that a waitress who repeated diners' orders back verbatim received markedly larger tips than one who only acknowledged them"
+      ],
+      "brand": [
+        "Peach John",
+        "Lucky Gods",
+        "KRÉN",
+        "British Airways",
+        "Gatwick Express",
+        "GTR"
+      ],
+      "brand_mention": [
+        "B",
+        "F",
+        "M",
+        "L",
+        "Mt Fuji",
+        "Hokusai's Great Wave",
+        "Shichifukujin",
+        "Lucky Gods",
+        "Year",
+        "Underwear",
+        "Aroma Fuku Spray",
+        "Peach John",
+        "Pearl",
+        "Haze",
+        "Ember",
+        "Niyati Mehta",
+        "Victoria",
+        "Gatwick Airport",
+        "Airways",
+        "Starlink Wi-Fi",
+        "Airways Holidays",
+        "Gatwick",
+        "Colombo",
+        "Rovaniemi",
+        "Kilimanjaro",
+        "Zanzibar GTR",
+        "Gatwick Express"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "From today a recovery agent may only call you between eight and seven, must tell you a day before turning up, and owes you ₹250 an hour if your financed phone stays locked after you pay"
+        ],
+        [
+          "trends",
+          "On 31 January the platform that every Jira and Confluence cloud app was built on stops being supported, and Atlassian will only fix security holes after that"
+        ],
+        [
+          "trends",
+          "Sixty thousand manuscripts were sealed in a cave at Dunhuang, and everybody had the date wrong by thirteen years because they dated the documents instead of the wall"
+        ],
+        [
+          "wild",
+          "A lingerie brand has put the beckoning cat, the Seven Lucky Gods and a purification mist into a New Year underwear range"
+        ],
+        [
+          "wild",
+          "A new Indian brand's entire company is foundation for your armpits, at ₹549 a stick"
+        ],
+        [
+          "wild",
+          "An airline has wrapped a twelve-car train in its own livery and put cabin crew on board to serve refreshments"
+        ],
+        [
+          "research",
+          "Piloting a speed limit on AI self-improvement"
+        ],
+        [
+          "research",
+          "ThinkTime-Bench: How Fast Must a Robot Think?"
+        ],
+        [
+          "learn",
+          "A waitress who repeats your order back word for word takes home roughly twice the tip of one who says “coming right up”. Nothing about the service changes. Being copied simply makes people generous."
+        ]
+      ],
+      "editorial_domains": [
+        "corplawupdates.in",
+        "developer.atlassian.com",
+        "en.traicy.com",
+        "interestingengineering.com",
+        "medianews4u.com",
+        "soranews24.com"
+      ]
     }
   ]
 }

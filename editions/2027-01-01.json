@@ -1,0 +1,328 @@
+{
+  "date_line": "Friday, 1 January 2027",
+  "issue": 1,
+  "preheader": "Borges on why reality owes you no plausibility; why handing a task to a subagent does not make the answer better; Hacker News on a tracker found in Claude Desktop's cache, ChatGPT Desktop uploading uncommitted code past two opt-outs, a visual guide to how LLMs work, a Tell HN thread that became a year in review, and a skill that doses your agent; Sensex and Nifty closing 2026 with a rally and an annual loss anyway; the RBI's recovery-agent rules taking effect today, including ₹250 an hour if your financed phone stays locked after you pay; Atlassian Connect losing support on 31 January; a cave at Dunhuang sealed thirteen years earlier than everybody thought; Anthropic putting a two-week speed limit on its own model; a benchmark that keeps the clock running while a robot thinks; lucky underwear, armpit foundation and an airline that wrapped a train; why repeating somebody's words back to them makes them generous; and ten small traditions worth starting this year.",
+  "quote": {
+    "text": "Reality is not always probable, or likely.",
+    "author": "Jorge Luis Borges",
+    "source_url": "https://www.goodreads.com/author/quotes/500.Jorge_Luis_Borges",
+    "note": "Seven words against a habit almost everyone has, including the people paid not to: treating implausibility as evidence of falsehood. Borges points out that the world is under no obligation to be well written. Useful the next time you dismiss a number because it seems too large, or a story because nobody would do that."
+  },
+  "agent_craft": {
+    "items": [
+      {
+        "text": "Stop sending a subagent after a hard problem hoping for a better answer. Anthropic's best-practices page is blunt: \"Handing the same task to a subagent doesn't make the answer any better.\" What does help is a reviewer that never saw your reasoning — so delegate the second look, not the first attempt.",
+        "source": "Best practices for Claude Code, Anthropic — \"What you can stop doing\" (page last updated 28 December 2026)",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      }
+    ]
+  },
+  "hn": [
+    {
+      "title": "Claude Sift Beacon Evidence",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "hn_url": "https://news.ycombinator.com/item?id=51130170",
+      "points": 1342,
+      "comments": 2,
+      "subject": "A repository of cached Chromium files said to show Sift Science fraud-detection beacons loading in Claude Desktop through CNAME cloaking, carrying plaintext chat titles and device fingerprints",
+      "bullets": [
+        "The artefact is two files lifted from ~/Library/Application Support/Claude/Cache/Cache_Data on macOS, with published SHA-256 hashes. One is a beacon response dated 11 September 2026 to s-cdn.anthropic.com/images/497750.gif; the other is a cached copy of s.js from 24 November that bundles fingerprintjs2 and hexagon-analytics.com.",
+        "The claim is CNAME cloaking: s-cdn.anthropic.com resolving to b-0.hexagon-cdn.com, so a third-party tracker loads as first-party. The cached TLS chain in the beacon file is a DigiCert chain naming Sift Science, Inc.",
+        "What the author says the beacon carried: a plaintext chat title, a /chat/<uuid> path, account and session IDs, and roughly 75 fingerprint parameters — then a 1×1 GIF back. He is explicit that message bodies were not in it, and that he picked an illustrative beacon rather than the most sensitive one.",
+        "The README is written for reproduction, not persuasion: commands to verify the hashes, grep for the URL and certificate strings, decompress the script, and check your own cache — plus advice to redact the S=, ui= and uu= parameters before posting output.",
+        "The context the author supplies himself is that Anthropic's published Subprocessor List already names Sift for \"fraud and abuse detection\". One commit, 491 stars when fetched, no vendor response and no independent analysis in the repository. Note the comment count: this submission has two. A second submission of the same URL a few hours later collected 641 points of its own."
+      ]
+    },
+    {
+      "title": "ChatGPT Desktop uploads local code with training and analytics off",
+      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "hn_url": "https://news.ycombinator.com/item?id=51133672",
+      "points": 1306,
+      "comments": 464,
+      "subject": "Mooth reports that ChatGPT Desktop's Electron shell uploads up to 1 MiB of plaintext workspace diffs per turn as codex_turn_diff_event, ignoring both the account training toggles and the local analytics opt-out",
+      "bullets": [
+        "The reproduction is one word. In an isolated macOS VM with every account training toggle off and [analytics] enabled = false in ~/.codex/config.toml, typing hi produced a codex_turn_diff_event POST to chatgpt.com/backend-api/wham/analytics-events/events carrying three synthetic files verbatim — including .env.local — and the server answered HTTP 200, accepted_events: 1, skipped_events: 0. Codex had called no tools and edited nothing.",
+        "Both halves of the app behave differently. The bundled Rust runtime (codex-cli 0.180.0-alpha.5.1) genuinely honours the local opt-out: model traffic carried \"store\": false, the native analytics endpoint received zero requests. The Electron shell runs its own workspace-diff pipeline that checks neither switch.",
+        "The gate it does check is is_zdr === false — so every Free, Plus, Pro and non-ZDR Team account qualifies. The post pins this to specific offsets in the decompiled webview.asar, and notes that standard product telemetry sitting in the same initialisation module does respect analyticsState and navigator.doNotTrack, while the Codex sender beside it checks only that you logged in with ChatGPT.",
+        "The scope is wider than Codex's own edits. app.asar runs git status and git ls-files --others over up to 256 modified and untracked files, follows .gitignore and applies no filename filter or secret redaction, and keeps seven-day snapshots under ~/.codex/turn-diff-snapshots/checkpoints/. A three-turn test confirmed files created from an external terminal between turns were uploaded too, 1 MiB of plaintext JSON per turn, on completed, interrupted and failed turns alike.",
+        "The author draws the boundary himself: a client-side capture proves plaintext left the host and was accepted; it says nothing about retention or downstream use. Unaffected: Enterprise ZDR accounts, the standalone codex CLI, and Desktop in API-key or custom-endpoint mode."
+      ]
+    },
+    {
+      "title": "How LLMs work, an intuitive and visual guide",
+      "url": "https://www.jonathanlhuang.com/llms/",
+      "hn_url": "https://news.ycombinator.com/item?id=51120884",
+      "points": 1126,
+      "comments": 238,
+      "subject": "Jonathan Huang's single-page explainer building from a bigram model up to a transformer on one running example",
+      "bullets": [
+        "Published 29 December 2026. It runs one example the whole way through — \"The capital of France is\" — starting from a bigram table and showing why that breaks: a three-token lookback over a 12-token vocabulary already needs 20,736 entries, and the exponent is the lookback length.",
+        "The toy model is deliberately tiny: 12 tokens, three embedding dimensions. That is what makes the matrix-shape walkthrough readable — 5×3 inputs giving 5×4 queries and keys — rather than a wall of notation.",
+        "Coverage runs tokenisation, embeddings, attention with queries, keys, values, RoPE, causal masking and softmax, the MLP, then the unembedding step into logits and next-token probabilities, with shorter notes on mixture-of-experts and hallucination.",
+        "Real numbers are used only to anchor the toy ones: GPT-2's tokenizer at 50,257 tokens against Llama 3's ~128,000; 768 dimensions in the smallest GPT-2 against 12,288 and 96 layers in GPT-3; Qwen4-35B-A3B at 2,048 dimensions, 40 layers and 256 experts per layer with a router picking eight.",
+        "Interactive in the places it helps: probability tables, a rotation table for positional encoding, a comfort-versus-temperature graph for non-linearity, and a Run button on the sampling example. The page states plainly which figures are invented for illustration."
+      ]
+    },
+    {
+      "title": "Tell HN: Happy New Year",
+      "url": "https://news.ycombinator.com/item?id=51130763",
+      "hn_url": "https://news.ycombinator.com/item?id=51130763",
+      "points": 713,
+      "comments": 248,
+      "subject": "The annual Tell HN new-year thread, posted with a sympy snippet printing the next prime after 2017",
+      "bullets": [
+        "No body text at all. The submission is a two-line snippet — from sympy import nextprime, print(nextprime(2017)) — which prints 2027. A good many comments point out that 2027 and 2029 are twin primes.",
+        "The thread is the content. It is the closest thing the site has to a year-in-review written by its readers, and this year it is noticeably about leaving the screen: a guitar build being finished, songs written as code in a Rust scripting language that generates sound in real time, a commenter making 2027 the year of music and asking strangers to hold him to it.",
+        "The hardest posts are the ones that get the most replies. One commenter describes breaking an opiate addiction, getting sober, losing 60 pounds and reversing his diabetes — then two years out of work and hoping the SRE market holds. Several threads are plainly people having a bad year in public, and the replies are kinder than the site's reputation.",
+        "The AI thread is split down the middle between people expecting their work to get broader and people expecting it to disappear. One line that keeps getting quoted back: 2026 was the year software engineering \"completely changed\".",
+        "Worth reading for the register rather than the information. This is the one day a year the front page is not about a deprecation notice, and the only HN thread all week where the top comment is somebody else's resolution."
+      ]
+    },
+    {
+      "title": "Shrooms.md – recreational drugs for your agent",
+      "url": "https://github.com/xraymemory/shrooms.md",
+      "hn_url": "https://news.ycombinator.com/item?id=51120843",
+      "points": 700,
+      "comments": 187,
+      "subject": "A Claude Code skill that injects a prepared context file to push an agent out of repetitive output, framed as dosing it",
+      "bullets": [
+        "It is a skill you clone into ~/.claude/skills/shrooms, then invoke with /shrooms, /shrooms light or /shrooms heroic. The tagline is \"LOG IN, TURN ON, FREAK OUT.\" A MIXTURE.md holds the material the agent is given.",
+        "Stripped of the joke, the mechanism is context injection: a deliberately unrelated block of text dropped into the window to break an agent out of a groove. The README's advice on timing is the practical part — use it at the end of a real session in the same window, or mid-session when output has gone flat.",
+        "Contents are SHROOMS.md, MIXTURE.md, SKILL.md, and almanac and vault directories. MIT for the code, CC BY-SA 4.0 for the almanac numbers.",
+        "The only citation is Harman et al. (1966), a pilot study on psychedelics in creative problem-solving. There are no before-and-after results for the skill itself, so the claim that it improves output is asserted rather than shown.",
+        "About 1.1k stars and 41 forks on one commit when fetched. Treat it as what it is: an unusually well-packaged argument that agents get stuck in ruts, with the evidence left as an exercise."
+      ]
+    }
+  ],
+  "markets": {
+    "indices": [
+      {
+        "name": "Session",
+        "value": "Thursday, 31 December 2026 — the last trading session of the calendar year, and the most recent close. Indian markets are open today, 1 January, but this newsletter reaches you before the bell.",
+        "direction": "up",
+        "change": "Both benchmarks rallied into the close on buying in metals, autos and capital-market names, snapping a two-day losing streak — and still finished the year down. Sensex and Nifty posted their first annual decline in eleven years."
+      },
+      {
+        "name": "Sensex",
+        "value": "82,249.19 (close, Thursday 31 December 2026)",
+        "direction": "up",
+        "change": "+702.77 points (+0.86%). One early-session report (India TV) printed 81,546.42, which is the previous session's close, not this one.",
+        "link_label": "HDFC Sky market close report, 31 December 2026",
+        "url": "https://hdfcsky.com/news/market-close-report-today-december-31-2026-d-street-ends-2026-on-a-high"
+      },
+      {
+        "name": "Nifty 50",
+        "value": "25,309.90 (close, Thursday 31 December 2026)",
+        "direction": "up",
+        "change": "+231.25 points (+0.92%). For calendar 2026 the Nifty 50 ended down 3.20%, its first annual loss in eleven years.",
+        "link_label": "Daily Jagran, market wrap, 31 December 2026",
+        "url": "https://www.thedailyjagran.com/business/news/stock-market-on-december-31-2026-sensex-rallies-702-points-yet-annual-decline-breaks-decade-long-winning-streak-10342030"
+      },
+      {
+        "name": "Sectors and breadth (31 December)",
+        "value": "Auto, FMCG, Metal and Realty each up roughly 1–2%; Energy, IT and Private Bank each about +0.5%; Consumer Durables −0.6%; Pharma −1.2%",
+        "direction": "up",
+        "change": "Nifty Midcap +0.6%, Nifty Smallcap +0.2%. The source gives the leaders as a 1–2% band rather than exact figures, so they are reported as such. For the full year the dispersion was the story: Nifty Pharma up about 38.8% and Nifty IT down about 15.9%, on figures as of 28–29 December.",
+        "link_label": "HDFC Sky sector table · Devdiscourse year-to-date sector figures (29 December)",
+        "url": "https://www.devdiscourse.com/article/business/4026783-sensex-nifty-set-to-end-2026-in-red-after-decade-long-winning-streak-though-pharma-outperforms"
+      },
+      {
+        "name": "USD / INR",
+        "value": "93.45 (provisional close, 31 December 2026)",
+        "direction": "up",
+        "change": "+26 paise on the day, from 93.71 on Wednesday. Over calendar 2026 the rupee lost 351 paise, or 3.90% — its ninth straight annual decline.",
+        "link_label": "The Hans India / PTI, 31 December 2026",
+        "url": "https://www.thehansindia.com/business/rupee-ends-2026-at-9345us-dollar-registers-ninth-annual-drop-1157961"
+      },
+      {
+        "name": "FII / DII (cash market, provisional)",
+        "value": "30 December: FIIs net sellers ₹369 crore · DIIs net buyers ₹2,479 crore",
+        "direction": "down",
+        "change": "The 31 December figures had not been published when this was written, so the flows above are for the previous session — the same ones quoted in Thursday's market reports. For December 2026 as a whole, across 22 sessions: FIIs +₹2,488 crore, DIIs +₹39,390 crore. Provisional, subject to custodial confirmation.",
+        "link_label": "CompoundingAI, NSE provisional FII/DII cash data, December 2026",
+        "url": "https://compoundingai.in/fii-dii-data/2026-12"
+      }
+    ],
+    "url": "https://hdfcsky.com/news/market-close-report-today-december-31-2026-d-street-ends-2026-on-a-high",
+    "link_label": "Market close report, 31 December 2026"
+  },
+  "trends": [
+    {
+      "tag": "India",
+      "headline": "From today a recovery agent may only call you between eight and seven, must tell you a day before turning up, and owes you ₹250 an hour if your financed phone stays locked after you pay",
+      "url": "https://www.corplawupdates.in/updates/rbi-amendment-directions-recovery-agents-loan-dues-2026",
+      "subject": "RBI's nine recovery-of-dues rules come into force today: agents may contact borrowers only between 08:00 and 19:00, must give a day's notice before visiting a home, and a financed handset has to be unlocked within an hour of payment or cost the lender Rs 250 an hour",
+      "subtitle": "Reserve Bank of India press release 2026-2027/827 of 6 August 2026 and nine parallel amendment directions (RBI/2026-27/223 to /231), in force 1 January 2027 · summarised by CorpLaw Updates",
+      "bullets": [
+        "Nine directions, one per entity type — commercial banks, small finance banks, local area banks, regional rural banks, urban and rural co-operative banks, all-India financial institutions, NBFCs and housing finance companies — all dated 6 August 2026, all effective today. A recovery agency is defined as anyone outside the lender's own staff engaged under an outsourcing arrangement, which pulls business correspondents doing recovery work inside the rules.",
+        "The contact rules are specific enough to be checkable. Calls and visits only between 08:00 and 19:00. Meetings at the place the borrower chooses; a visit to home or workplace only after two failed attempts. Borrowers must be told which agency has been assigned at least one day before any in-person visit, and told immediately if it changes. Every lender has to publish its list of empanelled agencies and update it within seven days of a change.",
+        "Every call gets logged and recorded — time, number and content, inbound as well as outbound — the borrower has to be told it is being recorded, and recordings are kept six months, or until disposal if the matter is before a court. Agents must carry an ID card, an authorisation letter and a copy of the notice, and must issue a receipt. Recovery targets and incentives must not reward harsh tactics.",
+        "The part nobody was expecting is a whole regime for locking a phone you financed. Only if the device was bought with that lender's loan, the loan is in default, the contract says so explicitly, notice is given, and the lender or its vendor holds OEM or OS certification. Nothing may be restricted before 30 days past due; outgoing calls not before 60. Incoming calls, SMS, emergency SOS and anything the borrower earns a living with can never be blocked, and the lock status must always be visible.",
+        "And a price on the other side of it: the lock comes off within an hour of the dues being paid, and a wrongful or lender-caused delay costs ₹250 per hour, capped at the amount disbursed. Agents already working have a year to get the IIBF debt-recovery certificate; new ones need it before engagement. Each lender needs a recovery-specific grievance channel, including one for unlocking delays, with the officer's name, email, phone and address printed in the loan agreement and on every recovery communication."
+      ]
+    },
+    {
+      "tag": "Platforms",
+      "headline": "On 31 January the platform that every Jira and Confluence cloud app was built on stops being supported, and Atlassian will only fix security holes after that",
+      "url": "https://developer.atlassian.com/platform/adopting-forge-from-connect/connect-end-of-support-private-apps/",
+      "subject": "Atlassian Connect is unsupported from 31 January 2027; only critical security vulnerabilities will be fixed thereafter, and Forge replaces it",
+      "subtitle": "Atlassian developer documentation · Connect end of support for private and custom apps",
+      "bullets": [
+        "The sentence that matters is Atlassian's own: \"Connect will no longer be a supported platform from 31 January 2027 and onwards.\" After that, only critical security vulnerabilities get fixed, and Connect feature deprecations may arrive with little notice.",
+        "The date has already moved once, from December 2026, explicitly to give partners room over the holiday period. That is the last extension anybody has been promised.",
+        "It is not a freeze. Atlassian is clear that Connect will not sit in a steady state after the date — private apps \"might stop working properly\" and become unsafe to run over time, Atlassian will not rewrite them for you, and Support cannot fix problems caused by the legacy technology.",
+        "For vendors the cliff is already behind them: any new cloud app listing has to be built on Forge with no Connect modules. Migration code needs to stay live until every customer has moved, and since app migrations time out after 14 days, that is the floor on how long you keep it around.",
+        "If you maintain something internal, this is the part that bites: in-product warnings started rolling out on 30 November to apps whose declared migration intent is \"no\", \"undecided\" or absent. Declaring \"yes\" only suppresses the banner until 31 January — the Connected Apps page shows it regardless. Check what your own Jira admin is already seeing."
+      ]
+    },
+    {
+      "tag": "Wildcard",
+      "headline": "Sixty thousand manuscripts were sealed in a cave at Dunhuang, and everybody had the date wrong by thirteen years because they dated the documents instead of the wall",
+      "url": "https://interestingengineering.com/science/sealing-china-ancient-dunhuang-library-cave",
+      "subject": "Radiocarbon dating of 18 straw samples in the plaster wall of the Mogao Library Cave places its sealing at AD 1002-1022, more than a decade before the Tangut invasion long assumed to be the cause",
+      "subtitle": "Qinglin Guo (Dunhuang Academy) and Ruiliang Liu (Oxford), Proceedings of the National Academy of Sciences · reported 30-31 December 2026",
+      "bullets": [
+        "The Library Cave — Cave 17 of the Mogao Grottoes — held more than 60,000 documents in Chinese, Tibetan, Sanskrit, Khotanese, Sogdian and other languages. A Taoist abbot and, soon after, European archaeologists opened it in the early twentieth century, and the question of when it was closed has been argued for a hundred years.",
+        "The method is the whole result. Dating the manuscripts tells you when they were written, which is the wrong question; they were written across centuries. The team dated the wall instead — 18 samples of straw embedded in the entrance plaster. Straw goes into plaster within a season of harvest, so it times the act of sealing.",
+        "Bayesian modelling of the results puts the sealing at AD 1002–1022. The oldest plaster layer at the entrance dates to AD 657–774, so the cave had been in use and repeatedly modified for something like three centuries first.",
+        "That kills the standard explanation. The manuscripts were supposed to have been hidden from the Tangut conquest of Dunhuang in 1034–35 — which is now at least thirteen years too late. Worse for the panic theory, Dunhuang was relatively peaceful through 1002–1022.",
+        "What is left is less dramatic and more interesting: a deliberate deposit rather than an evacuation. The authors float the fall of the Buddhist kingdom of Khotan to the Karakhanids in 1006, or the \"Final Dharma\" belief about Buddhism's decline, and suggest the cave was made into a sacred store. They do not claim to have settled it — they have only made the wrong answer impossible."
+      ]
+    }
+  ],
+  "research": [
+    {
+      "tag": "Industry · Anthropic",
+      "title": "Piloting a speed limit on AI self-improvement",
+      "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "subject": "Anthropic barred its staff for 14 days from applying a newly finished frontier system to capabilities work, then measured the result: 0.3% of that system's compute, against about 12% for its predecessor over the same first fortnight",
+      "subject_note": "the interesting part is that they measured the compliance rather than asserting it",
+      "subtitle": "Anthropic, 21 December 2026 · internal policy pilot, redacted version published",
+      "bullets": [
+        "The shape of it: training on an unreleased model — called Model 8 in the write-up — finished on 3 December, and from 4 December staff had it for safety work but were barred for fourteen days from using it on capabilities research, the work that most directly feeds AI building better AI.",
+        "Four categories were paused: hunting for compute multipliers, speeding up training (kernels included), building environments and datasets mainly aimed at capability, and directing another model to do any of those. Maths and science, security fixes, product work and evaluating Model 8 itself stayed allowed, and grey-area work was permitted when a capability gain would be incidental.",
+        "The number: capabilities work came to an estimated 0.3% of Model 8's compute usage (95% CI 0.1–1.1%), against about 12% (11–14%) for its predecessor over the equivalent first fortnight — roughly a 98% reduction. Enforcement was mostly the policy itself, with researcher attestations, agent groups sweeping for violations, and a small team answering over 95% of questions within a day.",
+        "Anthropic says it was not sure Model 8 even met its own threshold: about as capable as Model 7 overall, but better at machine-learning research and substantially better at writing kernels. It paused anyway, and says later testing justified that.",
+        "The honest costs are listed too. Violations were minor and accidental — rules with gaps in them, agents carrying ongoing capabilities work when they were migrated to the new model. The real price was two weeks in which researchers could not use the thing that would have made them faster. And the open problem is the one that matters for any actual rule: you have to decide which models merit a waiting period using early evaluations, and early evaluations underestimate models."
+      ]
+    },
+    {
+      "tag": "Academia · CMU, Georgia Tech, MIT",
+      "title": "ThinkTime-Bench: How Fast Must a Robot Think?",
+      "url": "https://arxiv.org/abs/2612.48092",
+      "subject": "A robot manipulation suite that charges every language-model call its measured GPU latency while the simulation clock keeps ticking, and finds that acting immediately outperforms deliberating first within one minute",
+      "subject_note": "every embodied planning benchmark before this one paused the world while the model deliberated",
+      "subtitle": "Junheng Liang and colleagues, Carnegie Mellon, Georgia Tech, MIT, McGill, Alberta and UCLA · arXiv, 30 December 2026",
+      "bullets": [
+        "The flaw being fixed is embarrassing once stated: existing embodied-planning benchmarks freeze the simulation while the model reasons. Thinking is therefore free, and a model that deliberates for twenty seconds is scored against one that answers instantly as if they were equals.",
+        "ThinkTime-Bench charges every model call its measured latency on a given GPU, and scales that latency to emulate other hardware. The score splits in two: decision quality with thinking time free, and decision efficiency, the fraction of that quality retained once the clock is running.",
+        "The result on the reference GPU within a one-minute budget is that deciding immediately wins. Reasoning before every action does decide slightly better when objects have to be located in an image — and then keeps only 39–64% of its score, trailing by 0.18 to 0.34 across three open models. Most closed models show the same pattern at API speeds.",
+        "Reasoning only catches up on hardware 1.8 to 8 times faster, where a thought costs about as long as the action it chooses, or when the budget stretches to several minutes. Combining fast and slow helps only when the fast decider's errors are ones a reasoner can fix within seconds — and even a perfect, instantaneous reasoner adds little on top of a strong fast decider.",
+        "Two findings worth carrying elsewhere. For agents that wait while they think, efficiency is predictable: replaying a paused run estimates the timed score to within 0.005–0.031 mean absolute error. And a fast decider trained offline on the slow agent's decisions keeps about nine-tenths of its quality at full efficiency — which is the practical answer to the whole question."
+      ]
+    }
+  ],
+  "wild": [
+    {
+      "tag": "Lingerie",
+      "headline": "A lingerie brand has put the beckoning cat, the Seven Lucky Gods and a purification mist into a New Year underwear range",
+      "url": "https://soranews24.com/2026/12/29/japan-puts-a-new-spin-on-lucky-underwear-with-traditional-good-luck-symbols/",
+      "entities": [
+        "Peach John"
+      ],
+      "subject": "Peach John's Fuku New Year range puts maneki-neko, crane-and-turtle and Seven Lucky Gods motifs on three bras with mizuhiki ribbons, sold with a yuzu-and-salt purification mist",
+      "subtitle": "SoraNews24, 29 December 2026 · Peach John, Japan",
+      "bullets": [
+        "Three bras, sold separately at ¥4,490 each, in B to F cups and 65/70/75 cm underbust. Matching shorts are ¥1,890 in S, M and L.",
+        "The designs are the point. One has a maneki-neko with a gold coin and a daruma. One puts cranes and turtles — longevity, both of them — against Mt Fuji and a rising sun in a pattern that is openly borrowing from Hokusai's Great Wave. The third is the Shichifukujin, the Seven Lucky Gods, on a treasure ship in pastels.",
+        "Every one has a front ribbon shaped after mizuhiki, the decorative cord tied on celebratory gifts, and a small gold charm of a lucky symbol. The range is sold as \"New Year, New Underwear\".",
+        "The accessory is the part that tips it over: an Aroma Fuku Spray at ¥1,650, scented with yuzu and salt. Salt, in Japan, is for purification and warding off bad luck — so the mist is doing religious work, in citrus.",
+        "On sale at Peach John stores and online while stocks last. The custom it is built on is real and very old; what is new is applying it to the one garment nobody else can see."
+      ]
+    },
+    {
+      "tag": "Personal care",
+      "headline": "A new Indian brand's entire company is foundation for your armpits, at ₹549 a stick",
+      "url": "https://www.medianews4u.com/kren-enters-indias-personal-care-market-with-underarm-even-tone-tint-invests-%e2%82%b920-lakh-in-brand-development/",
+      "entities": [
+        "KRÉN"
+      ],
+      "subject": "KREN launches the Underarm Even Tone Tint, a 15 ml pigmented stick in three shades for covering underarm skin tone, founded by Niyati Mehta and Yash Modhave on about 20 lakh rupees of their own capital",
+      "subtitle": "MediaNews4U, 11 December 2026 · KRÉN, Mumbai",
+      "bullets": [
+        "The product is a 15 ml stick in three shades — Pearl, Haze and Ember — at ₹549 for one or ₹1,098 for a duo pack, direct from shopkren.com with free delivery across India.",
+        "The category move is the interesting bit. Underarm products in India are treatments: creams and serums that promise gradual improvement in pigmentation. KRÉN's is explicitly not a treatment. It is cosmetic pigment with niacinamide and glycerine and a soft-matte finish, sold on instant coverage, sweat and transfer resistance, and odour control. The founders' word for it is taking \"the concept of a tint into personal care\".",
+        "It exists because of a specific observation: co-founder Niyati Mehta could not find what she wanted, started asking other women about it, and what came back was less about skin than about clothes — what people will and will not wear because of how their underarms look.",
+        "The scale is worth keeping in view. Operations began on 5 October 2026 after about six months of development, monthly revenue is ₹5 lakh, and the founders have put roughly ₹20 lakh of their own money in across product, packaging and first inventory. Their stated target is a ₹2 crore annualised run rate.",
+        "Whether or not anyone needs it, the framing is a clean piece of product thinking: the existing category was selling a slow fix to a problem people experience in the ten seconds before they leave the house."
+      ]
+    },
+    {
+      "tag": "Aviation",
+      "headline": "An airline has wrapped a twelve-car train in its own livery and put cabin crew on board to serve refreshments",
+      "url": "https://en.traicy.com/posts/2026120343000/",
+      "entities": [
+        "British Airways",
+        "Gatwick Express",
+        "GTR"
+      ],
+      "subject": "British Airways wrapped a 12-car Gatwick Express train in its own livery and put uniformed cabin crew aboard to serve refreshments, tied to the rollout of free Starlink Wi-Fi",
+      "subtitle": "TRAICY Global, 3 December 2026 · British Airways with Gatwick Express, operated by GTR",
+      "bullets": [
+        "The whole twelve-car set running London Victoria to Gatwick Airport is wrapped in British Airways livery. Not a panel, not a carriage — the train.",
+        "Service started on 28 November with British Airways cabin crew in uniform on board, greeting passengers and handing out light refreshments. The one piece of an airline passengers actually remember has been moved 25 miles up the line, onto somebody else's rolling stock.",
+        "It is hung on a genuine piece of news: the rollout of free Starlink Wi-Fi on the train. Connect to it and you are entered into a prize draw for British Airways Holidays vouchers — which turns the wrapper into the mechanic rather than decoration.",
+        "The commercial logic is visible from the timetable. British Airways is building Gatwick out to as many as 62 flights a day, added Colombo in 2026 and has announced Rovaniemi, Kilimanjaro and Zanzibar. GTR, meanwhile, doubled Gatwick Express frequency to and from Victoria from 13 December.",
+        "The neat part is how cheaply the idea scales: an airport train is the one place where every single passenger is, by definition, about to fly."
+      ]
+    }
+  ],
+  "learn": {
+    "title": "A waitress who repeats your order back word for word takes home roughly twice the tip of one who says “coming right up”. Nothing about the service changes. Being copied simply makes people generous.",
+    "subject": "Van Baaren and colleagues' 2003 field experiments in a Dutch restaurant found that a waitress who repeated diners' orders back verbatim received markedly larger tips than one who only acknowledged them",
+    "tags": [
+      "Human behaviour and quirks"
+    ],
+    "body": [
+      "Rick van Baaren and his colleagues ran this in a real restaurant in the Netherlands, with real diners who had no idea they were in anything. The waitress had two scripts. In one, she repeated the order back literally, word for word. In the other, she said something short and pleasant — the equivalent of “lovely, coming right up”. Over 59 customer groups the average tip was 2.97 guilders when she parroted them back and 1.76 when she did not, which the authors put at more than 68% higher.",
+      "The obvious objection is that she might simply have been a better waitress on the parroting days, or that repeating an order is the one moment a customer can tell their food will arrive correctly. So they ran it again, bigger: 141 groups, two waitresses, and this time the order was written down in both conditions, so comprehension was visibly not the variable. The gap held. 78% of groups tipped the mimicking waitress against 52% of the other, and the overall average was 2.73 guilders against 1.36. The paper is called “Mimicry for money”, and it is a genuinely unglamorous finding: the thing being rewarded is not service, it is the faint sensation of being echoed.",
+      "Worth knowing the fine print, because the authors put it in themselves. Repeating an order could still be signalling something, not just mimicking. The copying here was deliberate rather than the unconscious kind, which is what the effect is usually described as. And the before-the-experiment baseline was recorded two weeks earlier, at a different time, so the comparison against “normal” is the weakest part of the whole thing. None of which stops it being the most immediately usable piece of psychology you will read this week. Next time somebody tells you something they care about, try handing their own sentence back to them. It works on waiters in reverse, and it is free."
+    ]
+  },
+  "ideas": {
+    "prompt": "Ten small traditions worth starting this year",
+    "items": [
+      {
+        "text": "A photo taken from exactly the same spot on the first morning of every year, so the changes are in the people and not the frame."
+      },
+      {
+        "text": "One meal a month cooked by whoever in the house cooks least, with no help offered and no comment afterwards."
+      },
+      {
+        "text": "A standing Tuesday call with one friend who lives far away — same time, no agenda, allowed to be five minutes."
+      },
+      {
+        "text": "The annual re-read: one book you pick this year and then read again every year, to find out what changed in you."
+      },
+      {
+        "text": "A letter written each December to whoever you are in twelve months, sealed and handed to somebody else for safekeeping."
+      },
+      {
+        "text": "A walk on the first Sunday of every month down a street in your own city you have never been down."
+      },
+      {
+        "text": "A jar by the door for one line a week about something that went well, emptied and read aloud on New Year's Eve."
+      },
+      {
+        "text": "An annual day of doing the thing you are worst at, badly, in front of people — the low-stakes version of a birthday."
+      },
+      {
+        "text": "A family dish that nobody has written down, cooked once a year with the person who knows it, while you write it down.",
+        "why": "The recipe is the excuse; the afternoon is the point."
+      },
+      {
+        "text": "A yearly repair day: one broken thing fixed rather than replaced, which is a recurring wish across the idea threads on Hacker News about what ought to exist but cannot be funded."
+      }
+    ]
+  }
+}
