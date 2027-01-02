@@ -16147,6 +16147,139 @@
         "medianews4u.com",
         "soranews24.com"
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "issue": 1,
+      "quote_text": [
+        "Whereas Newton could say, “If I have seen a little farther than others, it is because I have stood on the shoulders of giants,” I am forced to say, “Today we stand on each other's feet.”"
+      ],
+      "quote_author": [
+        "Richard Hamming"
+      ],
+      "idea_text": [
+        "Write a postcard to ten different people and post all ten from whichever station you get down at.",
+        "Pick the strangest station name on the timetable and find out where it came from before you reach it.",
+        "Keep a tally of what everyone around you is eating, then decide by the end what the route's regional dish is.",
+        "Learn twenty words of the language spoken at the far end of the line.",
+        "Make a playlist exactly as long as the scheduled journey, and see where the train actually is when it runs out.",
+        "Draw the view out of the window once an hour, on the hour, badly, in the same notebook.",
+        "Ask the pantry attendant the best thing he has seen on this route, and then stop talking.",
+        "Read a novel set in the place you are going to, and finish it before you arrive.",
+        "Offer one item of your food to the family in the next bay. This is, reliably, how a whole coach starts talking.",
+        "Write down every river, bridge and tunnel you cross, and look at the list at the end as a very thin map of the country."
+      ],
+      "idea_prompt": [
+        "Ten things worth doing on a long train journey"
+      ],
+      "tip_text": [
+        "When a sandboxed command keeps dying on one directory, do not widen `sandbox.filesystem.allow` to get past it — put that path under `sandbox.filesystem.ask` instead, new in Claude Code 2.1.354, and the sandbox holds the command until you approve that path on a prompt rather than handing it a standing grant."
+      ],
+      "hn_id": [
+        "51138528",
+        "51136885",
+        "51137492",
+        "51139671",
+        "51146184"
+      ],
+      "link": [
+        "https://spacexsi.com/news/grok-5",
+        "https://river.ai/river-1-base",
+        "https://thelastshelf.org/",
+        "https://news.ycombinator.com/item?id=51139671",
+        "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
+        "https://www.policyedge.in/p/government-sets-carbon-intensity-targets-for-255-iron-and-steel-entities-from-january-2027",
+        "https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html",
+        "https://www.sciencedaily.com/releases/2026/12/261222065115.htm",
+        "https://www.adgully.com/post/25372/nike-brings-30-minute-delivery-to-life-with-m-now-outdoor-campaign",
+        "https://www.bizbash.com/experiential-marketing/cool-event-ideas-from-december-2026",
+        "https://www.timeout.com/newyork/news/a-giant-drivable-footyes-footis-taking-over-the-streets-of-new-york-city-today-121526",
+        "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/",
+        "https://arxiv.org/abs/2612.49673"
+      ],
+      "subject": [
+        "India notified greenhouse-gas emission intensity targets for 255 iron and steel entities on 29 December 2026, taking the Carbon Credit Trading Scheme's compliance mechanism to 745 obligated entities across nine sectors, with the 2026-27 steel target pro-rated to January-March 2027",
+        "AWS retired Developer Support, Business Support and Enterprise On-Ramp on 1 January 2027, making Business Support+ at $29 a month per account the cheapest paid tier and cutting the Enterprise Support floor from $15,000 to $5,000",
+        "A PLOS One study of 22 guinea baboons at the CNRS Primatology Station found most picked the easiest available touchscreen task about two-thirds of the time, while two individuals consistently preferred more difficult versions despite no extra reward",
+        "Nike made its debut on Myntra M-Now, the 30-minute delivery tier, with a Mumbai bus wrapped in orange telling passers-by to find a taller vantage point, and a Swoosh of real Nike shoeboxes mounted on its roof; Delhi got LED hoardings showing a stopwatch frozen at 00:30:00",
+        "Southwest Airlines put up a 50x50-foot Media Day-style stand at the Dr Pepper SEC FanFare in Atlanta whose centrepiece was a 35x19-foot LED tunnel lined with nearly 200 custom footballs cut from retired aircraft seat leather",
+        "ONYX Professional put a hand-sculpted, fully drivable giant foot on New York streets on 15-16 December 2026, with a one-day pop-up at Chelsea Triangle giving out foot-care samples",
+        "Google researchers tested the European Commission's DMA-mandated anonymisation scheme for shared search logs and report four working re-identification routes, including using an off-the-shelf model to locate 79% of Irish local-intent searches to a median 2.9 km",
+        "SMART constrains an LLM assistant to run self-consistent Hartree-Fock calculations from fixed written specs and pre-tested numerical routines, with runtime hooks checking physical and numerical validity and requiring an independently re-checkable log, lifting success from 76% to 94% and verifiable records from 28% to 93%",
+        "The origin of the Post-it Note: Spencer Silver's 1968 weak adhesive, Art Fry's 1974 hymn-book bookmark, the failed four-city Press 'n Peel test in 1977 and the 1978 Boise Blitz of free samples that preceded the 1980 US launch"
+      ],
+      "brand": [
+        "Nike",
+        "Myntra",
+        "Southwest Airlines",
+        "Dr Pepper",
+        "ONYX Professional",
+        "RXM Creative",
+        "Promobile Marketing"
+      ],
+      "brand_mention": [
+        "Swoosh",
+        "Nike",
+        "Personal Best",
+        "Media Day",
+        "LED",
+        "Southwest",
+        "Game MVP",
+        "ID",
+        "Rapid Rewards",
+        "TV",
+        "Meatpacking District",
+        "Meg Robinson",
+        "VP",
+        "Chelsea Triangle",
+        "Ninth"
+      ],
+      "section_subjects": [
+        [
+          "trends",
+          "255 steel plants have each been given their own carbon number, and the first deadline is three months long"
+        ],
+        [
+          "trends",
+          "AWS retired its two cheapest support plans yesterday, and its own documentation still tells you to upgrade before a date that has already passed"
+        ],
+        [
+          "trends",
+          "Given a task that paid exactly the same either way, two baboons out of twenty-two kept choosing the harder version"
+        ],
+        [
+          "wild",
+          "A bus painted orange tells you to go and find a higher spot, because the advertisement is on its roof and made of shoeboxes"
+        ],
+        [
+          "wild",
+          "An airline cut up its retired aircraft seats and made two hundred footballs out of the leather"
+        ],
+        [
+          "wild",
+          "A hand-carved, road-legal giant foot spent two days driving around Manhattan and Brooklyn"
+        ],
+        [
+          "research",
+          "Why Europe's search data sharing mandate puts users' privacy at risk"
+        ],
+        [
+          "research",
+          "SMART: Verifiable LLM-Agent Calculations for Interacting Electrons in Low-Dimensional Materials"
+        ],
+        [
+          "learn",
+          "The sticky note failed in test market. Same paper, same glue, same price — what changed between the flop in 1977 and the hit in 1980 was that 3M stopped advertising it and started handing it to people."
+        ]
+      ],
+      "editorial_domains": [
+        "adgully.com",
+        "bizbash.com",
+        "docs.aws.amazon.com",
+        "policyedge.in",
+        "sciencedaily.com",
+        "timeout.com"
+      ]
     }
   ]
 }
